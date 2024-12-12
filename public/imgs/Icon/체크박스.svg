@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        fill-rule: evenodd;
+        stroke: #f8f8f8;
+        stroke-miterlimit: 10;
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        fill: #f8f8f8;
+        opacity: .25;
+        stroke-width: 0px;
+      }
+
+      .cls-3 {
+        fill: #fff;
+        font-family: Pretendard-Medium-KSCpc-EUC-H, Pretendard;
+        font-size: 15px;
+        font-weight: 500;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="4" y="4" width="40" height="40" rx="2" ry="2" transform="translate(0 48) rotate(-90)"/>
+  <text class="cls-3" transform="translate(11.46 61.78)"><tspan x="0" y="0">체크</tspan></text>
+  <path class="cls-1" d="M12.5,22.5l8.27,8.27c.4.4,1.05.39,1.44-.02l13.29-14.24"/>
+</svg>

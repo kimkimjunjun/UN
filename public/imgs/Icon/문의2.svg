@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8f8f8;
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        opacity: .25;
+      }
+
+      .cls-3 {
+        fill: #fff;
+        font-family: Pretendard-Medium-KSCpc-EUC-H, Pretendard;
+        font-size: 15px;
+        font-weight: 500;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(-.54 -4.22)"><tspan x="0" y="0">더하기</tspan></text>
+  <g>
+    <g>
+      <g class="cls-2">
+        <rect class="cls-1" x="4" y="8" width="40" height="28" rx="2" ry="2"/>
+      </g>
+      <g class="cls-2">
+        <path class="cls-1" d="M33.25,40.76l-4.25-4.76h10s-4.25,4.76-4.25,4.76c-.4.44-1.09.44-1.49,0Z"/>
+      </g>
+    </g>
+    <g>
+      <path class="cls-1" d="M12,21h10c.55,0,1,.45,1,1v1h-12v-1c0-.55.45-1,1-1Z" transform="translate(-5 39) rotate(-90)"/>
+      <path class="cls-1" d="M25,21h12v1c0,.55-.45,1-1,1h-10c-.55,0-1-.45-1-1v-1h0Z" transform="translate(9 53) rotate(-90)"/>
+    </g>
+    <g>
+      <rect class="cls-1" x="23" y="19" width="2" height="2"/>
+      <rect class="cls-1" x="23" y="23.27" width="2" height="2"/>
+    </g>
+  </g>
+</svg>

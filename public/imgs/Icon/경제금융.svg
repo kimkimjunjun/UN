@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #f8f8f8;
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        opacity: .25;
+      }
+
+      .cls-3 {
+        fill: #fff;
+        font-family: Pretendard-Medium-KSCpc-EUC-H, Pretendard;
+        font-size: 15px;
+        font-weight: 500;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(-.54 61.78)"><tspan x="0" y="0">경제금융</tspan></text>
+  <g>
+    <path class="cls-1" d="M23.52,10.11L6.79,19.12c-.91.49-.56,1.88.47,1.88h33.47c1.04,0,1.39-1.39.47-1.88l-16.73-9.01c-.3-.16-.65-.16-.95,0Z"/>
+    <path class="cls-2" d="M6,34h36v3c0,.55-.45,1-1,1H7c-.55,0-1-.45-1-1v-3h0Z"/>
+    <g>
+      <rect class="cls-1" x="11" y="21" width="2" height="10"/>
+      <rect class="cls-1" x="19" y="21" width="2" height="10"/>
+      <rect class="cls-1" x="27" y="21" width="2" height="10"/>
+      <rect class="cls-1" x="35" y="21" width="2" height="10"/>
+    </g>
+  </g>
+</svg>

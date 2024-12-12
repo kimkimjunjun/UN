@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8f8f8;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M44,32.62h-3c0-9.37-7.63-17-17-17S7,23.25,7,32.62h-3c0-11.03,8.97-20,20-20s20,8.97,20,20Z"/>
+  <circle class="cls-1" cx="24" cy="27.38" r="6.5"/>
+</svg>

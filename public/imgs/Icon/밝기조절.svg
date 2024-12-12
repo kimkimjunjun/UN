@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8f8f8;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <g id="_방사형_반복_" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M23,36h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(48 80) rotate(180)"/>
+  </g>
+  <g id="_방사형_반복_-2" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M11.69,31.31h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(-3.31 69.25) rotate(-135)"/>
+  </g>
+  <g id="_방사형_반복_-3" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M7,20h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(-16 32) rotate(-90)"/>
+  </g>
+  <g id="_방사형_반복_-4" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M11.69,8.69h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(-5.25 12.69) rotate(-45)"/>
+  </g>
+  <g id="_방사형_반복_-5" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M23,4h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z"/>
+  </g>
+  <g id="_방사형_반복_-6" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M34.31,8.69h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(19.31 -21.26) rotate(45)"/>
+  </g>
+  <g id="_방사형_반복_-7" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M39,20h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(64 -16) rotate(90)"/>
+  </g>
+  <g id="_방사형_반복_-8" data-name="&amp;lt;방사형 반복&amp;gt;">
+    <path class="cls-1" d="M34.31,31.31h2c.55,0,1,.45,1,1v7h-4v-7c0-.55.45-1,1-1Z" transform="translate(85.25 35.31) rotate(135)"/>
+  </g>
+</svg>

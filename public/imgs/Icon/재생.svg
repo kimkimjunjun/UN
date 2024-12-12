@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_4" data-name="레이어 4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8f8f8;
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        opacity: .25;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M43.56,24.75l-19.37,17.34c-.64.58-1.67.12-1.67-.75V6.66c0-.86,1.02-1.32,1.67-.75l19.37,17.34c.44.4.44,1.09,0,1.49Z"/>
+  <g class="cls-2">
+    <path class="cls-1" d="M25.14,24.75L5.77,42.08c-.64.58-1.67.12-1.67-.75V6.66c0-.86,1.02-1.32,1.67-.75l19.37,17.34c.44.4.44,1.09,0,1.49Z"/>
+  </g>
+</svg>
