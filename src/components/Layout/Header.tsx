@@ -17,13 +17,22 @@ const Header: React.FC = () => {
     }
   }
 
+  const handleUserClick = () => {
+    setIsUserActive(!isUserActive);
+    if (location.pathname !== '/mypage') {
+      navigate('/mypage');
+    } else {
+      navigate('/main');
+    }
+  };
+
   // 페이지가 /alarm일 때 자동으로 알람 활성화
   React.useEffect(() => {
     setIsAlarmActive(location.pathname === '/alarm')
   }, [location.pathname])
 
   return (
-    <header className='fixed top-0 right-0 left-[240px] h-16 bg-neutral-black border-b border-white/10 px-4 flex items-center justify-end'>
+    <header className='fixed top-0 right-0 left-[240px] h-16 bg-neutral-black border-b border-white/10 px-4 flex items-center justify-end overflow-hidden z-50'>
       <div className='flex items-center gap-4'>
         <button 
           className='p-2 bg-transparent rounded-full transition-colors'
@@ -37,7 +46,7 @@ const Header: React.FC = () => {
         </button>
         <button 
           className='p-2 bg-transparent rounded-full transition-colors'
-          onClick={() => setIsUserActive(!isUserActive)}
+          onClick={handleUserClick}
         >
           <User 
             className={`w-5 h-5 ${isUserActive ? 'text-[#f8f8f8]' : 'text-[#828282]'} transition-colors`}

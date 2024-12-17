@@ -16,12 +16,16 @@ const Alarm: React.FC = () => {
 
     return (
         <div className="min-h-screen">
-            <div className="grid grid-cols-6 gap-8">
+            <div className="grid grid-cols-6 gap-8 mt-10">
                 {/* 왼쪽 여백 */}
-                <div className="col-span-2" />
-                
+                <div className="col-span-2 col-start-1 mt-20 flex justify-center">
+                    <div className=" text-[32px] fontFamily-pretendard font-bold">
+                        알림
+                    </div>
+                </div>
+
                 {/* 알림 컨텐츠 */}
-                <div className="col-span-4 p-8 mt-20">
+                <div className="col-span-4 col-start-3 p-8">
                     {/* 오늘/이전 알림 섹션 */}
                     <div className="space-y-6">
                         {/* 오늘 받은 알림 */}

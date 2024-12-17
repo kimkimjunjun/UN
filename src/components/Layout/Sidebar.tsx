@@ -1,11 +1,21 @@
 import React from 'react'
 import { ChevronRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 const Sidebar: React.FC = () => {
+  const navigate = useNavigate();
+
+  const handleLogoClick = () => {
+    navigate('/main');
+  };
+
   return (
     <aside className='fixed top-0 left-0 bottom-0 w-[240px] bg-neutral-black text-white'>
       {/* 로고 영역 */}
-      <div className='h-16 flex items-center px-4 gap-2 border-b border-white/10'>
+      <div 
+        className='h-16 flex items-center px-4 gap-2 border-b border-white/10 cursor-pointer hover:opacity-80 transition-opacity'
+        onClick={handleLogoClick}
+      >
         <div className='flex items-center gap-2'>
           <img src="imgs/logo/LoginPage_Logo.png" alt="logo" className='w-10 h-6' />
           <span className='font-bold'>강사 센터</span>
@@ -33,7 +43,7 @@ const Sidebar: React.FC = () => {
               <ChevronRight className='w-4 h-4 text-white/50' />
             </div>
             <div className='pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer hover:bg-white/5'>
-              <span className='text-16'>Un:retired 조대</span>
+              <span className='text-16'>Un:retired 초대</span>
               <ChevronRight className='w-4 h-4 text-white/50' />
             </div>
           </div>

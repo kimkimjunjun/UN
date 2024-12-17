@@ -4,6 +4,7 @@ import Layout from './components/Layout/Layout'
 import Login from './components/Login/Login'
 import MainPage from './components/Main/MainPage'
 import Alarm from './components/Alarm/Alarm'
+import Mypage from './components/Mypage/Mypage'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 const App: React.FC = () => {
@@ -29,7 +30,7 @@ const App: React.FC = () => {
           } 
         />
         <Route 
-          path="/main" 
+          path="/main/*" 
           element={
             <Layout>
               {isLoggedIn ? (
@@ -46,6 +47,18 @@ const App: React.FC = () => {
             <Layout>
               {isLoggedIn ? (
                 <Alarm />
+              ) : (
+                <Navigate to="/" replace />
+              )}
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/mypage" 
+          element={
+            <Layout>
+              {isLoggedIn ? (
+                <Mypage />
               ) : (
                 <Navigate to="/" replace />
               )}
