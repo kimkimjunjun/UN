@@ -5,7 +5,9 @@ import Login from './components/Login/Login'
 import MainPage from './components/Main/MainPage'
 import Alarm from './components/Alarm/Alarm'
 import Mypage from './components/Mypage/Mypage'
+import SelectPlanning from './components/Lecture/SelectPlanning'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import SpeechInfo from './components/Lecture/Speech/SpeechInfo'
 
 const App: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -64,6 +66,26 @@ const App: React.FC = () => {
               )}
             </Layout>
           } 
+        />
+        <Route
+          path="/lecture"
+          element={
+            <Layout>
+              {isLoggedIn ? (
+                <SelectPlanning/>
+              ) : (
+                <Navigate to="/" replace />
+              )}
+            </Layout>
+          }
+        />
+        <Route
+          path="/speechinfo"
+          element={
+            <Layout>
+              <SpeechInfo/>
+            </Layout>
+          }
         />
       </Routes>
     </BrowserRouter>

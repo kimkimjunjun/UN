@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Footer from '../Layout/Footer'
 
 const Alarm: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1)
@@ -15,7 +16,7 @@ const Alarm: React.FC = () => {
     const tabs = ['전체', '공지사항', '공지확인', '후원 예정']
 
     return (
-        <div className="min-h-screen">
+        <div className="h-auto">
             <div className="grid grid-cols-6 gap-8 mt-10">
                 {/* 왼쪽 여백 */}
                 <div className="col-span-2 col-start-1 mt-20 flex justify-center">
@@ -111,21 +112,7 @@ const Alarm: React.FC = () => {
             </div>
 
             {/* 푸터 */}
-            <div className="border-t border-white/10">
-                <div className="container mx-auto px-4">
-                    <div className="flex justify-between py-2">
-                        <div className="text-13 text-white/50">
-                            <span>Un:Retired</span>
-                            <span className="ml-2">text</span>
-                        </div>
-                        <div className="flex gap-4 text-13 text-white/50">
-                            <a href="#" className="hover:text-white">크리에이터 이용 약관</a>
-                            <span>|</span>
-                            <a href="#" className="hover:text-white">채용 및 대외 협력</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <Footer/>
         </div>
     )
 }

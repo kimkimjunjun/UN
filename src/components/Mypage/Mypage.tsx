@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
+import Footer from '../Layout/Footer';
 
 const Mypage: React.FC = () => {
   const [isEditingName, setIsEditingName] = useState(false);
@@ -28,8 +29,8 @@ const Mypage: React.FC = () => {
   };
 
   return (
-    <div className="p-8 flex flex-col min-h-screen">
-      <div className="flex-grow mt-16">
+    <div className="p-8 pb-0 pr-0 flex flex-col min-h-screen">
+      <div className="flex-grow mt-16 pr-8">
         <div className="grid grid-cols-6 gap-8 ">
           {/* 왼쪽 섹션 */}
           <div className="col-span-2">
@@ -152,21 +153,7 @@ const Mypage: React.FC = () => {
       </div>
 
       {/* 푸터 */}
-      <div className="border-t border-white/10 mt-auto">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between py-2">
-            <div className="text-13 text-white/50">
-              <span>Un:Retired</span>
-              <span className="ml-2">text</span>
-            </div>
-            <div className="flex gap-4 text-13 text-white/50">
-              <a href="#" className="hover:text-white">크리에이터 이용 약관</a>
-              <span>|</span>
-              <a href="#" className="hover:text-white">채용 및 대외 협력</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Footer/>
     </div>
   );
 };

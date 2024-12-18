@@ -1,13 +1,25 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { ChevronRight } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [activeMenu, setActiveMenu] = useState('');
 
   const handleLogoClick = () => {
     navigate('/main');
   };
+
+  const handleMenuClick = (menu: string) => {
+    setActiveMenu(menu);
+    navigate(`/${menu}`);
+  };
+
+  useEffect(() => {
+    const path = location.pathname.split('/')[1];
+    setActiveMenu(path);
+  }, [location.pathname]);
 
   return (
     <aside className='fixed top-0 left-0 bottom-0 w-[240px] bg-neutral-black text-white'>
@@ -27,14 +39,24 @@ const Sidebar: React.FC = () => {
         <div className='px-4 space-y-4'>
           {/* 메인 페이지 */}
           <div className='space-y-1'>
-            <div className='pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer bg-brand-blue'>
+            <div
+              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${
+                activeMenu === 'main' ? 'bg-brand-blue' : 'hover:bg-white/5'
+              }`}
+              onClick={() => handleMenuClick('main')}
+            >
               <span className='text-16'>메인 페이지</span>
             </div>
           </div>
 
           {/* 강의 관련 메뉴 */}
           <div className='space-y-1'>
-            <div className='pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer hover:bg-white/5'>
+            <div
+              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${
+                activeMenu === 'lecture' ? 'bg-brand-blue' : 'hover:bg-white/5'
+              }`}
+              onClick={() => handleMenuClick('lecture')}
+            >
               <span className='text-16'>강연・강의</span>
               <ChevronRight className='w-4 h-4 text-white/50' />
             </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
+import Footer from '../Layout/Footer'
 
 const MainPage: React.FC = () => {
   // 현재 페이지 상태 관리
@@ -108,21 +109,7 @@ const MainPage: React.FC = () => {
       </div>
 
       {/* 푸터 */}
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between py-2">
-            <div className="text-13 text-white/50">
-              <span>Un:Retired</span>
-              <span className="ml-2">text</span>
-            </div>
-            <div className="flex gap-4 text-13 text-white/50">
-              <a href="#" className="hover:text-white">크리에이터 이용 약관</a>
-              <span>|</span>
-              <a href="#" className="hover:text-white">채용 및 대외 협력</a>
-            </div>
-          </div>
-        </div>
-      </div>
+            <Footer/>
     </div>
   )
 }
