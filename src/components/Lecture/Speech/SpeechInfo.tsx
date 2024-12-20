@@ -1,128 +1,93 @@
 import React, { useState } from 'react';
+import Speech_1 from './Speech_1';
+import Speech_2 from './Speech_2';
+import { Progress } from '@/components/ui/progress';
 
 const SpeechInfo: React.FC = () => {
-    const [activeTab, setActiveTab] = useState('info');
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-    const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+    const [step, setStep] = useState(1);
 
-    const categories = [
-        '경제・금융', '공학・기술', '제조・생산', '연구・개발',
-        '인사・교육', '요리・베이킹', '디자인・예술', '인문학・교양'
-      ]; 
+    const handleNext = () => {
+        if (step < 3) setStep(step + 1);
+    };
+
+    // Progress 바의 진행률을 계산하는 함수
+    const calculateProgress = (currentStep: number) => {
+        switch (currentStep) {
+            case 1:
+                return 0;
+            case 2:
+                return 50;
+            case 3:
+                return 100;
+            default:
+                return 0;
+        }
+    };
+
+    // 현재 단계에 따른 텍스트를 반환하는 함수
+    const getStepText = (currentStep: number) => {
+        switch (currentStep) {
+            case 1:
+                return "강연 기본 정보 작성 중 (1/3)";
+            case 2:
+                return "강연 상세 정보 작성 중 (2/3)";
+            case 3:
+                return "강연 최종 정보 작성 중 (3/3)";
+            default:
+                return "강연 기본 정보 작성 중 (1/3)";
+        }
+    };
 
     return (
         <div className="flex flex-col lg:flex-row p-8 gap-8 mt-16">
-            {/* 왼쪽 섹션 */}
-            <div className="flex-1 space-y-6 text-start">
-                <div className='pb-4 w-auto flex flex-row gap-4 relative'>
-                    <div
-                        className={`w-auto h-auto cursor-pointer ${activeTab === 'info' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('info')}
-                    >
-                        <p className='text-[14px] fontFamily-pretendard'>강연 정보</p>
-                    </div>
-                    <div
-                        className={`w-auto h-auto cursor-pointer ${activeTab === 'curriculum' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('curriculum')}
-                    >
-                        <p className='text-[14px] fontFamily-pretendard'>커리큘럼</p>
-                    </div>
-                    <div
-                        className={`absolute bottom-2 h-[6px] bg-blue-500 transition-all duration-300`}
-                        style={{
-                            width: activeTab === 'info' ? '55px' : '55px',
-                            left: activeTab === 'info' ? '0px' : '65px',
-                        }}
-                    />
-                </div>
-                <div className='ml-4'>
-                    <h1 className="text-[34px] fontFamily-pretendard font-bold">강연 기본 정보</h1>
-
-
-
-                    {/* 강연 제목 */}
-                    <div>
-                        <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 mt-8">강연 제목</h2>
-                        <p className="text-[14px] mb-2 text-white/50">강연을 대표할 수 있는 제목을 추가해주세요.</p>
-                        <input type="text" placeholder="강연 제목 입력란 (최대 50자)" className="w-full p-2 mt-2 bg-neutral-dark-gray rounded" />
-                    </div>
-
-                    {/* 강연 소개 */}
-                    <div>
-                        <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 mt-8">강연 소개</h2>
-                        <p className="text-[14px] text-white/50">어떤 강연을 만들고 싶은지 구체적으로 기입해주세요.</p>
-                        <p className='text-[14px] mb-2 text-white/50'>내용이 많고 전문성이 높을수록 합격률이 올라갑니다.</p>
-                        <textarea placeholder="강연 소개 입력란 (최대 1000자)" className="w-full h-[90px] p-2 mt-2 bg-neutral-dark-gray rounded" />
-                    </div>
-
-                    {/* 카테고리 */}
-                    <div>
-                        <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 mt-8">카테고리</h2>
-                        <div className="flex flex-wrap gap-2">
-                            {categories.map(category => (
-                                <button
-                                    key={category}
-                                    onClick={() => setSelectedCategory(category)}
-                                    className={`py-1 px-3 rounded transition-all duration-300 ${
-                                        selectedCategory === category ? 'bg-brand-yellow text-white' : 'bg-neutral-dark-gray text-white hover:bg-neutral-dark-gray/50'
-                                    }`}
-                                >
-                                    {category}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* 강연 난이도 */}
-                    <div>
-                        <h2 className="text-[20px] font-bold mb-4 mt-8">강연 난이도</h2>
-                        <p className="text-[14px] mb-2 text-white/50">타겟으로 하는 수강생의 역량을 예상하여 선택해주세요.</p>
-                        <div className="space-y-2 flex flex-col gap-2 mt-8">
-                            {[
-                                { level: '가볍게 시작하는 수준', description: '부담 없이 즐길 수 있는 쉬운 강연' },
-                                { level: '호기심을 키우는 수준', description: '기본 개념을 쉽게 알아가는 재미있는 강연' },
-                                { level: '재미있게 배우는 수준', description: '조금 더 깊이 있는 내용을 탐구하는 중간 단계 강연' },
-                                { level: '생각을 확장하는 수준', description: '깊이 있는 주제를 정적으로 사고를 확장시키는 강연' },
-                                { level: '전문적으로 파고드는 수준', description: '심도 있는 내용을 분석하는 전문가용 강연' }
-                            ].map(({ level, description }) => (
-                                <div key={level} className="flex items-center">
-                                    <button
-                                        onClick={() => setSelectedLevel(level)}
-                                        className={`py-1 px-3 rounded w-auto text-left transition-all duration-300 ${
-                                            selectedLevel === level ? 'bg-brand-yellow text-black' : 'bg-neutral-dark-gray text-white hover:bg-neutral-dark-gray/50'
-                                        }`}
-                                    >
-                                        {level}
-                                    </button>
-                                    <p className="text-[14px] text-white/50 ml-4">{description}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+            {step === 1 && <Speech_1 />}
+            {step === 2 && <Speech_2 />}
             {/* 오른쪽 섹션 */}
-            <div className="w-full lg:w-1/3 space-y-6 flex justify-center flex-col items-end">
+            <div className="p-12 lg:w-1/3 space-y-3 ml-14 mt-10">
                 {/* 기획 단계 */}
-                <div className="w-2/3 h-72 bg-neutral-dark-gray p-4 rounded-lg text-start p-6">
+                <div className="bg-neutral-dark-gray p-4 rounded-lg text-start">
                     <h2 className="text-[20px] font-bold mb-2">기획 단계</h2>
-                    <p className="text-[14px] mb-4">강연 기본 정보 작성 중 (1/3)</p>
-                    <button className="bg-gray-500 text-white py-2 px-4 rounded w-full mb-2">임시저장</button>
-                    <button className="bg-gray-500 text-white py-2 px-4 rounded w-full">다음으로</button>
+                    <div className='flex flex-row gap-8 items-center mt-8'>
+                        <p className="text-[12px] mb-4 text-neutral-gray">현재 상태</p>
+                        <div className="relative w-2/3 mb-4">
+                            <Progress value={calculateProgress(step)} className="h-1" />
+                            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between">
+                                <div className={`w-4 h-4 rounded-full border-2 border-white ${step >= 1 ? 'bg-white' : 'bg-gray-500'} -translate-x-2`}>
+                                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white"></span>
+                                </div>
+                                <div className={`w-4 h-4 rounded-full border-2 border-white ${step >= 2 ? 'bg-white' : 'bg-gray-500'}`}>
+                                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white"></span>
+                                </div>
+                                <div className={`w-4 h-4 rounded-full border-2 border-white ${step >= 3 ? 'bg-white' : 'bg-gray-500'} translate-x-2`}>
+                                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p className='text-[16px] fontFamily-pretendard text-white text-center font-bold'>
+                        {getStepText(step)}
+                    </p>
+                    <p className='text-[14px] fontFamily-pretendard text-gray text-start mt-4'>작성 완료후 다음으로 버튼을 눌러 주시면 ,</p>
+                    <p className='text-[14px] fontFamily-pretendard text-gray text-start'>강연 상세 정보 작성 단계로 넘어갑니다.</p>
+                    <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">임시저장</button>
+                    <button onClick={handleNext} className="bg-neutral-gray text-white py-2 px-4 rounded w-full hover:bg-white hover:text-neutral-gray transition-all duration-300">다음으로</button>
                 </div>
 
                 {/* 셀프 마케팅 주소 */}
-                    <div className="bg-neutral-dark-gray p-4 rounded-lg w-2/3 h-64 text-start p-6">
-                        <h2 className="text-[20px] font-bold mb-2">셀프 마케팅 주소</h2>
-                    <p className="text-[14px] mb-4">본인이 직접 운영하는 블로그, 페이스북, 인스타그램, 유튜브 등...</p>
+                <div className="bg-neutral-dark-gray p-4 rounded-lg">
+                    <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 text-start pl-4">셀프 마케팅 주소</h2>
+                    <p className="text-[14px] fontFamily-pretendard text-neutral-light-gray text-start">본인이 직접 운영하는 블로그, 페이스북,</p>
+                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>인스타그램,유튜브 등 어필할 수 있는 사이트의</p>
+                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mb-4'>주소를 남겨주세요</p>
                     <button className="bg-brand-blue text-white py-2 px-4 rounded w-full">셀프 마케팅 URL 생성하기</button>
                 </div>
 
                 {/* 코멘트 */}
                 <div className="bg-neutral-dark-gray p-4 rounded-lg">
-                    <h2 className="text-[20px] font-bold mb-2">코멘트</h2>
-                    <textarea placeholder="코멘트 입력란 (최대 1000자)" className="w-full p-2 bg-neutral-dark-gray rounded h-32 mb-4" />
+                    <h2 className="text-[20px] font-bold mb-2 text-start">코멘트</h2>
+                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mt-8'>자유롭게 의견을 남겨주세요.</p>
+                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>추후 운영진의 답변 예정입니다.</p>
+                    <textarea placeholder="코멘트 입력란 (최대 1000자)" className="w-full p-2 bg-neutral-black rounded h-32 mb-4 mt-4 border-white" />
                     <button className="bg-gray-500 text-white py-2 px-4 rounded w-full">제출하기</button>
                 </div>
             </div>
