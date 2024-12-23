@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
 const Speech_1: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('info');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
 
@@ -12,27 +11,6 @@ const Speech_1: React.FC = () => {
 
   return (
     <div className="flex-1 space-y-6 text-start">
-      <div className='pb-4 w-auto flex flex-row gap-4 relative'>
-        <div
-          className={`w-auto h-auto cursor-pointer ${activeTab === 'info' ? 'font-bold' : ''}`}
-          onClick={() => setActiveTab('info')}
-        >
-          <p className='text-[14px] fontFamily-pretendard'>강연 정보</p>
-        </div>
-        <div
-          className={`w-auto h-auto cursor-pointer ${activeTab === 'curriculum' ? 'font-bold' : ''}`}
-          onClick={() => setActiveTab('curriculum')}
-        >
-          <p className='text-[14px] fontFamily-pretendard'>커리큘럼</p>
-        </div>
-        <div
-          className={`absolute bottom-2 h-[6px] bg-blue-500 transition-all duration-300`}
-          style={{
-            width: activeTab === 'info' ? '55px' : '55px',
-            left: activeTab === 'info' ? '0px' : '65px',
-          }}
-        />
-      </div>
       <div className='ml-4'>
         <h1 className="text-[34px] fontFamily-pretendard font-bold">강연 기본 정보</h1>
 

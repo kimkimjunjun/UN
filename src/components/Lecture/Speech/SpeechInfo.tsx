@@ -1,13 +1,38 @@
 import React, { useState } from 'react';
 import Speech_1 from './Speech_1';
 import Speech_2 from './Speech_2';
+import Speech_3 from './Speech_3';
+import SpeechCurriculum from './SpeechCurriculum';
 import { Progress } from '@/components/ui/progress';
 
 const SpeechInfo: React.FC = () => {
     const [step, setStep] = useState(1);
+    const [activeTab, setActiveTab] = useState('info');
+    const [showConfirmModal, setShowConfirmModal] = useState(false);
 
     const handleNext = () => {
         if (step < 3) setStep(step + 1);
+    };
+
+    const handlePrev = () => {
+        if (step > 1) setStep(step - 1);
+    };
+
+    const renderContent = () => {
+        if (activeTab === 'curriculum') {
+            return <SpeechCurriculum />;
+        }
+
+        switch (step) {
+            case 1:
+                return <Speech_1 />;
+            case 2:
+                return <Speech_2 />;
+            case 3:
+                return <Speech_3 />;
+            default:
+                return null;
+        }
     };
 
     // Progress 바의 진행률을 계산하는 함수
@@ -40,12 +65,38 @@ const SpeechInfo: React.FC = () => {
 
     return (
         <div className="flex flex-col lg:flex-row p-8 gap-8 mt-16">
-            {step === 1 && <Speech_1 />}
-            {step === 2 && <Speech_2 />}
-            {/* 오른쪽 섹션 */}
+            <div className="flex-1">
+                {/* 탭 네비게이션 */}
+                <div className='pb-4 w-auto flex flex-row gap-4 relative mb-6'>
+                    <div
+                        className={`w-auto h-auto cursor-pointer ${activeTab === 'info' ? 'font-bold' : ''}`}
+                        onClick={() => setActiveTab('info')}
+                    >
+                        <p className='text-[14px] fontFamily-pretendard'>강연 정보</p>
+                    </div>
+                    <div
+                        className={`w-auto h-auto cursor-pointer ${activeTab === 'curriculum' ? 'font-bold' : ''}`}
+                        onClick={() => setActiveTab('curriculum')}
+                    >
+                        <p className='text-[14px] fontFamily-pretendard'>커리큘럼</p>
+                    </div>
+                    <div
+                        className={`absolute bottom-2 h-[6px] bg-blue-500 transition-all duration-300`}
+                        style={{
+                            width: '55px',
+                            left: activeTab === 'info' ? '0px' : '65px',
+                        }}
+                    />
+                </div>
+
+                {/* 컨텐츠 영역 */}
+                {renderContent()}
+            </div>
+
+            {/* 사이드바 - 기획 단계 */}
             <div className="p-12 lg:w-1/3 space-y-3 ml-14 mt-10">
                 {/* 기획 단계 */}
-                <div className="bg-neutral-dark-gray p-4 rounded-lg text-start">
+                <div className={`bg-neutral-dark-gray p-4 rounded-lg text-start transition-all duration-300 ${showConfirmModal ? 'mb-4' : ''}`}>
                     <h2 className="text-[20px] font-bold mb-2">기획 단계</h2>
                     <div className='flex flex-row gap-8 items-center mt-8'>
                         <p className="text-[12px] mb-4 text-neutral-gray">현재 상태</p>
@@ -67,10 +118,108 @@ const SpeechInfo: React.FC = () => {
                     <p className='text-[16px] fontFamily-pretendard text-white text-center font-bold'>
                         {getStepText(step)}
                     </p>
-                    <p className='text-[14px] fontFamily-pretendard text-gray text-start mt-4'>작성 완료후 다음으로 버튼을 눌러 주시면 ,</p>
-                    <p className='text-[14px] fontFamily-pretendard text-gray text-start'>강연 상세 정보 작성 단계로 넘어갑니다.</p>
-                    <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">임시저장</button>
-                    <button onClick={handleNext} className="bg-neutral-gray text-white py-2 px-4 rounded w-full hover:bg-white hover:text-neutral-gray transition-all duration-300">다음으로</button>
+                    {step === 3 ? (
+                        <div className="space-y-4">
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start mt-4'>
+                                작성 완료 후 검토하기 버튼을 눌러주시면
+                            </p>
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start'>
+                                작성해주신 기획서를 검토하고 결과를 알려드립니다.
+                            </p>
+                            <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">
+                                임시저장
+                            </button>
+                            <div className="flex gap-2">
+                                <button 
+                                    onClick={handlePrev}
+                                    className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
+                                >
+                                    이전으로
+                                </button>
+                                <button 
+                                    onClick={() => setShowConfirmModal(true)}
+                                    className="bg-brand-yellow text-white py-2 px-4 rounded flex-1 hover:opacity-90 transition-all duration-300"
+                                >
+                                    검토하기
+                                </button>
+                            </div>
+                            
+                            {/* 슬라이드 알림 모달 */}
+                            <div 
+                                className={`overflow-hidden transition-all duration-300 ${
+                                    showConfirmModal ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
+                                }`}
+                            >
+                                <div className="bg-brand-yellow p-4 rounded-lg mt-4 fontFamily-pretendard font-bold">
+                                    <p className='text-center text-[16px]'>알림</p>
+                                    <p className="text-[14px] text-white text-center mb-4">
+                                        운영진 피드백 전까지는 수정이 불가합니다.
+                                    </p>
+                                    <p className="text-[14px] text-white text-center mb-6">
+                                        제출하시겠습니까?
+                                    </p>
+                                    <div className="flex gap-4">
+                                        <button 
+                                            onClick={() => console.log('제출 완료')}
+                                            className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                        >
+                                            예
+                                        </button>
+                                        <button 
+                                            onClick={() => setShowConfirmModal(false)}
+                                            className="flex-1 bg-neutral-gray text-white py-2 rounded hover:bg-gray-600"
+                                        >
+                                            아니오
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ) : step === 2 ? (
+                        <>
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start mt-4'>
+                                작성 완료후 다음으로 버튼을 눌러 주시면 ,
+                            </p>
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start'>
+                                강연 상세 정보 작성 단계로 넘어갑니다.
+                            </p>
+                            <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">
+                                임시저장
+                            </button>
+                            <div className="flex gap-2">
+                                <button 
+                                    onClick={handlePrev}
+                                    className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
+                                >
+                                    이전으로
+                                </button>
+                                <button 
+                                    onClick={handleNext}
+                                    className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
+                                >
+                                    다음으로
+                                </button>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start mt-4'>
+                                작성 완료후 다음으로 버튼을 눌러 주시면 ,
+                            </p>
+                            <p className='text-[14px] fontFamily-pretendard text-gray text-start'>
+                                강연 상세 정보 작성 단계로 넘어갑니다.
+                            </p>
+                            <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">
+                                임시저장
+                            </button>
+                            <button 
+                                onClick={handleNext}
+                                className="bg-neutral-gray text-white py-2 px-4 rounded w-full hover:bg-white hover:text-neutral-gray transition-all duration-300"
+                            >
+                                다음으로
+                            </button>
+                        </>
+                    )}
                 </div>
 
                 {/* 셀프 마케팅 주소 */}

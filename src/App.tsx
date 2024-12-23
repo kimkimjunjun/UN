@@ -8,6 +8,7 @@ import Mypage from './components/Mypage/Mypage'
 import SelectPlanning from './components/Lecture/SelectPlanning'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import SpeechInfo from './components/Lecture/Speech/SpeechInfo'
+import LectureInfo from './components/Lecture/Lect/LectureInfo'
 
 const App: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -84,6 +85,14 @@ const App: React.FC = () => {
           element={
             <Layout>
               <SpeechInfo/>
+            </Layout>
+          }
+        />
+        <Route
+          path="/lectureinfo"
+          element={
+            <Layout>
+              <LectureInfo/>
             </Layout>
           }
         />
