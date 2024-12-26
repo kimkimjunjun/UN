@@ -1,3 +1,4 @@
+import ClickedProfilePicture from '@/components/Modal/ClickedProfilePicture';
 import React, { useState } from 'react';
 
 const Speech_3: React.FC = () => {
@@ -8,12 +9,22 @@ const Speech_3: React.FC = () => {
     email: ''
   });
 
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
+  };
+
+  const handleFileSelect = (file: File) => {
+    setSelectedFile(file);
+    const url = URL.createObjectURL(file);
+    setImageUrl(url);
   };
 
   return (
@@ -23,18 +34,26 @@ const Speech_3: React.FC = () => {
       {/* 프로필 이미지 */}
       <div className="space-y-2">
         <h2 className="text-[20px] fontFamily-pretendard">프로필 이미지</h2>
-        <div className="w-[120px] h-[120px] rounded-full bg-neutral-dark-gray flex items-center justify-center cursor-pointer hover:bg-neutral-gray transition-all duration-300">
-          <svg 
-            width="40" 
-            height="40" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            className="text-white"
-          >
-            <path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
+        <div 
+          className="w-[120px] h-[120px] rounded-full bg-neutral-dark-gray flex items-center justify-center cursor-pointer hover:bg-neutral-gray transition-all duration-300"
+          onClick={() => setIsProfileModalOpen(true)}
+        >
+          {imageUrl ? (
+            <img src={imageUrl} alt="Profile" className="w-full h-full rounded-full object-cover" />
+          ) : (
+            <svg 
+              width="40" 
+              height="40" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              className="text-white"
+            >
+              <path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          )}
         </div>
+        {selectedFile && <span className="text-white">{selectedFile.name}</span>}
       </div>
 
       {/* 강사 닉네임 */}
@@ -97,6 +116,13 @@ const Speech_3: React.FC = () => {
           className="w-full p-4 bg-neutral-dark-gray rounded-lg text-white"
         />
       </div>
+
+      {isProfileModalOpen && (
+        <ClickedProfilePicture 
+          onClose={() => setIsProfileModalOpen(false)} 
+          onFileSelect={handleFileSelect}
+        />
+      )}
     </div>
   );
 };

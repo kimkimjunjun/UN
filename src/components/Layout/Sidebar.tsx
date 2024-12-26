@@ -1,19 +1,34 @@
 import React, { useState, useEffect } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import NotSaveModal from '../Modal/NotSaveModal'
+import useSaveStore from '../../store/useSaveStore'
 
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeMenu, setActiveMenu] = useState('');
-
-  const handleLogoClick = () => {
-    navigate('/main');
-  };
+  const [isNotSaveModalOpen, setIsNotSaveModalOpen] = useState(false);
+  const [nextMenu, setNextMenu] = useState<string | null>(null);
+  const { isSaved } = useSaveStore();
 
   const handleMenuClick = (menu: string) => {
-    setActiveMenu(menu);
-    navigate(`/${menu}`);
+    if (!isSaved) {
+      setNextMenu(menu);
+      setIsNotSaveModalOpen(true);
+    } else {
+      setActiveMenu(menu);
+      navigate(`/${menu}`);
+    }
+  };
+
+  const handleConfirmMenuChange = () => {
+    if (nextMenu) {
+      setActiveMenu(nextMenu);
+      navigate(`/${nextMenu}`);
+      setNextMenu(null);
+    }
+    setIsNotSaveModalOpen(false);
   };
 
   useEffect(() => {
@@ -26,7 +41,7 @@ const Sidebar: React.FC = () => {
       {/* 로고 영역 */}
       <div 
         className='h-16 flex items-center px-4 gap-2 border-b border-white/10 cursor-pointer hover:opacity-80 transition-opacity'
-        onClick={handleLogoClick}
+        onClick={() => handleMenuClick('main')}
       >
         <div className='flex items-center gap-2'>
           <img src="imgs/logo/LoginPage_Logo.png" alt="logo" className='w-10 h-6' />
@@ -100,7 +115,11 @@ const Sidebar: React.FC = () => {
         </div>
       </nav>
 
-
+      <NotSaveModal
+        isOpen={isNotSaveModalOpen}
+        onClose={() => setIsNotSaveModalOpen(false)}
+        onConfirm={handleConfirmMenuChange}
+      />
     </aside>
   )
 }

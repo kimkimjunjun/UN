@@ -4,15 +4,24 @@ import Speech_2 from './Lecture_2';
 import Speech_3 from './Lecture_3';
 import SpeechCurriculum from './LectureCurriculum';
 import { Progress } from '@/components/ui/progress';
+import AfterSaveModal from '../../Modal/AfterSaveModal';
+
 
 const LectureInfo: React.FC = () => {
     const [step, setStep] = useState(1);
     const [activeTab, setActiveTab] = useState('info');
     const [showConfirmModal, setShowConfirmModal] = useState(false);
+    const [isAfterSaveModalOpen, setIsAfterSaveModalOpen] = useState(false);
 
     const handleNext = () => {
+        setIsAfterSaveModalOpen(true);
+    };
+
+    const handleSaveAndNavigate = () => {
+        setIsAfterSaveModalOpen(false);
         if (step < 3) setStep(step + 1);
     };
+
 
     const handlePrev = () => {
         if (step > 1) setStep(step - 1);
@@ -130,25 +139,24 @@ const LectureInfo: React.FC = () => {
                                 임시저장
                             </button>
                             <div className="flex gap-2">
-                                <button 
+                                <button
                                     onClick={handlePrev}
                                     className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
                                 >
                                     이전으로
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => setShowConfirmModal(true)}
                                     className="bg-brand-yellow text-white py-2 px-4 rounded flex-1 hover:opacity-90 transition-all duration-300"
                                 >
                                     검토하기
                                 </button>
                             </div>
-                            
+
                             {/* 슬라이드 알림 모달 */}
-                            <div 
-                                className={`overflow-hidden transition-all duration-300 ${
-                                    showConfirmModal ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
-                                }`}
+                            <div
+                                className={`overflow-hidden transition-all duration-300 ${showConfirmModal ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
+                                    }`}
                             >
                                 <div className="bg-brand-yellow p-4 rounded-lg mt-4 fontFamily-pretendard font-bold">
                                     <p className='text-center text-[16px]'>알림</p>
@@ -159,13 +167,13 @@ const LectureInfo: React.FC = () => {
                                         제출하시겠습니까?
                                     </p>
                                     <div className="flex gap-4">
-                                        <button 
+                                        <button
                                             onClick={() => console.log('제출 완료')}
                                             className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
                                         >
                                             예
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={() => setShowConfirmModal(false)}
                                             className="flex-1 bg-neutral-gray text-white py-2 rounded hover:bg-gray-600"
                                         >
@@ -187,13 +195,13 @@ const LectureInfo: React.FC = () => {
                                 임시저장
                             </button>
                             <div className="flex gap-2">
-                                <button 
+                                <button
                                     onClick={handlePrev}
                                     className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
                                 >
                                     이전으로
                                 </button>
-                                <button 
+                                <button
                                     onClick={handleNext}
                                     className="bg-neutral-gray text-white py-2 px-4 rounded flex-1 hover:bg-white hover:text-neutral-gray transition-all duration-300"
                                 >
@@ -212,7 +220,7 @@ const LectureInfo: React.FC = () => {
                             <button className="bg-neutral-gray text-white py-2 px-4 rounded w-full mb-2 mt-8 hover:bg-white hover:text-neutral-gray transition-all duration-300">
                                 임시저장
                             </button>
-                            <button 
+                            <button
                                 onClick={handleNext}
                                 className="bg-neutral-gray text-white py-2 px-4 rounded w-full hover:bg-white hover:text-neutral-gray transition-all duration-300"
                             >
@@ -240,6 +248,12 @@ const LectureInfo: React.FC = () => {
                     <button className="bg-gray-500 text-white py-2 px-4 rounded w-full">제출하기</button>
                 </div>
             </div>
+
+            <AfterSaveModal
+                isOpen={isAfterSaveModalOpen}
+                onClose={() => setIsAfterSaveModalOpen(false)}
+                onConfirm={handleSaveAndNavigate}
+            />
         </div>
     );
 };

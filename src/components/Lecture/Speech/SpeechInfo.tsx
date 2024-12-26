@@ -1,21 +1,86 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Speech_1 from './Speech_1';
 import Speech_2 from './Speech_2';
 import Speech_3 from './Speech_3';
 import SpeechCurriculum from './SpeechCurriculum';
 import { Progress } from '@/components/ui/progress';
+import AfterSaveModal from '../../Modal/AfterSaveModal';
+import NotSaveModal from '../../Modal/NotSaveModal';
+import useSaveStore from '../../../store/useSaveStore';
+import ClickedSelfMarketing from '@/components/Modal/ClickedSelfMarketing';
+import useUrlStore from '@/store/useUrlStore';
 
 const SpeechInfo: React.FC = () => {
     const [step, setStep] = useState(1);
     const [activeTab, setActiveTab] = useState('info');
     const [showConfirmModal, setShowConfirmModal] = useState(false);
+    const [isAfterSaveModalOpen, setIsAfterSaveModalOpen] = useState(false);
+    const [isNotSaveModalOpen, setIsNotSaveModalOpen] = useState(false);
+    const [nextTab, setNextTab] = useState<string | null>(null);
+    const { isSaved, setIsSaved } = useSaveStore();
+    const [isMarketingModalOpen, setIsMarketingModalOpen] = useState(false);
+    const { urls } = useUrlStore();
+
+    useEffect(() => {
+        // SpeechInfo에 들어왔을 때 isSaved를 false로 설정
+        setIsSaved(false);
+
+        // 컴포넌트를 떠날 때 isSaved를 true로 설정
+        return () => {
+            setIsSaved(true);
+        };
+    }, [setIsSaved]);
+
+    useEffect(() => {
+        const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+            if (!isSaved) {
+                event.preventDefault();
+                event.returnValue = ''; // 이 줄은 일부 브라우저에서 필요합니다.
+            }
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, [isSaved]);
 
     const handleNext = () => {
-        if (step < 3) setStep(step + 1);
+        setIsAfterSaveModalOpen(true);
+    };
+
+    const handleSaveAndNavigate = () => {
+        setIsAfterSaveModalOpen(false);
+        setIsSaved(true); // 저장 상태를 true로 설정
+        if (step < 3) {
+            setStep(step + 1);
+            setIsSaved(false); // 다음 단계로 넘어갈 때 저장 상태를 false로 설정
+        }
     };
 
     const handlePrev = () => {
-        if (step > 1) setStep(step - 1);
+        if (step > 1) {
+            setStep(step - 1);
+            setIsSaved(false); // 이전 단계로 돌아갈 때 저장 상태를 false로 설정
+        }
+    };
+
+    const handleTabChange = (tab: string) => {
+        if (!isSaved) {
+            setNextTab(tab);
+            setIsNotSaveModalOpen(true);
+        } else {
+            setActiveTab(tab);
+        }
+    };
+
+    const handleConfirmTabChange = () => {
+        if (nextTab) {
+            setActiveTab(nextTab);
+            setNextTab(null);
+        }
+        setIsNotSaveModalOpen(false);
     };
 
     const renderContent = () => {
@@ -70,13 +135,13 @@ const SpeechInfo: React.FC = () => {
                 <div className='pb-4 w-auto flex flex-row gap-4 relative mb-6'>
                     <div
                         className={`w-auto h-auto cursor-pointer ${activeTab === 'info' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('info')}
+                        onClick={() => handleTabChange('info')}
                     >
                         <p className='text-[14px] fontFamily-pretendard'>강연 정보</p>
                     </div>
                     <div
                         className={`w-auto h-auto cursor-pointer ${activeTab === 'curriculum' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('curriculum')}
+                        onClick={() => handleTabChange('curriculum')}
                     >
                         <p className='text-[14px] fontFamily-pretendard'>커리큘럼</p>
                     </div>
@@ -225,10 +290,27 @@ const SpeechInfo: React.FC = () => {
                 {/* 셀프 마케팅 주소 */}
                 <div className="bg-neutral-dark-gray p-4 rounded-lg">
                     <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 text-start pl-4">셀프 마케팅 주소</h2>
-                    <p className="text-[14px] fontFamily-pretendard text-neutral-light-gray text-start">본인이 직접 운영하는 블로그, 페이스북,</p>
-                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>인스타그램,유튜브 등 어필할 수 있는 사이트의</p>
-                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mb-4'>주소를 남겨주세요</p>
-                    <button className="bg-brand-blue text-white py-2 px-4 rounded w-full">셀프 마케팅 URL 생성하기</button>
+                    {urls.length === 0 ? (
+                        <>
+                            <p className="text-[14px] fontFamily-pretendard text-neutral-light-gray text-start">본인이 직접 운영하는 블로그, 페이스북,</p>
+                            <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>인스타그램,유튜브 등 어필할 수 있는 사이트의</p>
+                            <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mb-4'>주소를 남겨주세요</p>
+                        </>
+                    ) : (
+                        <div className="space-y-2 text-start my-4 fontFamily-pretendard font-bold">
+                            {urls.map((url: string, index: number) => (
+                                <div key={index} className="text-white">
+                                    {url}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                    <button 
+                        onClick={() => setIsMarketingModalOpen(true)}
+                        className="bg-brand-blue text-white py-2 px-4 rounded w-full"
+                    >
+                        셀프 마케팅 URL 생성하기
+                    </button>
                 </div>
 
                 {/* 코멘트 */}
@@ -240,6 +322,22 @@ const SpeechInfo: React.FC = () => {
                     <button className="bg-gray-500 text-white py-2 px-4 rounded w-full">제출하기</button>
                 </div>
             </div>
+
+            <AfterSaveModal
+                isOpen={isAfterSaveModalOpen}
+                onClose={() => setIsAfterSaveModalOpen(false)}
+                onConfirm={handleSaveAndNavigate}
+            />
+
+            <NotSaveModal
+                isOpen={isNotSaveModalOpen}
+                onClose={() => setIsNotSaveModalOpen(false)}
+                onConfirm={handleConfirmTabChange}
+            />
+
+            {isMarketingModalOpen && (
+                <ClickedSelfMarketing onClose={() => setIsMarketingModalOpen(false)} />
+            )}
         </div>
     );
 };
