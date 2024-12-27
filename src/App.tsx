@@ -9,6 +9,9 @@ import SelectPlanning from './components/Lecture/SelectPlanning'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import SpeechInfo from './components/Lecture/Speech/SpeechInfo'
 import LectureInfo from './components/Lecture/Lect/LectureInfo'
+import AdminPage from './components/Admin/AdminPage'
+import SpeechVolunteer from './components/Admin/SpeechVolunteer'
+import LectureVolunteer from './components/Admin/LectureVolunteer'
 
 const App: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -93,6 +96,34 @@ const App: React.FC = () => {
           element={
             <Layout>
               <LectureInfo/>
+            </Layout>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <Layout>
+              {isLoggedIn ? (
+                <AdminPage/>
+              ) : (
+                <Navigate to="/" replace />
+              )}
+            </Layout>
+          }
+        />
+        <Route
+          path="/admin/speech-volunteer"
+          element={
+            <Layout>
+              <SpeechVolunteer/>
+            </Layout>
+          }
+        />
+        <Route
+          path="/admin/lecture-volunteer"
+          element={
+            <Layout>
+              <LectureVolunteer/>
             </Layout>
           }
         />

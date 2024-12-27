@@ -9,6 +9,7 @@ import NotSaveModal from '../../Modal/NotSaveModal';
 import useSaveStore from '../../../store/useSaveStore';
 import ClickedSelfMarketing from '@/components/Modal/ClickedSelfMarketing';
 import useUrlStore from '@/store/useUrlStore';
+import useModalStore from '@/store/useModalStore';
 
 const SpeechInfo: React.FC = () => {
     const [step, setStep] = useState(1);
@@ -18,8 +19,8 @@ const SpeechInfo: React.FC = () => {
     const [isNotSaveModalOpen, setIsNotSaveModalOpen] = useState(false);
     const [nextTab, setNextTab] = useState<string | null>(null);
     const { isSaved, setIsSaved } = useSaveStore();
-    const [isMarketingModalOpen, setIsMarketingModalOpen] = useState(false);
     const { urls } = useUrlStore();
+    const { isMarketingModalOpen, setIsMarketingModalOpen } = useModalStore();
 
     useEffect(() => {
         // SpeechInfo에 들어왔을 때 isSaved를 false로 설정

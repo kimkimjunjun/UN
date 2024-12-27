@@ -1,17 +1,48 @@
-import React, { useState } from 'react';
-import Speech_1 from './Lecture_1';
-import Speech_2 from './Lecture_2';
-import Speech_3 from './Lecture_3';
-import SpeechCurriculum from './LectureCurriculum';
+import React, { useState, useEffect } from 'react';
+import Lecture_1 from './Lecture_1';
+import Lecture_2 from './Lecture_2';
+import Lecture_3 from './Lecture_3';
+import LectureCurriculum from './LectureCurriculum';
 import { Progress } from '@/components/ui/progress';
 import AfterSaveModal from '../../Modal/AfterSaveModal';
-
+import useSaveStore from '../../../store/useSaveStore';
+import useUrlStore from '../../../store/useUrlStore';
+import useModalStore from '../../../store/useModalStore';
+import NotSaveModal from '@/components/Modal/NotSaveModal';
+import ClickedSelfMarketing from '@/components/Modal/ClickedSelfMarketing';
 
 const LectureInfo: React.FC = () => {
     const [step, setStep] = useState(1);
     const [activeTab, setActiveTab] = useState('info');
     const [showConfirmModal, setShowConfirmModal] = useState(false);
     const [isAfterSaveModalOpen, setIsAfterSaveModalOpen] = useState(false);
+    const [isNotSaveModalOpen, setIsNotSaveModalOpen] = useState(false);
+    const [nextTab, setNextTab] = useState<string | null>(null);
+    const { isSaved, setIsSaved } = useSaveStore();
+    const { urls } = useUrlStore();
+    const { isMarketingModalOpen, setIsMarketingModalOpen } = useModalStore();
+
+    useEffect(() => {
+        setIsSaved(false);
+        return () => {
+            setIsSaved(true);
+        };
+    }, [setIsSaved]);
+
+    useEffect(() => {
+        const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+            if (!isSaved) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, [isSaved]);
 
     const handleNext = () => {
         setIsAfterSaveModalOpen(true);
@@ -19,32 +50,54 @@ const LectureInfo: React.FC = () => {
 
     const handleSaveAndNavigate = () => {
         setIsAfterSaveModalOpen(false);
-        if (step < 3) setStep(step + 1);
+        setIsSaved(true);
+        if (step < 3) {
+            setStep(step + 1);
+            setIsSaved(false);
+        }
     };
 
-
     const handlePrev = () => {
-        if (step > 1) setStep(step - 1);
+        if (step > 1) {
+            setStep(step - 1);
+            setIsSaved(false);
+        }
+    };
+
+    const handleTabChange = (tab: string) => {
+        if (!isSaved) {
+            setNextTab(tab);
+            setIsNotSaveModalOpen(true);
+        } else {
+            setActiveTab(tab);
+        }
+    };
+
+    const handleConfirmTabChange = () => {
+        if (nextTab) {
+            setActiveTab(nextTab);
+            setNextTab(null);
+        }
+        setIsNotSaveModalOpen(false);
     };
 
     const renderContent = () => {
         if (activeTab === 'curriculum') {
-            return <SpeechCurriculum />;
+            return <LectureCurriculum />;
         }
 
         switch (step) {
             case 1:
-                return <Speech_1 />;
+                return <Lecture_1 />;
             case 2:
-                return <Speech_2 />;
+                return <Lecture_2 />;
             case 3:
-                return <Speech_3 />;
+                return <Lecture_3 />;
             default:
                 return null;
         }
     };
 
-    // Progress 바의 진행률을 계산하는 함수
     const calculateProgress = (currentStep: number) => {
         switch (currentStep) {
             case 1:
@@ -58,7 +111,6 @@ const LectureInfo: React.FC = () => {
         }
     };
 
-    // 현재 단계에 따른 텍스트를 반환하는 함수
     const getStepText = (currentStep: number) => {
         switch (currentStep) {
             case 1:
@@ -75,17 +127,16 @@ const LectureInfo: React.FC = () => {
     return (
         <div className="flex flex-col lg:flex-row p-8 gap-8 mt-16">
             <div className="flex-1">
-                {/* 탭 네비게이션 */}
                 <div className='pb-4 w-auto flex flex-row gap-4 relative mb-6'>
                     <div
                         className={`w-auto h-auto cursor-pointer ${activeTab === 'info' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('info')}
+                        onClick={() => handleTabChange('info')}
                     >
                         <p className='text-[14px] fontFamily-pretendard'>강의 정보</p>
                     </div>
                     <div
                         className={`w-auto h-auto cursor-pointer ${activeTab === 'curriculum' ? 'font-bold' : ''}`}
-                        onClick={() => setActiveTab('curriculum')}
+                        onClick={() => handleTabChange('curriculum')}
                     >
                         <p className='text-[14px] fontFamily-pretendard'>커리큘럼</p>
                     </div>
@@ -98,13 +149,10 @@ const LectureInfo: React.FC = () => {
                     />
                 </div>
 
-                {/* 컨텐츠 영역 */}
                 {renderContent()}
             </div>
 
-            {/* 사이드바 - 기획 단계 */}
             <div className="p-12 lg:w-1/3 space-y-3 ml-14 mt-10">
-                {/* 기획 단계 */}
                 <div className={`bg-neutral-dark-gray p-4 rounded-lg text-start transition-all duration-300 ${showConfirmModal ? 'mb-4' : ''}`}>
                     <h2 className="text-[20px] font-bold mb-2">기획 단계</h2>
                     <div className='flex flex-row gap-8 items-center mt-8'>
@@ -153,7 +201,6 @@ const LectureInfo: React.FC = () => {
                                 </button>
                             </div>
 
-                            {/* 슬라이드 알림 모달 */}
                             <div
                                 className={`overflow-hidden transition-all duration-300 ${showConfirmModal ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
                                     }`}
@@ -230,16 +277,31 @@ const LectureInfo: React.FC = () => {
                     )}
                 </div>
 
-                {/* 셀프 마케팅 주소 */}
                 <div className="bg-neutral-dark-gray p-4 rounded-lg">
                     <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 text-start pl-4">셀프 마케팅 주소</h2>
-                    <p className="text-[14px] fontFamily-pretendard text-neutral-light-gray text-start">본인이 직접 운영하는 블로그, 페이스북,</p>
-                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>인스타그램,유튜브 등 어필할 수 있는 사이트의</p>
-                    <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mb-4'>주소를 남겨주세요</p>
-                    <button className="bg-brand-blue text-white py-2 px-4 rounded w-full">셀프 마케팅 URL 생성하기</button>
+                    {urls.length === 0 ? (
+                        <>
+                            <p className="text-[14px] fontFamily-pretendard text-neutral-light-gray text-start">본인이 직접 운영하는 블로그, 페이스북,</p>
+                            <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start'>인스타그램,유튜브 등 어필할 수 있는 사이트의</p>
+                            <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mb-4'>주소를 남겨주세요</p>
+                        </>
+                    ) : (
+                        <div className="space-y-2 text-start my-4 fontFamily-pretendard font-bold">
+                            {urls.map((url: string, index: number) => (
+                                <div key={index} className="text-white">
+                                    {url}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                    <button
+                        onClick={() => setIsMarketingModalOpen(true)}
+                        className="bg-brand-blue text-white py-2 px-4 rounded w-full"
+                    >
+                        셀프 마케팅 URL 생성하기
+                    </button>
                 </div>
 
-                {/* 코멘트 */}
                 <div className="bg-neutral-dark-gray p-4 rounded-lg">
                     <h2 className="text-[20px] font-bold mb-2 text-start">코멘트</h2>
                     <p className='text-[14px] fontFamily-pretendard text-neutral-light-gray text-start mt-8'>자유롭게 의견을 남겨주세요.</p>
@@ -254,6 +316,15 @@ const LectureInfo: React.FC = () => {
                 onClose={() => setIsAfterSaveModalOpen(false)}
                 onConfirm={handleSaveAndNavigate}
             />
+
+            <NotSaveModal
+                isOpen={isNotSaveModalOpen}
+                onClose={() => setIsNotSaveModalOpen(false)}
+                onConfirm={handleConfirmTabChange}
+            />
+            {isMarketingModalOpen && (
+                <ClickedSelfMarketing onClose={() => setIsMarketingModalOpen(false)} />
+            )}
         </div>
     );
 };

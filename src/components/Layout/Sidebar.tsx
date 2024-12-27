@@ -39,7 +39,7 @@ const Sidebar: React.FC = () => {
   return (
     <aside className='fixed top-0 left-0 bottom-0 w-[240px] bg-neutral-black text-white'>
       {/* 로고 영역 */}
-      <div 
+      <div
         className='h-16 flex items-center px-4 gap-2 border-b border-white/10 cursor-pointer hover:opacity-80 transition-opacity'
         onClick={() => handleMenuClick('main')}
       >
@@ -55,9 +55,8 @@ const Sidebar: React.FC = () => {
           {/* 메인 페이지 */}
           <div className='space-y-1'>
             <div
-              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${
-                activeMenu === 'main' ? 'bg-brand-blue' : 'hover:bg-white/5'
-              }`}
+              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${activeMenu === 'main' ? 'bg-brand-blue' : 'hover:bg-white/5'
+                }`}
               onClick={() => handleMenuClick('main')}
             >
               <span className='text-16'>메인 페이지</span>
@@ -67,9 +66,8 @@ const Sidebar: React.FC = () => {
           {/* 강의 관련 메뉴 */}
           <div className='space-y-1'>
             <div
-              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${
-                activeMenu === 'lecture' ? 'bg-brand-blue' : 'hover:bg-white/5'
-              }`}
+              className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${activeMenu === 'lecture' ? 'bg-brand-blue' : 'hover:bg-white/5'
+                }`}
               onClick={() => handleMenuClick('lecture')}
             >
               <span className='text-16'>강연・강의</span>
@@ -107,7 +105,10 @@ const Sidebar: React.FC = () => {
               <span className='text-16'>강사 교육 센터</span>
               <ChevronRight className='w-4 h-4 text-white/50' />
             </div>
-            <div className='pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer hover:bg-white/5'>
+            <div className={`pl-4 rounded-md py-2 flex items-center justify-between cursor-pointer transition-colors ${activeMenu === 'admin' ? 'bg-brand-blue' : 'hover:bg-white/5'
+                }`}
+                onClick={() => handleMenuClick('admin')}
+            >
               <span className='text-16'>관리자 페이지</span>
               <ChevronRight className='w-4 h-4 text-white/50' />
             </div>
