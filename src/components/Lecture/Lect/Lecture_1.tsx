@@ -3,11 +3,16 @@ import React, { useState } from 'react';
 const Lecture_1: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const [text, setText] = useState('');
 
   const categories = [
     '경제・금융', '공학・기술', '제조・생산', '연구・개발',
     '인사・교육', '요리・베이킹', '디자인・예술', '인문학・교양'
   ];
+
+  const handleTextChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setText(event.target.value);
+  };
 
   return (
     <div className="flex-1 space-y-6 text-start">
@@ -26,7 +31,15 @@ const Lecture_1: React.FC = () => {
           <h2 className="text-[20px] fontFamily-pretendard font-bold mb-2 mt-8">강의 소개</h2>
           <p className="text-[14px] text-white/50">어떤 강연을 만들고 싶은지 구체적으로 기입해주세요.</p>
           <p className='text-[14px] mb-2 text-white/50'>내용이 많고 전문성이 높을수록 합격률이 올라갑니다.</p>
-          <textarea placeholder="강연 소개 입력란 (최대 1000자)" className="w-full h-[90px] p-2 mt-2 bg-neutral-dark-gray rounded" />
+          <div className="relative">
+            <textarea
+              placeholder="강연 소개 입력란 (최대 1000자)"
+              className="w-full h-[90px] p-2 mt-2 bg-neutral-dark-gray rounded"
+              value={text}
+              onChange={handleTextChange}
+            />
+            <span className="absolute top-2 right-2 text-white/50">{text.length} / 1000</span>
+          </div>
         </div>
 
         {/* 카테고리 */}
