@@ -15,7 +15,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   }
 
   return (
-    <div className='flex flex-col min-h-screen'>
+    <div className='flex flex-col h-[calc(100vh-100px)]'>
       {/* 메인 컨텐츠 영역 */}
       <div className='flex-1 flex flex-col items-center justify-center gap-8'>
         {/* 로고 및 환영 메시지 */}
@@ -61,25 +61,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         </div>
       </div>
 
-      {/* 푸터 영역 */}
-      <div className='w-full border-t border-white/10'>
-        <div className='container mx-auto px-4'>
-          <div className='flex justify-between py-2'>
-            {/* 왼쪽: Un:Retired text */}
-            <div className='text-13 text-white/50'>
-              <span>Un:Retired</span>
-              <span className='ml-2'>text</span>
-            </div>
-            
-            {/* 오른쪽: 약��� 링크 */}
-            <div className='flex gap-4 text-13 text-white/50'>
-              <a href="#" className='hover:text-white'>크리에이터 이용 약관</a>
-              <span>|</span>
-              <a href="#" className='hover:text-white'>채용 및 대외 협력</a>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   )
 }

@@ -37,7 +37,7 @@ const Sidebar: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <aside className='fixed top-0 left-0 bottom-0 w-[240px] bg-neutral-black text-white'>
+    <aside className='fixed top-0 left-0 bottom-0 w-[240px] h-2/3 bg-neutral-black text-white'>
       {/* 로고 영역 */}
       <div
         className='h-16 flex items-center px-4 gap-2 border-b border-white/10 cursor-pointer hover:opacity-80 transition-opacity'
