@@ -13,11 +13,9 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://dev.unretired.co.kr",
+        target: "https://15.165.14.244",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
-        secure: false,
-        ws: true,
+        secure: true,
       },
     },
   },
