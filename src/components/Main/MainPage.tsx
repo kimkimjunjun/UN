@@ -35,23 +35,21 @@ const MainPage: React.FC = () => {
   return (
     <div className="mt-[78px] h-auto flex flex-col">
       {/* 메인 컨텐츠 */}
-      <div className="flex-1 p-8">
-        <div className="grid grid-cols-1 min-[480px]:grid-cols-6 gap-8">
+      <div className="flex">
+        <div className="flex flex-col md:flex-row gap-8">
           {/* 왼쪽 섹션 */}
-          <div className="col-span-2 flex items-center justify-center">
-            <div className="min-[480px]:mb-[350px] text-start">
-              <h1 className="text-[42px] fontFamily-pretendard font-bold mb-2">
+          <div className="w-full col-span-2 flex items-center justify-start">
+            <div className="md:mb-[350px] text-start flex flex-col gap-[24px] py-[32px] px-[24px]">
+              <div className="w-full heading-L text-white-100">
                 안녕하세요,
-              </h1>
-              <h2 className="text-[42px] fontFamily-pretendard font-bold mb-4">
+                <br />
                 지원자님.
-              </h2>
-              <p className="text-[20px] fontFamily-pretendard text-white">
+              </div>
+              <div className="title-M text-white-100">
                 좌측 강연・강의를 눌러
-              </p>
-              <p className="text-[20px] fontFamily-pretendard text-white">
+                <br />
                 기본정보를 작성해주세요.
-              </p>
+              </div>
             </div>
           </div>
 
