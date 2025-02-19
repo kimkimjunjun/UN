@@ -1,4 +1,4 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
 
 @tailwind base;
 @tailwind components;
@@ -36,7 +36,11 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  font-family: 'Pretendard', sans-serif;
+  font-family: "Pretendard", sans-serif;
+}
+
+.fontFamily-pretendard {
+  font-family: "Pretendard", sans-serif;
 }
 
 h1 {
@@ -60,7 +64,7 @@ button:hover {
 }
 /* button:focus, */
 /* button:focus-visible { */
-  /* outline: 4px auto -webkit-focus-ring-color; */
+/* outline: 4px auto -webkit-focus-ring-color; */
 /* } */
 
 @media (prefers-color-scheme: light) {
@@ -154,5 +158,80 @@ button:hover {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .font-base {
+    @apply tracking-[-0.6px] leading-[1.5] fontFamily-pretendard;
+  }
+  .heading-L {
+    @apply font-base font-black text-[40px];
+  }
+  .heading-M {
+    @apply font-base font-bold text-[36px];
+  }
+  .heading-S {
+    @apply font-base font-bold text-[32px];
+  }
+  .title-L {
+    @apply font-base font-bold text-[28px];
+  }
+  .title-M {
+    @apply font-base font-bold text-[24px];
+  }
+  .title-S {
+    @apply font-base font-bold text-[20px];
+  }
+  .title-XS {
+    @apply font-base font-bold text-[16px];
+  }
+  .title-XXS {
+    @apply font-base font-bold text-[14px];
+  }
+  .body-L {
+    @apply font-base font-normal text-[16px];
+  }
+  .body-M {
+    @apply font-base font-normal text-[14px];
+  }
+  .body-S {
+    @apply font-base font-normal text-[12px];
+  }
+  .text-white-100 {
+    @apply text-[#F8F8F8];
+  }
+  .text-black-85 {
+    @apply text-[#000000] opacity-85;
+  }
+  .text-grey-2 {
+    @apply text-[#828282];
+  }
+  .bg-naver {
+    @apply bg-[#03C75A] hover:bg-[#03C75A]/90;
+  }
+  .bg-kakao {
+    @apply bg-[#FEE500] hover:bg-[#FEE500]/90;
+  }
+  .bg-google {
+    @apply bg-[#F8F8F8] hover:bg-[#F8F8F8]/90;
+  }
+  .bg-apple {
+    @apply bg-[#F8F8F8] hover:bg-[#F8F8F8]/90;
+  }
+  .bg-grey-3 {
+    @apply bg-[#242323];
+  }
+  .main-page-logo {
+    @apply w-[250px] h-[138px];
+  }
+  .login-btn {
+    @apply w-full h-[55px] title-XS px-[36px] items-center relative rounded-[10px];
+  }
+  .login-btn-icon {
+    @apply absolute w-[20px] h-[20px] left-[36px] top-[17.5px] bottom-[17.5px];
+  }
+  .login-btn-text {
+    @apply absolute top-[15.5px] bottom-[15.5px] left-0 right-0;
+  }
+  .border-radius-sns-login {
+    @apply rounded-tl-[100px] rounded-tr-[100px] rounded-bl-[100px];
   }
 }

@@ -1,68 +1,97 @@
-import React from 'react'
-import { Button } from '@/components/ui/button'
-import { useNavigate } from 'react-router-dom'
+import React from "react";
+import {Button} from "@/components/ui/button";
+import {useNavigate} from "react-router-dom";
 
 interface LoginProps {
   onLogin: () => void;
 }
 
-const Login: React.FC<LoginProps> = ({ onLogin }) => {
-  const navigate = useNavigate()
+const Login: React.FC<LoginProps> = ({onLogin}) => {
+  const navigate = useNavigate();
 
   const handleNaverLogin = () => {
-    onLogin()
-    navigate('/main')
-  }
+    onLogin();
+    navigate("/main");
+  };
 
   return (
-    <div className='flex flex-col h-[calc(100vh-100px)]'>
+    <div className='flex flex-col'>
       {/* 메인 컨텐츠 영역 */}
-      <div className='flex-1 flex flex-col items-center justify-center gap-8'>
+      <div className='flex flex-col items-center justify-center flex-1 gap-[40px] mt-[78px] py-[32px] px-[24px]'>
         {/* 로고 및 환영 메시지 */}
-        <div className='flex flex-col items-center gap-6'>
-          <div className='flex items-center gap-2'>
-            <img 
-              src="imgs/logo/LoginPage_Logo.png" 
-              alt="Un:Retired" 
-              className='w-[125px] h-[75px]'
-            />
-          <p className='text-[72px] fontFamily-pretendard font-bold'>Un:Retired</p>
-          </div>
-          <div className='flex flex-col items-center text-white gap-2'>
-            <h1 className='text-[42px] fontFamily-pretendard font-bold'>강사센터에 오신 것을 환영합니다.</h1>
-            <p className='text-[42px] fontFamily-pretendard font-bold'>로그인 후 이용해주세요.</p>
+        <div className='flex flex-col items-center gap-[30px]'>
+          <img
+            src='imgs/logo/logo_symbol1.png'
+            alt='Un:Retired'
+            className='main-page-logo'
+          />
+          <div className='flex flex-col items-center text-white-100 heading-S'>
+            강사센터에 오신 것을 환영합니다.
+            <br />
+            로그인 후 이용해주세요.
           </div>
         </div>
 
-        {/* SNS 로그인 버튼 */}
-        <div className='flex flex-col items-center gap-4 w-full max-w-[320px]'>
-          <p className='text-white/50 text-14'>SNS로 간편하게 로그인하기</p>
-          <div className='flex flex-row w-full gap-3'>
-            <Button 
-              className='w-full h-12 bg-[#00BF19] hover:bg-[#00BF19]/90 text-white'
-              onClick={handleNaverLogin}
-            >
-              <img src="imgs/logo/Naver.png" alt="네이버" className='w-[16px] h-[16px] mr-2' />
-              네이버 로그인
-            </Button>
-            <Button 
-              className='w-full h-12 bg-[#FEE500] hover:bg-[#FEE500]/90 text-black'
-            >
-              <img src="imgs/logo/kakaologo.png" alt="카카오" className='w-[18px] h-[18px] mr-2' />
-              카카오 로그인
-            </Button>
+        {/* SNS로 간편하게 로그인 버튼 */}
+        <div className='flex flex-col items-center w-full gap-[15px]'>
+          <p className='text-white-100 title-S'>SNS로 간편하게 로그인하기</p>
+          <div className='flex flex-col items-center w-[388px] gap-[16px]'>
+            <span className='text-white-100 body-M py-[12px] px-[16px] w-fit bg-grey-3 border-radius-sns-login'>
+              10초만에 간편하게 로그인하기
+            </span>
+            <div className='flex flex-col w-full gap-[12px]'>
+              <div
+                className='login-btn text-white-100 bg-naver'
+                onClick={handleNaverLogin}>
+                <img
+                  src='imgs/Icon/naver_icon.svg'
+                  alt='네이버'
+                  className='login-btn-icon'
+                />
+                <div className='login-btn-text'>네이버 로그인</div>
+              </div>
+              <div className='login-btn text-black-85 bg-kakao'>
+                <img
+                  src='imgs/Icon/kakao_icon.svg'
+                  alt='카카오'
+                  className='login-btn-icon'
+                />
+                <div className='login-btn-text'>카카오 로그인</div>
+              </div>
+              <div className='login-btn text-black-85 bg-google'>
+                <img
+                  src='imgs/Icon/google_icon.svg'
+                  alt='구글'
+                  className='login-btn-icon'
+                />
+                <div className='login-btn-text'>구글 로그인</div>
+              </div>
+              <div className='login-btn text-black-85 bg-apple'>
+                <img
+                  src='imgs/Icon/apple_icon.svg'
+                  alt='애플'
+                  className='login-btn-icon'
+                />
+                <div className='login-btn-text'>애플 로그인</div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* 회원가입 링크 */}
         <div className='flex flex-col items-center gap-2'>
-          <p className='text-white/50 text-14'>아직 Un:Retired의 회원이 아니라면?</p>
-          <a href="#" className='text-14 text-white underline'>이메일로 회원가입하기</a>
+          <p className='body-M text-white-100'>
+            아직 Un:Retired의 회원이 아니라면?
+          </p>
+          <a
+            href='#'
+            className='underline body-M text-white-100'>
+            이메일로 회원가입하기
+          </a>
         </div>
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;
