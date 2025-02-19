@@ -79,6 +79,7 @@ const Header: React.FC = () => {
         } z-40`}
       >
         <div className="w-full h-full flex flex-col">
+          {/* 메뉴 헤더 */}
           <div className="w-full h-[56px] px-[16px] flex flex-row justify-end items-center">
             <div className="flex flex-row gap-[16px]">
               <div onClick={handleAlarmClick}>
@@ -94,6 +95,46 @@ const Header: React.FC = () => {
                   alt="프로필"
                   className="w-[24px] h-[24px] text-white-100"
                 />
+              </div>
+            </div>
+          </div>
+          {/* 메뉴 목록 */}
+          <div className="flex flex-col gap-[49px]">
+            <div className="w-full flex flex-col">
+              <div className="w-full p-[16px] flex justify-between">
+                <div>메인 페이지</div>
+                <div>&gt;</div>
+              </div>
+            </div>
+            <div className="w-full flex flex-col">
+              <div className="w-full p-[16px] flex justify-between">
+                <div>강연 강의</div>
+                <div>&gt;</div>
+              </div>
+              <div className="w-full p-[16px] flex justify-between">
+                성과 분석(준비중)
+              </div>
+              <div className="w-full p-[16px] flex justify-between">
+                Un:retired 초대
+              </div>
+            </div>
+            <div>
+              <div className="w-full p-[16px] flex justify-between">
+                파일 요청 내역
+              </div>
+              <div className="w-full p-[16px] flex justify-between">
+                주문 및 배송 (준비중)
+              </div>
+              <div className="w-full p-[16px] flex justify-between">
+                클래스 정산 (준비중)
+              </div>
+            </div>
+            <div>
+              <div className="w-full p-[16px] flex justify-between">
+                강사 고객 센터
+              </div>
+              <div className="w-full p-[16px] flex justify-between">
+                관리자 페이지
               </div>
             </div>
           </div>
