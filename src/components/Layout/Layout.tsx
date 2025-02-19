@@ -1,23 +1,24 @@
-import React from 'react'
-import Header from './Header'
-import Sidebar from './Sidebar'
-import Footer from './Footer';
+import React from "react";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
+import Footer from "./Footer";
 
 interface LayoutProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className='min-h-screen bg-neutral-black text-white'>
+    <div className="min-h-screen bg-neutral-black text-white">
       <Header />
-      <Sidebar />
-      <main className='ml-[240px] h-full'>
+
+      <main className="h-full w-full flex">
+        <Sidebar />
         {children}
       </main>
       <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

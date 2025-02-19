@@ -54,43 +54,45 @@ const Header: React.FC = () => {
 
   return (
     <div>
-      <header className="fixed top-0 right-0 left-[240px] h-16 bg-neutral-black border-b border-white/10 px-4 flex items-center justify-end overflow-hidden z-50">
-        <div className="flex items-center gap-4 hidden xl:flex">
-          <button
-            className="p-2 bg-transparent rounded-full transition-colors"
-            onClick={handleAlarmClick}
-          >
-            <img
-              src="/imgs/Icon/알림.svg"
-              alt="알람"
-              className={`w-5 h-5 ${
-                isAlarmActive ? "brightness-200" : "brightness-50"
-              } transition-all`}
-            />
-          </button>
-          <button
-            className="p-2 bg-transparent rounded-full transition-colors"
-            onClick={handleUserClick}
-          >
-            <User
-              className={`w-5 h-5 ${
-                isUserActive ? "text-[#f8f8f8]" : "text-[#828282]"
-              } transition-colors`}
-            />
-          </button>
+      <header className="fixed top-0 right-0 left-0 w-full p-[24px] bg-black flex items-center justify-between z-50">
+        <div className="flex flex-row gap-[12px] items-center">
+          <img
+            src="imgs/logo/logo_symbol3.png"
+            alt="logo"
+            className="w-[60px] h-[30px]"
+          />
+          <span className="title-S text-white-100 align-middle">강사 센터</span>
         </div>
-        <div className="flex xl:hidden">
-          <div onClick={() => setIsMenuOpen(true)}>
-            <img
-              src="/imgs/Icon/hamburger_icon.svg"
-              alt="메뉴"
-              className="w-[24px] h-[24px] text-white-100"
-            />
+        <div>
+          <div className="hidden xl:flex flex-row gap-[16px]">
+            <div onClick={handleAlarmClick}>
+              <img
+                src="/imgs/Icon/alarm_icon.svg"
+                alt="알람"
+                className="w-[24px] h-[24px] text-white-100"
+              />
+            </div>
+            <div onClick={handleUserClick}>
+              <img
+                src="/imgs/Icon/person_icon.svg"
+                alt="프로필"
+                className="w-[24px] h-[24px] text-white-100"
+              />
+            </div>
+          </div>
+          <div className="flex xl:hidden">
+            <div onClick={() => setIsMenuOpen(true)}>
+              <img
+                src="/imgs/Icon/hamburger_icon.svg"
+                alt="메뉴"
+                className="w-[24px] h-[24px] text-white-100"
+              />
+            </div>
           </div>
         </div>
       </header>
       <div
-        className={`absolute top-[64px] right-0 h-full bg-grey-3 text-white w-[360px] transition-transform transform ${
+        className={`absolute top-[78px] right-0 h-full bg-grey-3 text-white w-[360px] transition-transform transform ${
           isMenuOpen ? "translate-x-0 flex xl:hidden" : "translate-x-full"
         } z-40`}
       >
@@ -123,7 +125,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("main")}
               >
-                <div>메인 페이지</div>
+                <div className="title-XS text-white-100">메인 페이지</div>
               </div>
             </div>
             <div className="w-full flex flex-col">
@@ -133,7 +135,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("lecture")}
               >
-                <div>강연 강의</div>
+                <div className="title-XS text-white-100">강연 강의</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -150,7 +152,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("performance")}
               >
-                <div>성과 분석(준비중)</div>
+                <div className="title-XS text-white-100">성과 분석(준비중)</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -165,7 +167,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("invite")}
               >
-                <div>Un:retired 초대</div>
+                <div className="title-XS text-white-100">Un:retired 초대</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -184,7 +186,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("request-file-history")}
               >
-                <div>파일 요청 내역</div>
+                <div className="title-XS text-white-100">파일 요청 내역</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -201,7 +203,9 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("purchase-delivery")}
               >
-                <div>주문 및 배송 (준비중)</div>
+                <div className="title-XS text-white-100">
+                  주문 및 배송 (준비중)
+                </div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -218,7 +222,9 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("class-settlement")}
               >
-                <div>클래스 정산 (준비중)</div>
+                <div className="title-XS text-white-100">
+                  클래스 정산 (준비중)
+                </div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -237,7 +243,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("teacher-customer-center")}
               >
-                <div>강사 고객 센터</div>
+                <div className="title-XS text-white-100">강사 고객 센터</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
@@ -252,7 +258,7 @@ const Header: React.FC = () => {
                 }`}
                 onClick={() => handleMenuClick("admin")}
               >
-                <div>관리자 페이지</div>
+                <div className="title-XS text-white-100">관리자 페이지</div>
                 <div>
                   <img
                     src="/imgs/Icon/right_arrow_icon.svg"
