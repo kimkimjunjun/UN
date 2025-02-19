@@ -81,7 +81,7 @@ const MainPage: React.FC = () => {
             </div>
 
             {/* 페이지네이션 */}
-            <div className="flex justify-end items-center gap-2">
+            <div className="flex justify-center items-center gap-2">
               <button
                 onClick={handlePrevPage}
                 className="p-2 text-white/50 bg-black hover:text-white transition-colors"
