@@ -60,27 +60,37 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   const handleGoogleLogin = () => {
     const auth2 = window.gapi.auth2.getAuthInstance();
-    auth2.signIn().then((googleUser) => {
-      const idToken = googleUser.getAuthResponse().id_token;
-      fetch("/api/auth/signin/open-id", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          loginType: "GOOGLE",
-          idToken: idToken,
-        }),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          console.log(data);
-          navigate("/main");
+    auth2
+      .signIn()
+      .then((googleUser) => {
+        const idToken = googleUser.getAuthResponse().id_token;
+        fetch("/api/auth/signin/open-id", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            loginType: "GOOGLE",
+            idToken: idToken,
+          }),
         })
-        .catch((error) => {
-          console.error("Error:", error);
-        });
-    });
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data);
+            onLogin();
+            navigate("/main");
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+          });
+      })
+      .catch((error) => {
+        if (error.error === "popup_closed_by_user") {
+          console.error("Google login popup closed by user");
+        } else {
+          console.error("Google login failed:", error);
+        }
+      });
   };
 
   const handleAppleLogin = () => {
