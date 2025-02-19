@@ -12,7 +12,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="min-h-screen bg-neutral-black text-white">
       <Header />
 
-      <main className="h-full w-full flex">
+      <main className="w-full h-full flex">
         <Sidebar />
         {children}
       </main>

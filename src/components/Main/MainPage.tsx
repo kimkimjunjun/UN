@@ -33,13 +33,13 @@ const MainPage: React.FC = () => {
   };
 
   return (
-    <div className="h-auto flex flex-col">
+    <div className="mt-[78px] h-auto flex flex-col">
       {/* 메인 컨텐츠 */}
       <div className="flex-1 p-8">
-        <div className="grid grid-cols-6 gap-8">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-6 gap-8">
           {/* 왼쪽 섹션 */}
           <div className="col-span-2 flex items-center justify-center">
-            <div className="mb-[350px] text-start">
+            <div className="min-[480px]:mb-[350px] text-start">
               <h1 className="text-[42px] fontFamily-pretendard font-bold mb-2">
                 안녕하세요,
               </h1>

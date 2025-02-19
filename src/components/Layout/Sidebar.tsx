@@ -37,10 +37,10 @@ const Sidebar: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <aside className="">
+    <div className="">
       {/* 메뉴 영역 */}
       <div
-        className={`mt-[78px] left-0 h-full bg-transparent text-white w-[360px] hidden xl:flex`}
+        className={`mt-[78px] left-0 h-full bg-black text-white w-[360px] hidden xl:flex`}
       >
         <div className="w-full h-full flex flex-col">
           {/* 메뉴 목록 */}
@@ -204,7 +204,7 @@ const Sidebar: React.FC = () => {
         onClose={() => setIsNotSaveModalOpen(false)}
         onConfirm={handleConfirmMenuChange}
       />
-    </aside>
+    </div>
   );
 };
 
