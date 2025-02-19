@@ -30,32 +30,34 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   }, []);
 
   const handleKakaoLogin = () => {
-    window.Kakao.Auth.login({
-      success: (authObj) => {
-        console.log(authObj.access_token);
-        fetch("/api/auth/signin/open-id", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            loginType: "KAKAO",
-            idToken: authObj.access_token,
-          }),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            console.log(data);
-            navigate("/main");
-          })
-          .catch((error) => {
-            console.error("Error:", error);
-          });
-      },
-      fail: (err) => {
-        console.error("Kakao login failed:", err);
-      },
-    });
+    // window.Kakao.Auth.login({
+    //   success: (authObj) => {
+    //     console.log(authObj.access_token);
+    //     fetch("/api/auth/signin/open-id", {
+    //       method: "POST",
+    //       headers: {
+    //         "Content-Type": "application/json",
+    //       },
+    //       body: JSON.stringify({
+    //         loginType: "KAKAO",
+    //         idToken: authObj.access_token,
+    //       }),
+    //     })
+    //       .then((res) => res.json())
+    //       .then((data) => {
+    //         console.log(data);
+    //         navigate("/main");
+    //       })
+    //       .catch((error) => {
+    //         console.error("Error:", error);
+    //       });
+    //   },
+    //   fail: (err) => {
+    //     console.error("Kakao login failed:", err);
+    //   },
+    // });
+    onLogin();
+    navigate("/main");
   };
 
   const handleGoogleLogin = () => {

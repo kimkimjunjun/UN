@@ -219,6 +219,9 @@ button:hover {
   .bg-grey-3 {
     @apply bg-[#242323];
   }
+  .bg-blue-2 {
+    @apply bg-[#3348CB];
+  }
   .main-page-logo {
     @apply w-[250px] h-[138px];
   }

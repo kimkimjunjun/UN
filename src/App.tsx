@@ -1,30 +1,31 @@
-import React, { useState } from 'react'
-import './App.css'
-import Layout from './components/Layout/Layout'
-import Login from './components/Login/Login'
-import MainPage from './components/Main/MainPage'
-import Alarm from './components/Alarm/Alarm'
-import Mypage from './components/Mypage/Mypage'
-import SelectPlanning from './components/Lecture/SelectPlanning'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import SpeechInfo from './components/Lecture/Speech/SpeechInfo'
-import LectureInfo from './components/Lecture/Lect/LectureInfo'
-import AdminPage from './components/Admin/AdminPage'
-import SpeechVolunteer from './components/Admin/SpeechVolunteer'
-import LectureVolunteer from './components/Admin/LectureVolunteer'
+import React, { useState } from "react";
+import "./App.css";
+import Layout from "./components/Layout/Layout";
+import Login from "./components/Login/Login";
+import MainPage from "./components/Main/MainPage";
+import Alarm from "./components/Alarm/Alarm";
+import Mypage from "./components/Mypage/Mypage";
+import SelectPlanning from "./components/Lecture/SelectPlanning";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import SpeechInfo from "./components/Lecture/Speech/SpeechInfo";
+import LectureInfo from "./components/Lecture/Lect/LectureInfo";
+import AdminPage from "./components/Admin/AdminPage";
+import SpeechVolunteer from "./components/Admin/SpeechVolunteer";
+import LectureVolunteer from "./components/Admin/LectureVolunteer";
+import NotFountPage from "./components/NotFound/NotFound";
 
 const App: React.FC = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const handleLogin = () => {
-    setIsLoggedIn(true)
-  }
+    setIsLoggedIn(true);
+  };
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route 
-          path="/" 
+        <Route
+          path="/"
           element={
             <Layout>
               {isLoggedIn ? (
@@ -33,53 +34,37 @@ const App: React.FC = () => {
                 <Login onLogin={handleLogin} />
               )}
             </Layout>
-          } 
+          }
         />
-        <Route 
-          path="/main/*" 
+        <Route
+          path="/main/*"
           element={
             <Layout>
-              {isLoggedIn ? (
-                <MainPage />
-              ) : (
-                <Navigate to="/" replace />
-              )}
+              {isLoggedIn ? <MainPage /> : <Navigate to="/" replace />}
             </Layout>
-          } 
+          }
         />
-        <Route 
-          path="/alarm" 
+        <Route
+          path="/alarm"
           element={
             <Layout>
-              {isLoggedIn ? (
-                <Alarm />
-              ) : (
-                <Navigate to="/" replace />
-              )}
+              {isLoggedIn ? <Alarm /> : <Navigate to="/" replace />}
             </Layout>
-          } 
+          }
         />
-        <Route 
-          path="/mypage" 
+        <Route
+          path="/mypage"
           element={
             <Layout>
-              {isLoggedIn ? (
-                <Mypage />
-              ) : (
-                <Navigate to="/" replace />
-              )}
+              {isLoggedIn ? <Mypage /> : <Navigate to="/" replace />}
             </Layout>
-          } 
+          }
         />
         <Route
           path="/lecture"
           element={
             <Layout>
-              {isLoggedIn ? (
-                <SelectPlanning/>
-              ) : (
-                <Navigate to="/" replace />
-              )}
+              {isLoggedIn ? <SelectPlanning /> : <Navigate to="/" replace />}
             </Layout>
           }
         />
@@ -87,7 +72,7 @@ const App: React.FC = () => {
           path="/speechinfo"
           element={
             <Layout>
-              <SpeechInfo/>
+              <SpeechInfo />
             </Layout>
           }
         />
@@ -95,7 +80,7 @@ const App: React.FC = () => {
           path="/lectureinfo"
           element={
             <Layout>
-              <LectureInfo/>
+              <LectureInfo />
             </Layout>
           }
         />
@@ -103,11 +88,7 @@ const App: React.FC = () => {
           path="/admin"
           element={
             <Layout>
-              {isLoggedIn ? (
-                <AdminPage/>
-              ) : (
-                <Navigate to="/" replace />
-              )}
+              {isLoggedIn ? <AdminPage /> : <Navigate to="/" replace />}
             </Layout>
           }
         />
@@ -115,7 +96,7 @@ const App: React.FC = () => {
           path="/admin/speech-volunteer"
           element={
             <Layout>
-              <SpeechVolunteer/>
+              <SpeechVolunteer />
             </Layout>
           }
         />
@@ -123,13 +104,21 @@ const App: React.FC = () => {
           path="/admin/lecture-volunteer"
           element={
             <Layout>
-              <LectureVolunteer/>
+              <LectureVolunteer />
+            </Layout>
+          }
+        />
+        <Route
+          path="/*"
+          element={
+            <Layout>
+              <NotFountPage />
             </Layout>
           }
         />
       </Routes>
     </BrowserRouter>
-  )
-}
+  );
+};
 
-export default App
+export default App;
