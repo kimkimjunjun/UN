@@ -33,13 +33,13 @@ const MainPage: React.FC = () => {
   };
 
   return (
-    <div className="mt-[78px] h-auto flex flex-col">
+    <div className="mt-[78px] w-full h-auto flex flex-col">
       {/* 메인 컨텐츠 */}
-      <div className="flex">
-        <div className="flex flex-col md:flex-row gap-8">
+      <div className="flex flex-col w-full">
+        <div className="flex flex-col md:flex-row md:items-start">
           {/* 왼쪽 섹션 */}
-          <div className="w-full col-span-2 flex items-center justify-start">
-            <div className="md:mb-[350px] text-start flex flex-col gap-[24px] py-[32px] px-[24px]">
+          <div className="flex  items-center justify-start">
+            <div className="text-start flex flex-col gap-[24px] py-[32px] px-[24px] w-[286px]">
               <div className="w-full heading-L text-white-100">
                 안녕하세요,
                 <br />
@@ -54,9 +54,9 @@ const MainPage: React.FC = () => {
           </div>
 
           {/* 오른쪽 섹션 */}
-          <div className="col-span-4">
+          <div className="w-full flex flex-grow-1 flex-col py-[32px] px-[24px]">
             {/* 검색 입력창 */}
-            <div className="relative mb-6 mt-[70px]">
+            <div className="relative">
               <Input
                 type="text"
                 placeholder="검색어를 입력하세요."
