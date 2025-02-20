@@ -31,26 +31,31 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   const handleKakaoLogin = () => {
     // window.Kakao.Auth.login({
-    //   success: (authObj) => {
+    //   success: async (authObj) => {
     //     console.log(authObj.access_token);
-    //     fetch("/api/auth/signin/open-id", {
-    //       method: "POST",
-    //       headers: {
-    //         "Content-Type": "application/json",
-    //       },
-    //       body: JSON.stringify({
-    //         loginType: "KAKAO",
-    //         idToken: authObj.access_token,
-    //       }),
-    //     })
-    //       .then((res) => res.json())
-    //       .then((data) => {
-    //         console.log(data);
-    //         navigate("/main");
-    //       })
-    //       .catch((error) => {
-    //         console.error("Error:", error);
-    //       });
+    //     const res = await fetch(
+    //       "https://un-retired-2zsuqzwiha-du.a.run.app/api/auth/signin/open-id",
+    //       {
+    //         method: "POST",
+    //         headers: {
+    //           "Content-Type": "application/json",
+    //         },
+    //         body: JSON.stringify({
+    //           loginType: "KAKAO",
+    //           idToken: authObj.access_token,
+    //         }),
+    //       }
+    //     );
+    //     console.log("response :", res);
+    //     // .then((res) => res.json())
+    //     // .then((data) => {
+    //     //   console.log("data :", data);
+    //     //   onLogin();
+    //     //   navigate("/main");
+    //     // })
+    //     // .catch((error) => {
+    //     //   console.error("Error:", error);
+    //     // });
     //   },
     //   fail: (err) => {
     //     console.error("Kakao login failed:", err);
@@ -125,7 +130,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col justify-center w-full">
       {/* 메인 컨텐츠 영역 */}
       <div className="flex flex-col items-center justify-center flex-1 gap-[40px] mt-[78px] py-[32px] px-[24px]">
         {/* 로고 및 환영 메시지 */}

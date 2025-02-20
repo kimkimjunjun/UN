@@ -152,6 +152,22 @@ button:hover {
   }
 }
 
+@theme {
+  --color-blue-1: #4059f7;
+  --color-blue-2: #3348cb;
+  --color-orange-1: #f6922e;
+  --color-orange-2: #e87d12;
+  --color-white: #f8f8f8;
+  --color-grey-1: #b2b1b1;
+  --color-grey-2: #828282;
+  --color-grey-3: #242323;
+  --color-black: #000000;
+  --color-white-45: rgba(248, 248, 248, 0.45);
+  --color-white-25: rgba(248, 248, 248, 0.25);
+  --color-stroke-grey: rgba(136, 133, 133, 0.6);
+  --color-line-grey: #39393c;
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -201,6 +217,9 @@ button:hover {
   .text-black-85 {
     @apply text-[#000000] opacity-85;
   }
+  .text-grey-1 {
+    @apply text-[#B2B1B1];
+  }
   .text-grey-2 {
     @apply text-[#828282];
   }
@@ -221,6 +240,9 @@ button:hover {
   }
   .bg-blue-2 {
     @apply bg-[#3348CB];
+  }
+  .border-stroke-grey {
+    @apply border-[#88858599];
   }
   .main-page-logo {
     @apply w-[250px] h-[138px];

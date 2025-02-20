@@ -13,7 +13,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://15.165.14.244",
+        target: "https://un-retired-2zsuqzwiha-du.a.run.app",
         changeOrigin: true,
         secure: true,
       },

@@ -54,28 +54,32 @@ const MainPage: React.FC = () => {
           </div>
 
           {/* 오른쪽 섹션 */}
-          <div className="w-full flex flex-grow-1 flex-col py-[32px] px-[24px]">
+          <div className="w-full flex flex-grow-1 flex-col py-[32px] px-[24px] gap-[12px]">
             {/* 검색 입력창 */}
             <div className="relative">
-              <Input
+              <input
                 type="text"
                 placeholder="검색어를 입력하세요."
-                className="w-full bg-white/5 h-[45px] border-white/10 text-white placeholder:text-white/50"
+                className="w-full bg-grey-3 rounded-[10px] py-[12px] pl-[16px] pr-[61px] placeholder:body-L placeholder:text-grey-2"
               />
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50 w-5 h-5" />
+              <img
+                src="imgs/Icon/search_icon.svg"
+                alt="검색"
+                className="absolute w-[24px] h-[24px] top-[12px] bottom-[12px] right-[16px]"
+              />
             </div>
 
             {/* 공지사항 목록 */}
-            <div className="space-y-4 mb-8">
+            <div className="flex flex-col">
               {notices.map((notice, index) => (
                 <div
                   key={index}
-                  className="flex justify-between items-center p-4 bg-transparent rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                  className="flex flex-row p-[16px] hover:bg-white/10 rounded-[10px] transition-colors cursor-pointer justify-between items-center"
                 >
-                  <span className="text-[16px]">{notice.title}</span>
-                  <span className="text-[14px] text-white/50">
-                    {notice.date}
+                  <span className="title-XS text-white-100">
+                    {notice.title}
                   </span>
+                  <span className="body-L text-grey-1">{notice.date}</span>
                 </div>
               ))}
             </div>
