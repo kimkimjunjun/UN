@@ -1,17 +1,22 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import Footer from "../Layout/Footer";
+import Footer from "../components/layout/Footer";
+import { useNavigate } from "react-router-dom";
 
 const MainPage: React.FC = () => {
+  const navigate = useNavigate();
   // 현재 페이지 상태 관리
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(0);
+
+  // 관리자 유저 여부
+  const isAdminUser = true;
 
   // 임시 공지사항 데이터
-  const notices = Array(8).fill({
-    title: "공지사항 제목",
+  const notices = Array.from({ length: 87 }, (_, index) => ({
+    title: index + 1 + ". 공지사항 제목 ",
     date: "2024. 09. 29",
-  });
+  }));
 
   // 페이지 변경 핸들러
   const handlePageChange = (page: number) => {
@@ -30,6 +35,11 @@ const MainPage: React.FC = () => {
     if (currentPage < 5) {
       setCurrentPage((prev) => prev + 1);
     }
+  };
+
+  const goToWriteNoticePage = () => {
+    console.log("공지사항 작성 페이지로 이동");
+    navigate("/admin/notice/new");
   };
 
   return (
@@ -71,32 +81,52 @@ const MainPage: React.FC = () => {
 
             {/* 공지사항 목록 */}
             <div className="flex flex-col">
-              {notices.map((notice, index) => (
-                <div
-                  key={index}
-                  className="flex flex-row p-[16px] hover:bg-white/10 rounded-[10px] transition-colors cursor-pointer justify-between items-center"
-                >
-                  <span className="title-XS text-white-100">
-                    {notice.title}
-                  </span>
-                  <span className="body-L text-grey-1">{notice.date}</span>
-                </div>
-              ))}
+              {notices
+                .slice(currentPage * 10, (currentPage + 1) * 10)
+                .map((notice, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-row p-[16px] hover:bg-white/10 rounded-[10px] transition-colors cursor-pointer justify-between items-center"
+                  >
+                    <span className="title-XS text-white-100">
+                      {notice.title}
+                    </span>
+                    <span className="body-L text-grey-1">{notice.date}</span>
+                  </div>
+                ))}
             </div>
 
+            {isAdminUser && (
+              <div className="flex flex-row justify-end">
+                <button
+                  className="bg-blue-1 py-[13px] px-[30px] title-XS text-white-100 rounded-[10px] w-[200px] h-[50px]"
+                  onClick={goToWriteNoticePage}
+                >
+                  공지사항 작성
+                </button>
+              </div>
+            )}
+
             {/* 페이지네이션 */}
+            <div className="flex flex-row justify-center items-center"></div>
             <div className="flex justify-center items-center gap-2">
-              <button
-                onClick={handlePrevPage}
-                className="p-2 text-white/50 bg-black hover:text-white transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              {[1, 2, 3, 4, 5].map((page) => (
+              <div className="flex flex-row">
+                <div onClick={handlePrevPage}>
+                  <img
+                    src="imgs/Icon/left_arrow_icon.svg"
+                    alt="이전"
+                    className="w-[24px] h-[24px] cursor-pointer"
+                  />
+                </div>
+              </div>
+              {Array.from(
+                { length: notices.length / 10 },
+                (_, index) => index + 1
+              ).map((page) => (
                 <button
                   key={page}
                   onClick={() => handlePageChange(page)}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors
+                  className={`w-[36px] h-[36px] rounded-full flex items-center justify-center transition-colors
                     ${
                       currentPage === page
                         ? "bg-brand-yellow text-black"

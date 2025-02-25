@@ -1,0 +1,71 @@
+import React, { useState, useEffect } from "react";
+import { IconType } from "react-icons";
+
+import * as FaIcons from "react-icons/fa";
+import * as MdIcons from "react-icons/md";
+import * as HiIcons from "react-icons/hi";
+
+interface IconProps {
+  name: string; // 아이콘 이름 (예: "search", "FaUser")
+  size?: number | string; // 크기 조절 가능 (기본값 24px)
+  color?: string; // 색상 변경 가능 (기본값 "currentColor")
+  className?: string; // 추가 클래스 적용 가능
+}
+
+const libraries = { ...FaIcons, ...MdIcons, ...HiIcons };
+
+const Icon: React.FC<IconProps> = ({
+  name,
+  size = 24,
+  color = "currentColor",
+  className,
+}) => {
+  const [SvgIcon, setSvgIcon] = useState<React.FC<
+    React.SVGProps<SVGSVGElement>
+  > | null>(null);
+  const [isImage, setIsImage] = React.useState(false);
+
+  useEffect(() => {
+    import(`@assets/icons/${name}.svg`)
+      .then((module) => {
+        if (typeof module.default === "string") {
+          setIsImage(true);
+          setSvgIcon(() => module.default);
+        } else {
+          setIsImage(false);
+          setSvgIcon(() => module.default);
+        }
+      })
+      .catch(() => {
+        const ReactIcon = libraries[name as keyof typeof libraries] as IconType;
+        if (ReactIcon) {
+          setSvgIcon(() => ReactIcon);
+        } else {
+          console.error(`Icon "${name}" not found.`);
+        }
+      });
+  }, [name]);
+
+  if (!SvgIcon) return null;
+
+  if (isImage) {
+    return (
+      <img
+        src={SvgIcon as unknown as string}
+        className={className}
+        alt={name}
+        style={{ width: `${size}px`, height: `${size}px` }}
+      />
+    );
+  }
+
+  return (
+    <SvgIcon
+      fill={color}
+      className={className}
+      style={{ width: `${size}px`, height: `${size}px` }}
+    />
+  );
+};
+
+export default Icon;

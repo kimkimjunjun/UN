@@ -1,5 +1,5 @@
 import React from "react";
-import Footer from "../Layout/Footer";
+import Footer from "../layout/Footer";
 
 const NotFountPage: React.FC = () => {
   return (

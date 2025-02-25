@@ -1,4 +1,4 @@
-import path from "path";
+import path, { resolve } from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -7,15 +7,17 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": resolve(__dirname, "src"),
+      "@assets": resolve(__dirname, "src/assets"),
     },
   },
   server: {
     proxy: {
       "/api": {
-        target: "https://un-retired-2zsuqzwiha-du.a.run.app",
+        target: "http://dev.unretired.co.kr",
         changeOrigin: true,
-        secure: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/api/, "/api"),
       },
     },
   },

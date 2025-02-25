@@ -92,7 +92,7 @@ const Header: React.FC = () => {
         </div>
       </header>
       <div
-        className={`absolute top-[78px] right-0 h-full bg-grey-3 text-white w-[360px] transition-transform transform ${
+        className={`absolute xl:hidden top-[78px] right-0 h-full bg-grey-3 text-white w-[360px] transition-transform transform ${
           isMenuOpen ? "translate-x-0 flex xl:hidden" : "translate-x-full"
         } z-40`}
       >

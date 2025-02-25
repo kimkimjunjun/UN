@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Footer from "../Layout/Footer";
+import Footer from "../components/layout/Footer";
 
 const Alarm: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);

@@ -4,6 +4,7 @@ interface Window {
     init: (key: string) => void;
     Auth: {
       login: (options: {
+        scope: string;
         success: (authObj: { access_token: string }) => void;
         fail: (err: any) => void;
       }) => void;

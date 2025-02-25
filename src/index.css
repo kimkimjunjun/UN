@@ -1,8 +1,22 @@
+/* 글로벌 스타일 (Reset, 기본 레이아웃, 테마) 적용하는 공간 */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
 
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -168,16 +182,22 @@ button:hover {
   --color-line-grey: #39393c;
 }
 
+/* ✅ Global Base Styles */
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
+  /* ✅ 기본 글꼴 및 타이포그래피 설정 */
   .font-base {
-    @apply tracking-[-0.6px] leading-[1.5] fontFamily-pretendard;
+    @apply tracking-[-0.6px] leading-[1.5] font-pretendard;
   }
+
+  /* ✅ 헤딩 스타일 */
   .heading-L {
     @apply font-base font-black text-[40px];
   }
@@ -187,6 +207,8 @@ button:hover {
   .heading-S {
     @apply font-base font-bold text-[32px];
   }
+
+  /* ✅ 타이틀 스타일 */
   .title-L {
     @apply font-base font-bold text-[28px];
   }
@@ -202,6 +224,8 @@ button:hover {
   .title-XXS {
     @apply font-base font-bold text-[14px];
   }
+
+  /* ✅ 본문 스타일 */
   .body-L {
     @apply font-base font-normal text-[16px];
   }
@@ -211,11 +235,44 @@ button:hover {
   .body-S {
     @apply font-base font-normal text-[12px];
   }
+}
+
+/* ✅ Components */
+@layer components {
+  /* ✅ 버튼 공통 스타일 */
+  .login-btn {
+    @apply w-full h-[55px] title-XS px-[36px] flex items-center relative rounded-[10px];
+  }
+
+  /* ✅ 로그인 버튼 아이콘 */
+  .login-btn-icon {
+    @apply absolute w-[20px] h-[20px] left-[36px] top-1/2 transform -translate-y-1/2;
+  }
+
+  /* ✅ 로그인 버튼 텍스트 */
+  .login-btn-text {
+    @apply absolute top-1/2 left-0 right-0 transform -translate-y-1/2 text-center;
+  }
+
+  /* ✅ 메인 로고 */
+  .main-page-logo {
+    @apply w-[250px] h-[138px];
+  }
+
+  /* ✅ SNS 로그인 버튼 라운딩 */
+  .border-radius-sns-login {
+    @apply rounded-tl-[100px] rounded-tr-[100px] rounded-bl-[100px];
+  }
+}
+
+/* ✅ Utilities */
+@layer utilities {
+  /* ✅ 텍스트 색상 */
   .text-white-100 {
     @apply text-[#F8F8F8];
   }
   .text-black-85 {
-    @apply text-[#000000] opacity-85;
+    @apply text-black opacity-85;
   }
   .text-grey-1 {
     @apply text-[#B2B1B1];
@@ -223,6 +280,8 @@ button:hover {
   .text-grey-2 {
     @apply text-[#828282];
   }
+
+  /* ✅ 배경 색상 */
   .bg-naver {
     @apply bg-[#03C75A] hover:bg-[#03C75A]/90;
   }
@@ -238,25 +297,15 @@ button:hover {
   .bg-grey-3 {
     @apply bg-[#242323];
   }
+  .bg-blue-1 {
+    @apply bg-[#4059F7];
+  }
   .bg-blue-2 {
     @apply bg-[#3348CB];
   }
+
+  /* ✅ 테두리 색상 */
   .border-stroke-grey {
     @apply border-[#88858599];
-  }
-  .main-page-logo {
-    @apply w-[250px] h-[138px];
-  }
-  .login-btn {
-    @apply w-full h-[55px] title-XS px-[36px] items-center relative rounded-[10px];
-  }
-  .login-btn-icon {
-    @apply absolute w-[20px] h-[20px] left-[36px] top-[17.5px] bottom-[17.5px];
-  }
-  .login-btn-text {
-    @apply absolute top-[15.5px] bottom-[15.5px] left-0 right-0;
-  }
-  .border-radius-sns-login {
-    @apply rounded-tl-[100px] rounded-tr-[100px] rounded-bl-[100px];
   }
 }

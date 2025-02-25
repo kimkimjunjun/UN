@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import Footer from "../Layout/Footer";
+import Footer from "../components/layout/Footer";
 
 const Mypage: React.FC = () => {
   const [isEditingName, setIsEditingName] = useState(false);
