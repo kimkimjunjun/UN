@@ -28,10 +28,7 @@ export const kakaoLogin = async (): Promise<string | null> => {
   return new Promise((resolve, reject) => {
     window.Kakao.Auth.login({
       scope: "openid,account_email",
-      success: (authObj) => {
-        console.log(authObj);
-        resolve(authObj.id_token);
-      },
+      success: (authObj) => resolve(authObj.id_token),
       fail: (err) => reject(err),
     });
   });

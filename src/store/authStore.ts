@@ -2,17 +2,19 @@
 import { create } from "zustand";
 
 interface AuthState {
-  user: any | null;
   accessToken: string | null;
+  refreshToken: string | null;
   isLoggedIn: boolean;
-  login: (user: any, token: string) => void;
+  login: (accessToken: string, refreshToken: string) => void;
   logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
   accessToken: null,
+  refreshToken: null,
   isLoggedIn: false,
-  login: (user, token) => set({ user, accessToken: token, isLoggedIn: true }),
-  logout: () => set({ user: null, accessToken: null, isLoggedIn: false }),
+  login: (accessToken, refreshToken) =>
+    set({ accessToken, refreshToken, isLoggedIn: true }),
+  logout: () =>
+    set({ accessToken: null, refreshToken: null, isLoggedIn: false }),
 }));

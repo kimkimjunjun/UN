@@ -8,12 +8,12 @@ import {
 } from "../services/socialAuth";
 import { useAuth } from "../hooks/useAuth";
 import LoginButton from "../components/LoginButton";
-import { useAuthStore } from "@/store/authStore";
+import { useDeviceId } from "@/hooks/useDeviceId";
 
 const Login: React.FC = () => {
   const { handleLogin } = useAuth();
-  const navigate = useNavigate();
-  const { login } = useAuthStore();
+
+  const deviceId = useDeviceId();
 
   useEffect(() => {
     initializeAuth();
@@ -48,7 +48,8 @@ const Login: React.FC = () => {
               <LoginButton
                 onClick={() =>
                   kakaoLogin().then(
-                    (idToken) => idToken && handleLogin("KAKAO", idToken)
+                    (idToken) =>
+                      idToken && handleLogin("KAKAO", idToken, deviceId)
                   )
                 }
                 icon="kakao_icon.svg"
@@ -58,7 +59,8 @@ const Login: React.FC = () => {
               <LoginButton
                 onClick={() =>
                   googleLogin().then(
-                    (idToken) => idToken && handleLogin("GOOGLE", idToken)
+                    (idToken) =>
+                      idToken && handleLogin("GOOGLE", idToken, deviceId)
                   )
                 }
                 icon="google_icon.svg"
@@ -68,7 +70,8 @@ const Login: React.FC = () => {
               <LoginButton
                 onClick={() =>
                   appleLogin().then(
-                    (idToken) => idToken && handleLogin("APPLE", idToken)
+                    (idToken) =>
+                      idToken && handleLogin("APPLE", idToken, deviceId)
                   )
                 }
                 icon="apple_icon.svg"
