@@ -1,5 +1,5 @@
 // 모든 라우트를 여기에 정의
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Layout from "../components/layout/Layout";
 import Login from "../pages/Login";
 import MainPage from "../pages/MainPage";

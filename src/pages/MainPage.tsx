@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import Footer from "../components/layout/Footer";
 import { useNavigate } from "react-router-dom";
+import { Stack, Pagination } from "@mui/material";
 
 const MainPage: React.FC = () => {
   const navigate = useNavigate();
@@ -108,7 +109,10 @@ const MainPage: React.FC = () => {
             )}
 
             {/* 페이지네이션 */}
-            <div className="flex flex-row justify-center items-center"></div>
+            <Stack spacing={2}>
+              <Pagination count={10} />
+            </Stack>
+            {/* <div className="flex flex-row justify-center items-center"></div>
             <div className="flex justify-center items-center gap-2">
               <div className="flex flex-row">
                 <div onClick={handlePrevPage}>
@@ -142,7 +146,7 @@ const MainPage: React.FC = () => {
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
