@@ -1,17 +1,36 @@
-const components = {
+import { Components, Theme } from "@mui/material/styles";
+import palette from "./palette";
+
+const components: Components<Omit<Theme, "components">> = {
   MuiButton: {
     styleOverrides: {
-      root: {
-        borderRadius: "8px",
-        textTransform: "none",
-      },
+      root: {},
     },
   },
   MuiCard: {
     styleOverrides: {
+      root: {},
+    },
+  },
+  MuiPaginationItem: {
+    styleOverrides: {
       root: {
-        borderRadius: "16px",
-        boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.1)",
+        color: palette["grey-1"],
+        width: "36px",
+        height: "36px",
+        padding: "10px",
+        margin: 0,
+        borderRadius: "100px",
+        "&.Mui-selected": {
+          backgroundColor: palette["orange-2"],
+          color: palette.white,
+          "&:hover": {
+            backgroundColor: "#E87D12E6",
+          },
+        },
+        "&:hover": {
+          backgroundColor: "#E87D1280",
+        },
       },
     },
   },

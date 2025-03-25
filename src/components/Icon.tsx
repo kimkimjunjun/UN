@@ -10,6 +10,7 @@ interface IconProps {
   size?: number | string; // 크기 조절 가능 (기본값 24px)
   color?: string; // 색상 변경 가능 (기본값 "currentColor")
   className?: string; // 추가 클래스 적용 가능
+  onClick?: () => void;
 }
 
 const libraries = { ...FaIcons, ...MdIcons, ...HiIcons };
@@ -19,6 +20,7 @@ const Icon: React.FC<IconProps> = ({
   size = 24,
   color = "currentColor",
   className,
+  onClick = () => {},
 }) => {
   const [SvgIcon, setSvgIcon] = useState<React.FC<
     React.SVGProps<SVGSVGElement>
@@ -55,6 +57,7 @@ const Icon: React.FC<IconProps> = ({
         className={className}
         alt={name}
         style={{ width: `${size}px`, height: `${size}px` }}
+        onClick={onClick}
       />
     );
   }
@@ -64,6 +67,7 @@ const Icon: React.FC<IconProps> = ({
       fill={color}
       className={className}
       style={{ width: `${size}px`, height: `${size}px` }}
+      onClick={onClick}
     />
   );
 };

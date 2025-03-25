@@ -1,42 +1,95 @@
 import React from "react";
+import { Box, Button, Grid2, Stack, Typography } from "@mui/material";
 
 const Footer: React.FC = () => {
+  const gotoCreatorTermsOfUse = () => {
+    console.log("크리에이터 이용 약관");
+  };
+  const gotoPartnerships = () => {
+    console.log("제휴 및 대외 협력");
+  };
+
   return (
-    <div className='flex items-end w-full h-auto'>
-      <div className='w-full bg-grey-3 py-[40px]'>
-        <div className='p-[24px] flex flex-row justify-between'>
+    <Grid2 container size={12} sx={{ backgroundColor: "grey-3" }} py={5}>
+      <Stack
+        direction="row"
+        p={3}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <Box
+          sx={{
+            width: "146px",
+            height: "23px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            overflow: "hidden",
+          }}
+        >
           <img
-            src='imgs/logo/logo_symbol2.png'
-            alt='logo2'
-            className='w-[146px] h-[23px]'
+            src="imgs/logo/logo_symbol2.png"
+            alt="logo2"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+            }}
           />
-          <div className='flex flex-row gap-[24px] text-[#828282] title-XS'>
-            <span className='hover:text-white'>크리에이터 이용 약관</span>
-            <span className='hover:text-white'>채용 및 대외 협력</span>
-          </div>
-        </div>
-        <div className='px-[24px] py-[12px] flex flex-row'>
-          <div className='gap-[8px] flex flex-col text-grey-2 body-S'>
-            <div className='flex flex-row gap-[16px]'>
-              <span>주식회사 0000000</span>
-              <span>대표 000</span>
-              <span>주소가 들어갑니다 주소를 넣어주세요.</span>
-            </div>
-            <div className='flex flex-row gap-[16px]'>
-              <span>대표전화 : 대표전화번호가 들어갑니다</span>
-              <span>이메일 : 이메일 주소가 들어갑니다</span>
-            </div>
-            <div className='flex flex-row gap-[16px]'>
-              <span>사업자등록번호 : 사업자 등록번호가들어갑니다 </span>
-              <span>통신판매업신고 : 통신판매업신고번호가 들어갑니다</span>
-            </div>
-            <div className='flex flex-row gap-[16px]'>
-              <span>©Un:Retired All rights reserved.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        </Box>
+        <Stack direction="row" spacing={3}>
+          <Button sx={{ padding: 0 }} onClick={gotoCreatorTermsOfUse}>
+            <Typography variant="title-XS" color="#828282">
+              크리에이터 이용 약관
+            </Typography>
+          </Button>
+          <Button sx={{ padding: 0 }} onClick={gotoPartnerships}>
+            <Typography variant="title-XS" color="#828282">
+              제휴 및 대외 협력
+            </Typography>
+          </Button>
+        </Stack>
+      </Stack>
+      <Grid2 size={12} py={1.5} px={3}>
+        <Stack direction="column" spacing={1}>
+          <Stack direction="row" spacing={2}>
+            <Typography variant="body-S" color="grey-2">
+              주식회사 000000
+            </Typography>
+            <Typography variant="body-S" color="grey-2">
+              대표 000
+            </Typography>
+            <Typography variant="body-S" color="grey-2">
+              주소가 들어갑니다 주소를 넣어주세요.
+            </Typography>
+          </Stack>
+          <Stack direction="row" spacing={2}>
+            <Typography variant="body-S" color="grey-2">
+              대표전화 : 대표전화번호가 들어갑니다
+            </Typography>
+            <Typography variant="body-S" color="grey-2">
+              이메일 : 이메일 주소가 들어갑니다
+            </Typography>
+          </Stack>
+          <Stack direction="row" spacing={2}>
+            <Typography variant="body-S" color="grey-2">
+              사업자등록번호 : 사업자 등록번호가들어갑니다
+            </Typography>
+            <Typography variant="body-S" color="grey-2">
+              통신판매업신고 : 통신판매업신고번호가 들어갑니다
+            </Typography>
+          </Stack>
+          <Stack direction="row" spacing={2}>
+            <Typography variant="body-S" color="grey-2">
+              ©Un:Retired All rights reserved.
+            </Typography>
+          </Stack>
+        </Stack>
+      </Grid2>
+    </Grid2>
   );
 };
 
