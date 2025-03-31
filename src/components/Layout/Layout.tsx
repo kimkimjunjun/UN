@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
-import { Grid2 } from "@mui/material";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -27,27 +26,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <>
-      <Grid2 container size={12}>
+      <div className="flex flex-col w-full h-screen bg-white">
         <Header
           isMenuOpen={isMenuOpen}
           setIsMenuOpen={setIsMenuOpen}
           toggleDrawer={toggleDrawer}
         />
-        <Grid2 container size={12}>
-          <Grid2
-            component="aside"
-            sx={{
-              display: { xs: "none", md: "block" },
-              width: "360px",
-              height: "full-content",
-            }}
-          >
-            <Sidebar />
-          </Grid2>
-          {children}
-        </Grid2>
+        <Sidebar isMenuOpen={isMenuOpen} toggleDrawer={toggleDrawer} />
+        <main className="flex-grow p-8">{children}</main>
         <Footer />
-      </Grid2>
+      </div>
     </>
   );
 };

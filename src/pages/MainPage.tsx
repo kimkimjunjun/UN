@@ -1,20 +1,5 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import Footer from "../components/layout/Footer";
 import { useNavigate } from "react-router-dom";
-import {
-  Grid2,
-  Stack,
-  Paper,
-  InputBase,
-  Pagination,
-  Typography,
-  IconButton,
-  List,
-  ListItem,
-  ListItemText,
-} from "@mui/material";
 import { Icon } from "@/components";
 
 const MainPage: React.FC = () => {
@@ -39,81 +24,80 @@ const MainPage: React.FC = () => {
   const maxLength = 10;
 
   return (
-    <Grid2 container sx={{ width: "100%" }}>
-      <Grid2
-        size={{ xs: 12 }}
-        sx={{ width: "fit-content", boxSizing: "border-box" }}
-      >
-        <Stack spacing={3} py={4} px={3}>
-          <Typography color="white" variant="heading-L">
-            안녕하세요,
-            <br />
-            지원자님.
-          </Typography>
-          <Typography color="white" variant="title-M">
-            좌측 강연 · 강의를 눌러
-            <br />
-            기본정보를 작성해주세요.
-          </Typography>
-        </Stack>
-      </Grid2>
-      <Grid2 size={{ xs: 12, md: 6 }} sx={{ width: "100%" }}>
-        <Paper
-          components="form"
-          sx={{
-            p: "12px 16px",
-            display: "flex",
-            alignItems: "center",
-            backgroundColor: "grey-3",
-          }}
-        >
-          <InputBase
-            sx={{ p: 0, ml: 1, flex: 1, color: "white" }}
-            placeholder="검색어를 입력해주세요."
-            inputProps={{ "aria-label": "검색어를 입력해주세요." }}
-          />
-          <IconButton type="button" sx={{ p: "10px" }} aria-label="search">
-            <Icon size={24} name="search_icon" />
-          </IconButton>
-        </Paper>
-        <List>
-          {notices
-            .slice((currentPage - 1) * 10, currentPage * 10)
-            .map((notice, index) => (
-              <ListItem
-                secondaryAction={
-                  <Typography variant="body-L" color="grey-1">
-                    {notice.date}
-                  </Typography>
-                }
-              >
-                <ListItemText
-                  primary={
-                    <Typography variant="title-XS" color="white">
-                      {notice.title}
-                    </Typography>
-                  }
-                />
-              </ListItem>
-            ))}
-        </List>
-        {isAdminUser && (
-          <div className="flex flex-row justify-end">
-            <button
-              className="bg-blue-1 py-[13px] px-[30px] title-XS text-white-100 rounded-[10px] w-[200px] h-[50px]"
-              onClick={goToWriteNoticePage}
-            >
-              공지사항 작성
-            </button>
+    <>
+      <div className="h-auto">
+        <div className="grid grid-cols-6 gap-8 mt-10">
+          {/* 왼쪽 여백 */}
+          <div className="col-span-2 col-start-1 mt-20 flex justify-center">
+            <div className=" text-[32px] fontFamily-pretendard font-bold">
+              공지사항
+            </div>
           </div>
-        )}
-        <Pagination
-          count={Math.ceil(notices.length / maxLength)}
-          page={currentPage}
-          onChange={(e, value) => setCurrentPage(value)}
-        />
-      </Grid2>
-    </Grid2>
+
+          {/* 공지사항 컨텐츠 */}
+          <div className="col-span-4 col-start-3 p-8">
+            {/* 오늘/이전 알림 섹션 */}
+            <div className="space-y-6">
+              {/* 오늘 받은 알림 */}
+              <div>
+                <h2 className="text-[34px] fontFamily-pretendard font-bold mb-3 text-start">
+                  공지사항
+                </h2>
+                <div className="space-y-2">
+                  {notices
+                    .slice(
+                      currentPage * maxLength,
+                      (currentPage + 1) * maxLength
+                    )
+                    .map((notice, index) => (
+                      <div
+                        key={`today-${index}`}
+                        className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <span className="text-[14px]">{notice.title}</span>
+                        <span className="text-[13px] text-white/50">
+                          {notice.date}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* 이전 알림 */}
+              {isAdminUser && (
+                <button
+                  onClick={goToWriteNoticePage}
+                  className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg"
+                >
+                  <Icon name="plus" size={16} />
+                  공지사항 작성하기
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-center mt-4">
+        <button
+          onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
+          disabled={currentPage === 0}
+          className="px-4 py-2 bg-gray-300 rounded-lg mr-2"
+        >
+          이전
+        </button>
+        <button
+          onClick={() =>
+            setCurrentPage((prev) =>
+              Math.min(prev + 1, Math.ceil(notices.length / maxLength) - 1)
+            )
+          }
+          disabled={(currentPage + 1) * maxLength >= notices.length}
+          className="px-4 py-2 bg-gray-300 rounded-lg"
+        >
+          다음
+        </button>
+      </div>
+    </>
   );
 };
 

@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Footer from "../components/layout/Footer";
 
 const Alarm: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -94,7 +92,7 @@ const Alarm: React.FC = () => {
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
               className="p-2 text-white/50 bg-black hover:text-white transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" />
+              왼쪽 화살표 아이콘
             </button>
             {[1, 2, 3, 4, 5].map((page) => (
               <button
@@ -114,7 +112,7 @@ const Alarm: React.FC = () => {
               onClick={() => setCurrentPage((prev) => Math.min(5, prev + 1))}
               className="p-2 text-white/50 bg-black hover:text-white transition-colors"
             >
-              <ChevronRight className="w-4 h-4" />
+              오른쪽 화살표 아이콘
             </button>
           </div>
         </div>
