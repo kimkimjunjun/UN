@@ -1,121 +1,126 @@
 // 모든 라우트를 여기에 정의
-import { Routes, Route } from "react-router-dom";
-import Layout from "../components/layout/Layout";
-import Login from "../pages/Login";
-import MainPage from "../pages/MainPage";
-import Alarm from "../pages/Alarm";
-import Mypage from "../pages/Mypage";
-import SelectPlanning from "../pages/Lecture/SelectPlanning";
-import SpeechInfo from "../components/Lecture/speech/SpeechInfo";
-import LectureInfo from "../components/Lecture/lect/LectureInfo";
-import AdminPage from "../pages/Admin/AdminPage";
-import SpeechVolunteer from "../pages/Admin/SpeechVolunteer";
-import LectureVolunteer from "../pages/Admin/LectureVolunteer";
-import NoticeNewPage from "../pages/Admin/NoticeNewPage";
-import NotFoundPage from "../pages/NotFound";
-import ProtectedRoute from "../components/common/ProtectedRoute";
+import { Route, Routes } from 'react-router-dom'
+import Layout from '../components/layout/Layout'
+import MainPage from '../pages/MainPage'
+import Alarm from '../pages/Alarm'
+import Mypage from '../pages/Mypage'
+import SelectPlanning from '../pages/Lecture/SelectPlanning'
+import SpeechInfo from '../components/Lecture/speech/SpeechInfo'
+import LectureInfo from '../components/Lecture/lect/LectureInfo'
+import AdminPage from '../pages/Admin/AdminPage'
+import SpeechVolunteer from '../pages/Admin/SpeechVolunteer'
+import LectureVolunteer from '../pages/Admin/LectureVolunteer'
+import NoticeNewPage from '../pages/Admin/NoticeNewPage'
+import NotFoundPage from '../pages/NotFound'
+import ProtectedRoute from '../components/common/ProtectedRoute'
+import { ComponentShowcasePage } from '@/pages/ComponentShowcase/ComponentShowcasePage.tsx'
+import Login from '@/pages/Login.tsx'
 
 const AppRoutes = () => {
-  return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <Layout>
-            <Login />
-          </Layout>
-        }
-      />
-      <Route
-        path="/main/*"
-        element={
-          <Layout>
-            <ProtectedRoute element={<MainPage />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/alarm"
-        element={
-          <Layout>
-            <ProtectedRoute element={<Alarm />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/mypage"
-        element={
-          <Layout>
-            <ProtectedRoute element={<Mypage />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/lecture"
-        element={
-          <Layout>
-            <ProtectedRoute element={<SelectPlanning />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/speechinfo"
-        element={
-          <Layout>
-            <SpeechInfo />
-          </Layout>
-        }
-      />
-      <Route
-        path="/lectureinfo"
-        element={
-          <Layout>
-            <LectureInfo />
-          </Layout>
-        }
-      />
-      <Route
-        path="/admin"
-        element={
-          <Layout>
-            <ProtectedRoute element={<AdminPage />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/admin/speech-volunteer"
-        element={
-          <Layout>
-            <ProtectedRoute element={<SpeechVolunteer />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/admin/lecture-volunteer"
-        element={
-          <Layout>
-            <ProtectedRoute element={<LectureVolunteer />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/admin/notice/new"
-        element={
-          <Layout>
-            <ProtectedRoute element={<NoticeNewPage />} />
-          </Layout>
-        }
-      />
-      <Route
-        path="/*"
-        element={
-          <Layout>
-            <NotFoundPage />
-          </Layout>
-        }
-      />
-    </Routes>
-  );
-};
+    return (
+        <Routes>
+            <Route
+                path="/"
+                element={
+                    <Layout>
+                        <Login />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/main/*"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<MainPage />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/alarm"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<Alarm />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/mypage"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<Mypage />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/lecture"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<SelectPlanning />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/speechinfo"
+                element={
+                    <Layout>
+                        <SpeechInfo />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/lectureinfo"
+                element={
+                    <Layout>
+                        <LectureInfo />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/admin"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<AdminPage />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/admin/speech-volunteer"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<SpeechVolunteer />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/admin/lecture-volunteer"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<LectureVolunteer />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/admin/notice/new"
+                element={
+                    <Layout>
+                        <ProtectedRoute element={<NoticeNewPage />} />
+                    </Layout>
+                }
+            />
+            <Route
+                path="/component-showcase"
+                element={<ComponentShowcasePage />}
+            />
+            <Route
+                path="/*"
+                element={
+                    <Layout>
+                        <NotFoundPage />
+                    </Layout>
+                }
+            />
+        </Routes>
+    )
+}
 
-export default AppRoutes;
+export default AppRoutes

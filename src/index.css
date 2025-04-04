@@ -5,8 +5,77 @@
 html,
 body,
 #root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
 }
+
+@layer components {
+    .ur-text-body-s {
+        line-height: 1.5;
+        font-weight: 400;
+        font-size: 12px;
+    }
+
+    .ur-text-body-m {
+        line-height: 1.5;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    .ur-text-body-l {
+        line-height: 1.5;
+        font-weight: 400;
+        font-size: 16px;
+    }
+
+    .ur-text-body-xl {
+        line-height: 1.5;
+        font-weight: 400;
+        font-size: 20px;
+    }
+
+    .ur-text-title-xs {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .ur-text-title-s {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .ur-text-title-m {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 24px;
+    }
+
+    .ur-text-title-l {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 28px;
+    }
+
+    .ur-text-heading-s {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 32px;
+    }
+
+    .ur-text-heading-m {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 36px;
+    }
+
+    .ur-text-heading-l {
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 40px;
+    }
+}
+
