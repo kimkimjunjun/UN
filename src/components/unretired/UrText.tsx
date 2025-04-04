@@ -1,12 +1,16 @@
-import {twMerge} from "tailwind-merge";
+import { twMerge } from 'tailwind-merge'
 
 type UrTextProps = {
-    className?: string;
+    className?: string
     text: string
     variant?: UrTextVariant
 }
 
-export const UrText = ({className, text, variant = 'body-m'}: UrTextProps) => {
+export const UrText = ({
+    className,
+    text,
+    variant = 'body-m'
+}: UrTextProps) => {
     const styleClass = `ur-text-${variant}`
     if (variant === 'heading-l')
         return <h1 className={twMerge(styleClass, className)}>{text}</h1>
@@ -18,17 +22,17 @@ export const UrText = ({className, text, variant = 'body-m'}: UrTextProps) => {
         return <h3 className={twMerge(styleClass, className)}>{text}</h3>
 
     return <span className={twMerge(styleClass, className)}>{text}</span>
-};
+}
 
 type UrTextVariant =
-    "body-s"
-    | "body-m"
-    | "body-l"
-    | "body-xl"
-    | "title-xs"
-    | "title-s"
-    | "title-m"
-    | "title-l"
-    | "heading-s"
-    | "heading-m"
-    | "heading-l"
+    | 'body-s'
+    | 'body-m'
+    | 'body-l'
+    | 'body-xl'
+    | 'title-xs'
+    | 'title-s'
+    | 'title-m'
+    | 'title-l'
+    | 'heading-s'
+    | 'heading-m'
+    | 'heading-l'
