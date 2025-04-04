@@ -1,6 +1,6 @@
 /* 글로벌 스타일 (Reset, 기본 레이아웃, 테마) 적용하는 공간 */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
-@import "tailwindcss";
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import 'tailwindcss';
 
 html,
 body,
@@ -9,6 +9,24 @@ body,
     padding: 0;
     width: 100%;
     height: 100%;
+}
+
+@theme {
+    --color-ur-primary-1: #4059f7;
+    --color-ur-primary-2: #3348cb;
+    --color-ur-secondary-1: #f6922e;
+    --color-ur-secondary-2: #e87d12;
+    --color-ur-error: #ff4545;
+
+    /*Semantic Color 정리되면 이친구들 빠빠이 */
+    --color-ur-white: #f8f8f8;
+    --color-ur-grey-1: #b2b1b1;
+    --color-ur-grey-2: #828282;
+    --color-ur-grey-3: #242323;
+    --color-ur-white-45: rgba(248, 248, 248, 0.45);
+    --color-ur-white-25: rgba(248, 248, 248, 0.25);
+    --color-ur-stroke-grey: rgba(136, 133, 133, 0.6);
+    --color-ur-line-grey: #39393c;
 }
 
 @layer components {
@@ -78,4 +96,3 @@ body,
         font-size: 40px;
     }
 }
-
