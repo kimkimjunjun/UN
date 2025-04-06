@@ -10,9 +10,11 @@ import {
     MdSportsCricket
 } from 'react-icons/md'
 import { UrChip } from '@/components/unretired/UrChip.tsx'
+import { UrCheckbox } from '@/components/unretired/UrCheckbox.tsx'
 
 export const ComponentShowcasePage = () => {
     const [isChipSelected, setIsChipSelected] = useState(false)
+    const [isChecked, setIsChecked] = useState(false)
 
     return (
         <div className={'flex flex-col gap-4 p-8'}>
@@ -391,6 +393,32 @@ export const ComponentShowcasePage = () => {
                             </div>
                         </div>
                     </div>
+                </div>
+            </UrSection>
+            <UrSection
+                className={'text-ur-white rounded-sm bg-black p-4'}
+                dividerStyle={'bg-ur-white my-4'}
+                title={'UrCheckbox'}
+            >
+                <div className={`flex flex-row gap-8`}>
+                    <UrCheckbox
+                        label={'Disabled'}
+                        disabled={true}
+                        checked={isChecked}
+                        onCheckedChange={(checked) => setIsChecked(checked)}
+                    />
+                    <UrCheckbox
+                        label={'Primary'}
+                        variant={'primary'}
+                        checked={isChecked}
+                        onCheckedChange={(checked) => setIsChecked(checked)}
+                    />
+                    <UrCheckbox
+                        label={'Secondary'}
+                        variant={'secondary'}
+                        checked={isChecked}
+                        onCheckedChange={(checked) => setIsChecked(checked)}
+                    />
                 </div>
             </UrSection>
         </div>
