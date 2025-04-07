@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import NotSaveModal from '../Modal/NotSaveModal'
 import useSaveStore from '../../store/useSaveStore'
-import Icon from '../Icon'
+import UrIcon from '../unretired/UrIcon'
 
 const Sidebar: React.FC = () => {
     const navigate = useNavigate()
@@ -58,17 +58,17 @@ const Sidebar: React.FC = () => {
                     <h1 className="text-2xl font-bold">Sidebar</h1>
                 </header>
                 <nav className="flex flex-col items-start space-y-2 p-4">
-                    <Icon
+                    <UrIcon
                         icon="home"
                         onClick={() => handleMenuClick('home')}
                         style={getMenuStyle('home')}
                     />
-                    <Icon
+                    <UrIcon
                         icon="alarm"
                         onClick={() => handleMenuClick('alarm')}
                         style={getMenuStyle('alarm')}
                     />
-                    <Icon
+                    <UrIcon
                         icon="mypage"
                         onClick={() => handleMenuClick('mypage')}
                         style={getMenuStyle('mypage')}

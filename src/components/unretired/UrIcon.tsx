@@ -5,7 +5,7 @@ import * as FaIcons from 'react-icons/fa'
 import * as MdIcons from 'react-icons/md'
 import * as HiIcons from 'react-icons/hi'
 
-interface IconProps {
+interface UrIconProps {
     name: string // 아이콘 이름 (예: "search", "FaUser")
     size?: number | string // 크기 조절 가능 (기본값 24px)
     color?: string // 색상 변경 가능 (기본값 "currentColor")
@@ -15,7 +15,7 @@ interface IconProps {
 
 const libraries = { ...FaIcons, ...MdIcons, ...HiIcons }
 
-const Icon: React.FC<IconProps> = ({
+const UrIcon: React.FC<UrIconProps> = ({
     name,
     size = 24,
     color = 'currentColor',
@@ -74,4 +74,4 @@ const Icon: React.FC<IconProps> = ({
     )
 }
 
-export default Icon
+export default UrIcon
