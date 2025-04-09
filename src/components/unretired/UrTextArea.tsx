@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText'
 
