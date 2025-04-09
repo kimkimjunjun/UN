@@ -127,7 +127,7 @@ export const ComponentShowcasePage = () => {
                 />
                 <UrTextField
                     placeholder={'검색어를 입력해주세요.'}
-                    placeholderClassName="text-ur-grey-2"
+                    placeholderStyle="text-ur-grey-2"
                     value={text}
                     type="text"
                     onChange={(value) => setText(value)}
