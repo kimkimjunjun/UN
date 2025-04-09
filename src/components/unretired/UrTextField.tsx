@@ -7,11 +7,11 @@ type UrTextFieldProps = {
     className?: string
     label?: string
     labelVariant?: UrTextVariant
-    labelClassName?: string
+    labelStyle?: string
     value: string
     onChange: (val: string) => void
     placeholder?: string
-    placeholderClassName?: string
+    placeholderStyle?: string
     error?: string
     maxLength?: number
     showMaxLength?: boolean
@@ -27,9 +27,9 @@ type UrTextFieldSize = 'sm' | 'md' | 'lg'
 type UrTextFieldRadius = 'sm' | 'md' | 'lg'
 
 const sizeStyles: Record<UrTextFieldSize, string> = {
-    sm: 'text-body-s px-3 py-2',
-    md: 'text-body-m px-4 py-3',
-    lg: 'text-body-l px-5 py-4'
+    sm: 'text-body-s px-[12px] py-[8px]',
+    md: 'text-body-m px-[16px] py-[12px]',
+    lg: 'text-body-l px-[20px] py-[16px]'
 }
 
 const radiusStyles: Record<UrTextFieldRadius, string> = {
@@ -42,11 +42,11 @@ export const UrTextField = ({
     className,
     label,
     labelVariant = 'body-m',
-    labelClassName,
+    labelStyle,
     value,
     onChange,
     placeholder,
-    placeholderClassName,
+    placeholderStyle,
     error,
     maxLength,
     showMaxLength = false,
@@ -80,7 +80,7 @@ export const UrTextField = ({
                 <UrText
                     text={label}
                     variant={labelVariant}
-                    className={twMerge('text-ur-white mb-1', labelClassName)}
+                    className={twMerge('text-ur-white mb-[8px]', labelStyle)}
                 />
             )}
             <div
@@ -96,7 +96,7 @@ export const UrTextField = ({
                     className
                 )}
             >
-                {leading && <div className="mr-2">{leading}</div>}
+                {leading && <div className="mr-[8px]">{leading}</div>}
                 <input
                     type={inputType}
                     value={value}
@@ -110,8 +110,8 @@ export const UrTextField = ({
                             : size === 'lg'
                               ? 'text-body-l'
                               : 'text-body-m',
-                        placeholderClassName
-                            ? placeholderClassName
+                        placeholderStyle
+                            ? placeholderStyle
                                   .split(' ')
                                   .map((clsName) => `placeholder:${clsName}`)
                             : ''
@@ -121,7 +121,7 @@ export const UrTextField = ({
                     <button
                         type="button"
                         onClick={handleTogglePassword}
-                        className="ml-2 focus:outline-none"
+                        className="ml-[8px] focus:outline-none"
                         disabled={disabled}
                     >
                         {showPassword ? (
@@ -131,10 +131,10 @@ export const UrTextField = ({
                         )}
                     </button>
                 ) : (
-                    trailing && <div className="ml-2">{trailing}</div>
+                    trailing && <div className="ml-[8px]">{trailing}</div>
                 )}
             </div>
-            <div className="mt-1 flex justify-between">
+            <div className="mt-[4px] flex justify-between">
                 {error ? (
                     <UrText text={error} className="text-ur-error" />
                 ) : (
