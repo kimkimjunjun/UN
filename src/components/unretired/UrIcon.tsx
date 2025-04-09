@@ -5,8 +5,27 @@ import * as FaIcons from 'react-icons/fa'
 import * as MdIcons from 'react-icons/md'
 import * as HiIcons from 'react-icons/hi'
 
+export type UrSvgIconName =
+    | 'alarm_icon'
+    | 'apple_icon'
+    | 'google_icon'
+    | 'hamburger_icon'
+    | 'kakao_icon'
+    | 'left_arrow_icon'
+    | 'naver_icon'
+    | 'person_icon'
+    | 'right_arrow_icon'
+    | 'search_icon'
+
+export type UrReactIconName =
+    | keyof typeof FaIcons
+    | keyof typeof MdIcons
+    | keyof typeof HiIcons
+
+export type UrIconName = UrSvgIconName | UrReactIconName
+
 interface UrIconProps {
-    name: string // 아이콘 이름 (예: "search", "FaUser")
+    name: UrIconName // 아이콘 이름 (예: "search", "FaUser")
     size?: number | string // 크기 조절 가능 (기본값 24px)
     color?: string // 색상 변경 가능 (기본값 "currentColor")
     className?: string // 추가 클래스 적용 가능
