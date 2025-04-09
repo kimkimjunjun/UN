@@ -25,9 +25,9 @@ type UrTextFieldSize = 'sm' | 'md' | 'lg'
 type UrTextFieldRadius = 'sm' | 'md' | 'lg'
 
 const sizeStyles: Record<UrTextFieldSize, string> = {
-    sm: 'text-body-s px-3 py-2',
-    md: 'text-body-m px-4 py-3',
-    lg: 'text-body-l px-5 py-4'
+    sm: 'text-body-s px-[12px] py-[8px]',
+    md: 'text-body-m px-[16px] py-[12px]',
+    lg: 'text-body-l px-[20px] py-[16px]'
 }
 
 const radiusStyles: Record<UrTextFieldRadius, string> = {
@@ -64,27 +64,22 @@ export const UrTextArea = ({
         [onChange, maxLength]
     )
 
-    useEffect(() => {
-        if (autoGrow && textareaRef.current) {
-            const textarea = textareaRef.current
-            textarea.style.height = 'auto'
-
-            const maxHeight = lineHeight * maxRows
-            const newHeight = Math.min(textarea.scrollHeight, maxHeight)
-
-            textarea.style.overflowY =
-                textarea.scrollHeight > maxHeight ? 'auto' : 'hidden'
-            textarea.style.height = `${newHeight}px`
-        }
-    }, [value, autoGrow, maxRows, lineHeight])
+    const handleInput = useCallback(
+        (e: React.FormEvent<HTMLTextAreaElement>) => {
+            const textarea = e.currentTarget
+            textarea.style.height = 'auto' // reset height
+            textarea.style.height = `${textarea.scrollHeight}px`
+        },
+        []
+    )
 
     return (
-        <div className={twMerge('flex w-full flex-col gap-1', className)}>
+        <div className={twMerge('flex w-full flex-col gap-[4px]', className)}>
             {label && (
                 <UrText
                     text={label}
                     variant="body-m"
-                    className="text-ur-grey-4 mb-1"
+                    className="text-ur-grey-4 mb-[4px]"
                 />
             )}
             <div
@@ -99,11 +94,12 @@ export const UrTextArea = ({
                           : 'border-ur-grey-1 text-ur-white focus-within:border-ur-primary-1'
                 )}
             >
-                {leading && <div className="mr-2 pt-[6px]">{leading}</div>}
+                {leading && <div className="mr-[8px] pt-[6px]">{leading}</div>}
                 <textarea
                     ref={textareaRef}
                     value={value}
                     onChange={handleChange}
+                    onInput={autoGrow ? handleInput : undefined}
                     disabled={disabled}
                     placeholder={placeholder}
                     rows={rows}
@@ -117,16 +113,18 @@ export const UrTextArea = ({
                               : 'text-body-m'
                     )}
                 />
-                {trailing && <div className="ml-2 pt-[6px]">{trailing}</div>}
+                {trailing && (
+                    <div className="ml-[8px] pt-[6px]">{trailing}</div>
+                )}
             </div>
-            <div className="mt-1 flex justify-between">
+            <div className="mt-[4px] flex justify-between">
                 {error ? (
                     <UrText text={error} className="text-ur-error" />
                 ) : (
                     <span />
                 )}
                 {maxLength && (
-                    <div className="text-ur-grey-1 flex items-center gap-1">
+                    <div className="text-ur-grey-1 flex items-center gap-[4px]">
                         <UrText
                             text={`${value.length}`}
                             className="text-ur-white"
