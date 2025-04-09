@@ -15,7 +15,6 @@ type UrCardProps = {
 
 export const UrCard = ({
     className,
-    variant = 'elevated',
     title,
     subTitle,
     children,
