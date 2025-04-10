@@ -39,7 +39,7 @@ export const UrCard = ({
     return (
         <div
             className={twMerge(
-                'flex flex-col bg-[#333]',
+                'bg-ur-grey-4 flex flex-col',
                 paddingStyles[padding],
                 roundedStyles[rounded],
                 shadow ? 'shadow-sm' : '',
