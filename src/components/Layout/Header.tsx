@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import useSaveStore from '../../store/useSaveStore'
-import Icon from '../Icon'
+import UrIcon from '../unretired/UrIcon'
 import Sidebar from './Sidebar'
 
 const Header: React.FC = ({ isMenuOpen, setIsMenuOpen, toggleDrawer }) => {
@@ -47,7 +47,7 @@ const Header: React.FC = ({ isMenuOpen, setIsMenuOpen, toggleDrawer }) => {
             <div className="flex h-screen w-full flex-col bg-white">
                 <header className="flex items-center justify-between bg-white p-4 shadow-md">
                     <div className="flex items-center gap-2">
-                        <Icon
+                        <UrIcon
                             icon="menu"
                             onClick={toggleDrawer}
                             className="cursor-pointer"
@@ -55,14 +55,14 @@ const Header: React.FC = ({ isMenuOpen, setIsMenuOpen, toggleDrawer }) => {
                         <h1 className="text-2xl font-bold">Header</h1>
                     </div>
                     <div className="flex items-center gap-4">
-                        <Icon
+                        <UrIcon
                             icon={isAlarmActive ? 'alarm-active' : 'alarm'}
                             onClick={handleAlarmClick}
                             className={`cursor-pointer ${
                                 isAlarmActive ? 'text-blue-500' : ''
                             }`}
                         />
-                        <Icon
+                        <UrIcon
                             icon={isUserActive ? 'user-active' : 'user'}
                             onClick={handleUserClick}
                             className={`cursor-pointer ${

@@ -24,7 +24,7 @@ export const UrText = ({
     return <span className={twMerge(styleClass, className)}>{text}</span>
 }
 
-type UrTextVariant =
+export type UrTextVariant =
     | 'body-s'
     | 'body-m'
     | 'body-l'
