@@ -2,6 +2,8 @@ import { UrText } from '@/components/unretired/UrText.tsx'
 import { twMerge } from 'tailwind-merge'
 import { ReactNode, useState } from 'react'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
+import { UrTextField } from '@/components/unretired/UrTextField'
+import { UrTextArea } from '@/components/unretired/UrTextArea.tsx'
 import {
     MdBrush,
     MdCameraswitch,
@@ -11,8 +13,12 @@ import {
 } from 'react-icons/md'
 import { UrChip } from '@/components/unretired/UrChip.tsx'
 import { UrCheckbox } from '@/components/unretired/UrCheckbox.tsx'
+import UrIcon from '@/components/unretired/UrIcon'
 
 export const ComponentShowcasePage = () => {
+    const [text, setText] = useState('')
+    const [nickname, setNickname] = useState('')
+
     const [isChipSelected, setIsChipSelected] = useState(false)
     const [isChecked, setIsChecked] = useState(false)
 
@@ -420,6 +426,114 @@ export const ComponentShowcasePage = () => {
                         onCheckedChange={(checked) => setIsChecked(checked)}
                     />
                 </div>
+            </UrSection>
+            <UrSection
+                className={'text-ur-white rounded-sm bg-black p-4'}
+                dividerStyle={'bg-ur-white my-4'}
+                title={'UrTextField'}
+            >
+                <UrTextField
+                    placeholder={
+                        '공지 제목을 작성해 주세요. 최대 100자 까지 작성 가능합니다.'
+                    }
+                    value={text}
+                    type="text"
+                    onChange={(value) => setText(value)}
+                    maxLength={100}
+                />
+                <UrTextField
+                    placeholder={'강연 제목을 입력해 주세요. (최대 50자)'}
+                    value={text}
+                    type="text"
+                    onChange={(value) => setText(value)}
+                    maxLength={50}
+                />
+                <UrTextField
+                    placeholder={'검색어를 입력해주세요.'}
+                    placeholderStyle="text-ur-grey-2"
+                    value={text}
+                    type="text"
+                    onChange={(value) => setText(value)}
+                    trailing={<UrIcon name={'search_icon'} />}
+                    className="bg-ur-grey-3"
+                />
+                {/* 프로필 설정 */}
+                <div className="flex flex-col">
+                    <UrTextField
+                        label={'이름'}
+                        placeholder={'이름을 입력해주세요.'}
+                        value={text}
+                        type="text"
+                        onChange={(value) => setText(value)}
+                        className="mb-10 w-[343px]"
+                    />
+                    <UrTextField
+                        label={'이메일'}
+                        placeholder={'이메일을 입력해주세요.'}
+                        value={text}
+                        type="email"
+                        onChange={(value) => setText(value)}
+                        className="w-[343px]"
+                    />
+                </div>
+                <div className="flex flex-col">
+                    <UrText
+                        text={'강사 닉네임'}
+                        variant={'title-m'}
+                        className={'text-ur-white mb-1'}
+                    />
+                    <UrText
+                        text={'ex. 홍길동님'}
+                        variant={'body-l'}
+                        className={'text-ur-grey-1 mb-8'}
+                    />
+                    <UrTextField
+                        placeholder={'닉네임을 입력해주세요.'}
+                        value={nickname}
+                        type="text"
+                        onChange={(value) => setNickname(value)}
+                        className="w-[343px]"
+                    />
+                </div>
+            </UrSection>
+            <UrSection
+                className={'text-ur-white rounded-sm bg-black p-4'}
+                dividerStyle={'bg-ur-white my-4'}
+                title={'UrTextArea'}
+            >
+                <UrTextArea
+                    placeholder={'한 줄 메모를 입력해주세요'}
+                    value={text}
+                    onChange={setText}
+                    autoGrow
+                    rows={2}
+                    maxRows={5}
+                    maxLength={100}
+                />
+                <UrTextArea
+                    label={'자기소개'}
+                    placeholder={'자기소개를 입력해주세요.'}
+                    value={text}
+                    onChange={setText}
+                    error={text.length < 10 ? '10자 이상 입력해주세요.' : ''}
+                    autoGrow
+                    rows={4}
+                    maxRows={8}
+                    maxLength={300}
+                    className="mt-6"
+                />
+                <UrTextArea
+                    placeholder={'코멘트를 입력해주세요.'}
+                    value={text}
+                    onChange={setText}
+                    leading={<MdBrush />}
+                    trailing={<MdCameraswitch />}
+                    autoGrow
+                    rows={3}
+                    maxRows={6}
+                    lineHeight={28}
+                    className="bg-ur-grey-3 mt-6"
+                />
             </UrSection>
         </div>
     )
