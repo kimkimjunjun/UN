@@ -4,6 +4,7 @@ import { ReactNode, useState } from 'react'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import { UrTextArea } from '@/components/unretired/UrTextArea.tsx'
+import { UrCard } from '@/components/unretired/UrCard.tsx'
 import {
     MdBrush,
     MdCameraswitch,
@@ -534,6 +535,22 @@ export const ComponentShowcasePage = () => {
                     lineHeight={28}
                     className="bg-ur-grey-3 mt-6"
                 />
+            </UrSection>
+            <UrSection
+                className={'text-ur-white rounded-sm bg-black p-4'}
+                dividerStyle={'bg-ur-white my-4'}
+                title={'UrCard'}
+            >
+                <UrCard title="공지사항" className="w-[368px]">
+                    <UrTextArea
+                        placeholder={'공지사항 내용을 입력해주세요.'}
+                        value={text}
+                        onChange={setText}
+                        autoGrow
+                        rows={2}
+                        maxRows={5}
+                    />
+                </UrCard>
             </UrSection>
         </div>
     )
