@@ -15,6 +15,8 @@ import NotFoundPage from '../pages/NotFound'
 import ProtectedRoute from '../components/common/ProtectedRoute'
 import { ComponentShowcasePage } from '@/pages/ComponentShowcase/ComponentShowcasePage.tsx'
 import Login from '@/pages/Login.tsx'
+import { LecturerCenterAnnouncementsPage } from '@/pages/LecturerCenter/LecturerCenterAnnouncementsPage.tsx'
+import { LecturerCenterLayout } from '@/components/Layout/LecturerCenter/LecturerCenterLayout.tsx'
 
 const AppRoutes = () => {
     return (
@@ -110,6 +112,14 @@ const AppRoutes = () => {
             <Route
                 path="/component-showcase"
                 element={<ComponentShowcasePage />}
+            />
+            <Route
+                path="/lecturer-center"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterAnnouncementsPage />
+                    </LecturerCenterLayout>
+                }
             />
             <Route
                 path="/*"
