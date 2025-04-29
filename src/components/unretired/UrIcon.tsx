@@ -7,6 +7,7 @@ import * as HiIcons from 'react-icons/hi'
 
 export type UrSvgIconName =
     | 'alarm_icon'
+    | 'alarm_grey-2_icon'
     | 'apple_icon'
     | 'google_icon'
     | 'hamburger_icon'
@@ -14,6 +15,7 @@ export type UrSvgIconName =
     | 'left_arrow_icon'
     | 'naver_icon'
     | 'person_icon'
+    | 'person_grey-2_icon'
     | 'right_arrow_icon'
     | 'search_icon'
 
