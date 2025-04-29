@@ -19,11 +19,14 @@ body,
     --color-ur-error: #ff4545;
 
     /*Semantic Color 정리되면 이친구들 빠빠이 */
+    --color-ur-black: #111111;
     --color-ur-white: #f8f8f8;
     --color-ur-grey-1: #b2b1b1;
     --color-ur-grey-2: #828282;
     --color-ur-grey-3: #242323;
     --color-ur-grey-4: #333333;
+    --color-ur-blue-1: #4059f7;
+    --color-ur-orange-1: #f6922e;
     --color-ur-white-45: rgba(248, 248, 248, 0.45);
     --color-ur-white-25: rgba(248, 248, 248, 0.25);
     --color-ur-stroke-grey: rgba(136, 133, 133, 0.6);
