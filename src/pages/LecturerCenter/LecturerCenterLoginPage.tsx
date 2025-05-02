@@ -26,7 +26,7 @@ const LecturerCenterLoginPage = () => {
     }, [])
 
     return (
-        <div className={`flex flex-col gap-[40px]`}>
+        <div className={`flex h-full w-full flex-col gap-[40px]`}>
             <div
                 className={`flex flex-col items-center justify-center gap-[30px]`}
             >

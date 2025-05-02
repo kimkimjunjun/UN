@@ -160,6 +160,14 @@ const AppRoutes = () => {
                 }
             />
             <Route
+                path="/lecturer-center/*"
+                element={
+                    <LecturerCenterLayout>
+                        <NotFoundPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
                 path="/*"
                 element={
                     <Layout>
