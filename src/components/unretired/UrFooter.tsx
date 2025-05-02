@@ -1,23 +1,30 @@
 import { twMerge } from 'tailwind-merge'
-import Logo from '/public/imgs/logo/logo_symbol2.png'
 import { UrText } from '@/components/unretired/UrText.tsx'
+import LogoWhite from '@assets/images/logo_side_white.svg'
+import LogoBlack from '@assets/images/logo_side_black.svg'
+import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
 
 type UrFooterProps = {
     className?: string
 }
 
 export const UrFooter = ({ className }: UrFooterProps) => {
+    const isDark = useDarkModeMedia()
     return (
         <div
             className={twMerge(
-                'bg-ur-grey-3 flex min-h-[260px] flex-col justify-center px-[24px]',
+                'bg-ur-white dark:bg-ur-grey-3 text-ur-grey-2 flex min-h-[260px] flex-col justify-center px-[24px]',
                 className
             )}
         >
             <div
                 className={`flex h-[64px] w-full flex-row items-center justify-between`}
             >
-                <img className={`h-[24px]`} src={Logo} alt={'logo'} />
+                <img
+                    className={`h-[23px] w-[146px]`}
+                    src={isDark ? LogoWhite : LogoBlack}
+                    alt={'logo'}
+                />
                 <div className={`text-ur-grey-2 flex flex-row gap-[24px]`}>
                     <UrText variant={'title-xs'} text={'강사 이용 약관'} />
                     <UrText variant={'title-xs'} text={'제휴 및 대외 협력'} />

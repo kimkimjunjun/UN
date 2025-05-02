@@ -17,10 +17,15 @@ import { ComponentShowcasePage } from '@/pages/ComponentShowcase/ComponentShowca
 import Login from '@/pages/Login.tsx'
 import { LecturerCenterAnnouncementsPage } from '@/pages/LecturerCenter/LecturerCenterAnnouncementsPage.tsx'
 import { LecturerCenterLayout } from '@/components/Layout/LecturerCenter/LecturerCenterLayout.tsx'
+import LecturerCenterAlarmsPage from '@/pages/LecturerCenter/LecturerCenterAlarmsPage'
+import LecturerCenterProfilePage from '@/pages/LecturerCenter/LecturerCenterProfilePage'
+import LecturerCenterLoginPage from '@/pages/LecturerCenter/LecturerCenterLoginPage'
+import LecturerCenterMainPage from '@/pages/LecturerCenter/LecturerCenterMainPage'
 
 const AppRoutes = () => {
     return (
         <Routes>
+            <Route path="/login" element={<Login />} />
             <Route
                 path="/"
                 element={
@@ -113,11 +118,44 @@ const AppRoutes = () => {
                 path="/component-showcase"
                 element={<ComponentShowcasePage />}
             />
+            {/* 강사센터 */}
             <Route
                 path="/lecturer-center"
                 element={
                     <LecturerCenterLayout>
                         <LecturerCenterAnnouncementsPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/login"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterLoginPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/main"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterMainPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/alarms"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterAlarmsPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/profile"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterProfilePage />
                     </LecturerCenterLayout>
                 }
             />
