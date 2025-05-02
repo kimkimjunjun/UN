@@ -46,7 +46,7 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                                     className="rounded-[16px] hover:bg-gray-100 focus:outline-none dark:hover:bg-gray-700"
                                     onClick={onCancel}
                                 >
-                                    <X className="h-[16px] w-[16px] text-gray-700 dark:text-gray-200" />
+                                    <X className="h-[16px] w-[16px] text-black dark:text-white" />
                                 </button>
                             </Dialog.Close>
                         </div>

@@ -28,32 +28,33 @@ const UrModal: React.FC<UrModalProps> = ({
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
-                <Dialog.Overlay className="bg-opacity-50 bg-ur-black-40 fixed inset-0" />
+                <Dialog.Overlay className="bg-ur-black-40 fixed inset-0" />
 
-                <Dialog.Content className="fixed top-1/2 left-1/2 max-h-[90vh] w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-lg focus:outline-none dark:bg-gray-800">
-                    <div className="mb-4 flex items-center justify-between">
+                <Dialog.Content className="bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex max-h-[960px] w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] px-[40px] py-[32px] focus:outline-none">
+                    <div className="mb-[24px] flex items-center justify-end">
+                        <Dialog.Close asChild>
+                            <button className="rounded-[24px] hover:bg-gray-100 focus:outline-none dark:hover:bg-gray-700">
+                                <X className="h-[24px] w-[24px] text-black dark:text-white" />
+                            </button>
+                        </Dialog.Close>
+                    </div>
+
+                    <div className="mb-[40px] overflow-auto">
                         {title && (
                             <Dialog.Title className="text-xl font-semibold text-gray-900 dark:text-gray-100">
                                 {title}
                             </Dialog.Title>
                         )}
-                        <Dialog.Close asChild>
-                            <button className="rounded-full p-1 hover:bg-gray-200 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-none dark:hover:bg-gray-700">
-                                <X className="h-5 w-5 text-gray-700 dark:text-gray-200" />
-                            </button>
-                        </Dialog.Close>
+                        {description && (
+                            <Dialog.Description className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                                {description}
+                            </Dialog.Description>
+                        )}
+                        {children}
                     </div>
 
-                    {description && (
-                        <Dialog.Description className="mb-4 text-sm text-gray-500 dark:text-gray-400">
-                            {description}
-                        </Dialog.Description>
-                    )}
-
-                    <div className="mb-4 overflow-auto">{children}</div>
-
                     {footer && (
-                        <div className="mt-6 flex justify-end space-x-2">
+                        <div className="flex justify-end space-x-2">
                             {footer}
                         </div>
                     )}

@@ -103,11 +103,11 @@ const LecturerCenterLoginPage = () => {
                         }
                         className={`text-ur-black-85 border-ur-stroke-grey relative h-[55px] rounded-[10px] border bg-[#FFFFFF] hover:bg-[#FFFFFF]/90`}
                         onClick={async () => {
-                            await googleLogin().then((idToken) => {
-                                if (idToken && deviceId) {
-                                    handleLogin('GOOGLE', idToken, deviceId)
-                                }
-                            })
+                            // await googleLogin().then((idToken) => {
+                            //     if (idToken && deviceId) {
+                            //         handleLogin('GOOGLE', idToken, deviceId)
+                            //     }
+                            // })
                         }}
                     />
                     <UrButton
