@@ -1,17 +1,24 @@
+import { useEffect } from 'react'
 import LogoCenterBlack from '@/assets/images/logo_center_black.svg'
 import LogoCenterWhite from '@/assets/images/logo_center_white.svg'
 import { UrButton } from '@/components/unretired/UrButton'
 import UrIcon from '@/components/unretired/UrIcon'
 import { UrText } from '@/components/unretired/UrText'
+import { useAuth } from '@/hooks/useAuth'
+import { useDeviceId } from '@/hooks/useDeviceId'
+import { initializeAuth, kakaoLogin } from '@/services/socialAuth'
 import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
 import { Link } from 'react-router-dom'
 
 const LecturerCenterLoginPage = () => {
+    const { handleLogin } = useAuth()
     const isDark = useDarkModeMedia()
+    const deviceId = useDeviceId()
+    console.log('deviceId :', deviceId)
 
-    const handleLogin = (loginType: 'naver' | 'kakao' | 'google' | 'apple') => {
-        console.log(loginType)
-    }
+    useEffect(() => {
+        initializeAuth()
+    }, [])
 
     return (
         <div className={`flex flex-col gap-[40px]`}>
@@ -58,7 +65,7 @@ const LecturerCenterLoginPage = () => {
                             />
                         }
                         className={`relative h-[55px] rounded-[10px] bg-[#03C75A] text-white hover:bg-[#03C75A]/90`}
-                        onClick={() => handleLogin('naver')}
+                        onClick={() => {}}
                     />
                     <UrButton
                         variant="solid-primary"
@@ -71,7 +78,13 @@ const LecturerCenterLoginPage = () => {
                             />
                         }
                         className={`text-ur-black-85 relative h-[55px] rounded-[10px] bg-[#FEE500] hover:bg-[#FEE500]/90`}
-                        onClick={() => handleLogin('kakao')}
+                        onClick={async () => {
+                            await kakaoLogin().then((idToken) => {
+                                if (idToken && deviceId) {
+                                    handleLogin('KAKAO', idToken, deviceId)
+                                }
+                            })
+                        }}
                     />
                     <UrButton
                         variant="solid-primary"
