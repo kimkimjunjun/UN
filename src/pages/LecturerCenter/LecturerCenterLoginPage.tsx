@@ -6,7 +6,12 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrText } from '@/components/unretired/UrText'
 import { useAuth } from '@/hooks/useAuth'
 import { useDeviceId } from '@/hooks/useDeviceId'
-import { initializeAuth, kakaoLogin } from '@/services/socialAuth'
+import {
+    appleLogin,
+    googleLogin,
+    initializeAuth,
+    kakaoLogin
+} from '@/services/socialAuth'
 import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
 import { Link } from 'react-router-dom'
 
@@ -97,7 +102,13 @@ const LecturerCenterLoginPage = () => {
                             />
                         }
                         className={`text-ur-black-85 border-ur-stroke-grey relative h-[55px] rounded-[10px] border bg-[#FFFFFF] hover:bg-[#FFFFFF]/90`}
-                        onClick={() => handleLogin('google')}
+                        onClick={async () => {
+                            await googleLogin().then((idToken) => {
+                                if (idToken && deviceId) {
+                                    handleLogin('GOOGLE', idToken, deviceId)
+                                }
+                            })
+                        }}
                     />
                     <UrButton
                         variant="solid-primary"
@@ -110,7 +121,13 @@ const LecturerCenterLoginPage = () => {
                             />
                         }
                         className={`text-ur-black-85 border-ur-stroke-grey relative h-[55px] rounded-[10px] border bg-[#FFFFFF] hover:bg-[#FFFFFF]/90`}
-                        onClick={() => handleLogin('apple')}
+                        onClick={async () => {
+                            await appleLogin().then((idToken) => {
+                                if (idToken && deviceId) {
+                                    handleLogin('APPLE', idToken, deviceId)
+                                }
+                            })
+                        }}
                     />
                 </div>
                 <div
