@@ -47,7 +47,29 @@ const LecturerCenterMainPage = () => {
                 open={isOpenModal}
                 onOpenChange={setIsOpenModal}
                 title="안녕하세요! 이름님."
-                description="이 작업은 되돌릴 수 없습니다. 정말로 삭제하시겠습니까?"
+                description={
+                    <div className={`flex flex-col gap-[8px]`}>
+                        <div className="flex flex-col">
+                            <UrText
+                                text="Un:Retired 강사가 되려면 몇 가지 정보가 필요합니다."
+                                variant="body-xl"
+                            />
+                            <UrText
+                                text="아래 정보를 기재해 주시면 운영진이 검토한 후"
+                                variant="body-xl"
+                            />
+                            <UrText
+                                text="메일을 통해 개별적으로 연락드리겠습니다."
+                                variant="body-xl"
+                            />
+                        </div>
+                        <UrText
+                            text="*2025년 기준, 1975년생 이상만 지원 가능합니다."
+                            variant="body-xl"
+                            className="text-ur-error"
+                        />
+                    </div>
+                }
                 footer={
                     <>
                         <button
@@ -65,8 +87,8 @@ const LecturerCenterMainPage = () => {
                     </>
                 }
             >
-                <div className="text-gray-700 dark:text-gray-300">
-                    선택하신 항목이 영구 삭제됩니다.
+                <div className="text-gray-900 dark:text-gray-300">
+                    내용입니다.
                 </div>
             </UrModal>
         </div>

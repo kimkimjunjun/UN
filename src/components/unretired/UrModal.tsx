@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import { UrText } from './UrText'
 
 export interface UrModalProps {
     /** Whether the modal is open */
@@ -10,7 +11,7 @@ export interface UrModalProps {
     /** Modal title */
     title?: string
     /** Modal description (optional) */
-    description?: string
+    description?: ReactNode
     /** Content of the modal */
     children: ReactNode
     /** Optional footer (e.g., action buttons) */
@@ -40,16 +41,19 @@ const UrModal: React.FC<UrModalProps> = ({
                     </div>
 
                     <div className="mb-[40px] overflow-auto">
-                        {title && (
-                            <Dialog.Title className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                                {title}
-                            </Dialog.Title>
-                        )}
-                        {description && (
-                            <Dialog.Description className="mb-4 text-sm text-gray-500 dark:text-gray-400">
-                                {description}
-                            </Dialog.Description>
-                        )}
+                        <div className="mb-[40px] flex flex-col gap-[4px]">
+                            {title && (
+                                <Dialog.Title className="text-ur-grey-3 dark:text-ur-gray-scale-100">
+                                    <UrText text={title} variant="title-l" />
+                                </Dialog.Title>
+                            )}
+                            {description && (
+                                <Dialog.Description className="text-ur-gray-scale-900 dark:text-ur-gray-scale-100">
+                                    {description}
+                                </Dialog.Description>
+                            )}
+                        </div>
+
                         {children}
                     </div>
 
