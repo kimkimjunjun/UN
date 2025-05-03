@@ -84,14 +84,14 @@ export const UrTextArea = ({
             )}
             <div
                 className={twMerge(
-                    'bg-ur-grey-3 flex w-full items-start border transition-colors',
+                    'bg-ur-gray-scale-100 dark:bg-ur-grey-3 flex w-full items-start border transition-colors',
                     sizeStyles[size],
                     radiusStyles[radius],
                     disabled
                         ? 'bg-ur-grey-1 text-ur-grey-3 cursor-not-allowed'
                         : error
                           ? 'border-ur-error text-ur-grey-4'
-                          : 'border-ur-grey-1 text-ur-white focus-within:border-ur-primary-1'
+                          : 'border-ur-grey-1 text-ur-black dark:text-ur-white focus-within:border-ur-primary-1'
                 )}
             >
                 {leading && <div className="mr-[8px] pt-[6px]">{leading}</div>}
@@ -127,7 +127,7 @@ export const UrTextArea = ({
                     <div className="text-ur-grey-1 flex items-center gap-[4px]">
                         <UrText
                             text={`${value.length}`}
-                            className="text-ur-white"
+                            className="text-ur-gray-scale-900 dark:text-ur-white"
                         />
                         /
                         <UrText

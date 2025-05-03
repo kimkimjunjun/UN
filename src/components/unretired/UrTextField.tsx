@@ -16,7 +16,7 @@ type UrTextFieldProps = {
     maxLength?: number
     showMaxLength?: boolean
     disabled?: boolean
-    type?: 'text' | 'password' | 'email' | 'number'
+    type?: 'text' | 'password' | 'email' | 'number' | 'date' | 'tel'
     leading?: React.ReactNode
     trailing?: React.ReactNode
     size?: UrTextFieldSize
@@ -41,7 +41,7 @@ const radiusStyles: Record<UrTextFieldRadius, string> = {
 export const UrTextField = ({
     className,
     label,
-    labelVariant = 'body-m',
+    labelVariant = 'body-l',
     labelStyle,
     value,
     onChange,
@@ -75,24 +75,27 @@ export const UrTextField = ({
     const inputType = isPassword ? (!showPassword ? 'password' : 'text') : type
 
     return (
-        <div className={twMerge('flex w-full flex-col gap-1')}>
+        <div className={twMerge('flex w-full flex-col')}>
             {label && (
                 <UrText
                     text={label}
                     variant={labelVariant}
-                    className={twMerge('text-ur-white mb-[8px]', labelStyle)}
+                    className={twMerge(
+                        'text-ur-gray-scale-900 dark:text-ur-white mb-[8px]',
+                        labelStyle
+                    )}
                 />
             )}
             <div
                 className={twMerge(
-                    'bg-ur-grey-3 flex items-center border transition-colors',
+                    'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 flex items-center border transition-colors',
                     sizeStyles[size],
                     radiusStyles[radius],
                     disabled
                         ? 'bg-ur-grey-1 text-ur-grey-3 cursor-not-allowed'
                         : error
                           ? 'border-ur-error text-ur-grey-4'
-                          : 'border-ur-stroke-grey text-body-l text-ur-white focus-within:border-ur-primary-1',
+                          : 'border-ur-gray-scale-400 focus-within:border-ur-primary-1',
                     className
                 )}
             >
@@ -104,12 +107,7 @@ export const UrTextField = ({
                     disabled={disabled}
                     placeholder={placeholder}
                     className={twMerge(
-                        'placeholder:text-ur-grey-1 placeholder:text-body-l flex-1 bg-transparent outline-none',
-                        size === 'sm'
-                            ? 'text-body-s'
-                            : size === 'lg'
-                              ? 'text-body-l'
-                              : 'text-body-m',
+                        'placeholder:text-ur-gray-scale-500 dark:placeholder:text-ur-gray-scale-400 placeholder:text-body-l flex-1 bg-transparent outline-none',
                         placeholderStyle
                             ? placeholderStyle
                                   .split(' ')

@@ -31,7 +31,7 @@ const UrModal: React.FC<UrModalProps> = ({
             <Dialog.Portal>
                 <Dialog.Overlay className="bg-ur-black-40 fixed inset-0" />
 
-                <Dialog.Content className="bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex max-h-[960px] w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] px-[40px] py-[32px] focus:outline-none">
+                <Dialog.Content className="bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex max-h-[960px] w-full max-w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] px-[40px] py-[32px] focus:outline-none">
                     <div className="mb-[24px] flex items-center justify-end">
                         <Dialog.Close asChild>
                             <button className="rounded-[24px] hover:bg-gray-100 focus:outline-none dark:hover:bg-gray-700">
