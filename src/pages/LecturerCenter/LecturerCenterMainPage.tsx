@@ -115,7 +115,7 @@ const LecturerCenterMainPage = () => {
                     </>
                 }
             >
-                <div className="text-ur-gray-scale-900 flex flex-col gap-[40px]">
+                <div className="text-ur-gray-scale-900 dark:text-ur-white flex flex-col gap-[40px]">
                     <div className="flex flex-col gap-[24px]">
                         <div>
                             <UrText text="지원자 정보" variant="title-m" />
