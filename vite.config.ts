@@ -18,7 +18,7 @@ export default defineConfig({
                 target: 'https://dev.unretired.co.kr',
                 changeOrigin: true,
                 secure: false,
-                rewrite: (path) => path.replace(/^\/api/, '/api')
+                rewrite: (path) => path.replace(/^\/api/, '')
             }
         }
     }

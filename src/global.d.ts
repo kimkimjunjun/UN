@@ -1,3 +1,12 @@
+interface PromptMomentNotification {
+    isNotDisplayed(): boolean
+    getNotDisplayedReason(): string
+    isSkippedMoment(): boolean
+    getSkippedReason(): string
+    isDismissedMoment(): boolean
+    getDismissedReason(): string
+}
+
 interface Window {
     Kakao: {
         isInitialized: () => boolean
@@ -5,19 +14,26 @@ interface Window {
         Auth: {
             login: (options: {
                 scope: string
-                success: (authObj: { access_token: string }) => void
-                fail: (err: any) => void
+                success: (authObj: { id_token: string }) => void
+                fail: (err: unknown) => void
             }) => void
         }
     }
-    gapi: {
-        load: (api: string, callback: () => void) => void
-        auth2: {
-            init: (params: { client_id: string }) => void
-            getAuthInstance: () => {
-                signIn: () => Promise<{
-                    getAuthResponse: () => { id_token: string }
-                }>
+    google: {
+        accounts: {
+            id: {
+                initialize: (options: {
+                    client_id: string
+                    callback: (response: { credential: string }) => void
+                    ux_mode?: 'popup' | 'redirect'
+                    use_fedcm_for_prompt?: boolean
+                }) => void
+                prompt: (
+                    listener: (notification: PromptMomentNotification) => void
+                ) => void
+                renderButton?: (parent: HTMLElement, options: object) => void
+                disableAutoSelect?: () => void
+                cancel?: () => void
             }
         }
     }

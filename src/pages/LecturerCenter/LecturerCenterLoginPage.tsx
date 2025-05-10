@@ -19,7 +19,6 @@ const LecturerCenterLoginPage = () => {
     const { handleLogin } = useAuth()
     const isDark = useDarkModeMedia()
     const deviceId = useDeviceId()
-    console.log('deviceId :', deviceId)
 
     useEffect(() => {
         initializeAuth()
@@ -59,7 +58,7 @@ const LecturerCenterLoginPage = () => {
                     />
                 </div>
                 <div className={`flex w-[388px] flex-col gap-[12px]`}>
-                    <UrButton
+                    {/* <UrButton
                         variant="solid-primary"
                         text="네이버 로그인"
                         leading={
@@ -71,7 +70,7 @@ const LecturerCenterLoginPage = () => {
                         }
                         className={`relative h-[55px] rounded-[10px] bg-[#03C75A] text-white hover:bg-[#03C75A]/90`}
                         onClick={() => {}}
-                    />
+                    /> */}
                     <UrButton
                         variant="solid-primary"
                         text="카카오 로그인"
@@ -103,11 +102,11 @@ const LecturerCenterLoginPage = () => {
                         }
                         className={`text-ur-black-85 border-ur-stroke-grey relative h-[55px] rounded-[10px] border bg-[#FFFFFF] hover:bg-[#FFFFFF]/90`}
                         onClick={async () => {
-                            // await googleLogin().then((idToken) => {
-                            //     if (idToken && deviceId) {
-                            //         handleLogin('GOOGLE', idToken, deviceId)
-                            //     }
-                            // })
+                            await googleLogin().then((idToken) => {
+                                if (idToken && deviceId) {
+                                    handleLogin('Google', idToken, deviceId)
+                                }
+                            })
                         }}
                     />
                     <UrButton
