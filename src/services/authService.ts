@@ -4,80 +4,142 @@ import axios from 'axios'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 
+export interface TokenResponse {
+    accessToken: string
+    refreshToken: string
+}
+
+/**
+ * 로그인 (소셜 signin)
+ * @returns {TokenResponse} or null on error
+ */
 export const loginRequest = async (
     loginType: string,
     idToken: string,
     deviceId: string
-) => {
-    try {
-        const url = `${API_BASE_URL}/api/auth/signin/open-id`
-        const body = {
-            loginType,
-            idToken,
-            device: { deviceId: deviceId, os: 'ANDROID', type: 'PC' }
-        }
+): Promise<TokenResponse | null> => {
+    const url = `${API_BASE_URL}/auth/signin/open-id`
+    const body = {
+        loginType,
+        idToken,
+        device: { deviceId, os: 'ANDROID', type: 'PC' as const }
+    }
 
-        const res = await axios.post(url, body, {
+    try {
+        const res = await axios.post<TokenResponse>(url, body, {
             headers: { 'Content-Type': 'application/json' }
         })
-
-        return res.data // accessToken, refreshToken 반환
-    } catch (error) {
-        console.error('Login API error:', error)
+        return res.data
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Login API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected login error:', error)
+        }
         return null
     }
 }
 
+/**
+ * 회원가입 (소셜 signup)
+ * @returns {TokenResponse} or null on error
+ */
 export const signupRequest = async (
     loginType: string,
     idToken: string,
     deviceId: string
-) => {
-    try {
-        const url = `${API_BASE_URL}/api/auth/signup/open-id`
-        const body = {
-            loginType,
-            idToken,
-            device: { deviceId: deviceId, os: 'ANDROID', type: 'PC' },
-            termInfo: {
-                serviceConsent: true,
-                privatePolicyConsent: true,
-                ageOver14: true,
-                serviceNotification: true
-            }
+): Promise<TokenResponse | null> => {
+    const url = `${API_BASE_URL}/auth/signup/open-id`
+    const body = {
+        loginType,
+        idToken,
+        device: { deviceId, os: 'ANDROID', type: 'PC' as const },
+        termInfo: {
+            serviceConsent: true,
+            privatePolicyConsent: true,
+            ageOver14: true,
+            serviceNotification: true
         }
+    }
 
-        const res = await axios.post(url, body, {
+    try {
+        const res = await axios.post<TokenResponse>(url, body, {
             headers: { 'Content-Type': 'application/json' }
         })
-
-        return res.data // accessToken, refreshToken 반환
-    } catch (error) {
-        console.error('Login API error:', error)
+        return res.data
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Signup API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected signup error:', error)
+        }
         return null
     }
 }
 
-// 소셜 로그인 회원 가입 체크 여부 로직
-// API : /api/auth/signup/open-id/check
-// params : { loginType: "KAKAO" or "GOOGLE" or "APPLE", idToken: string }
-// response : { isRegistered: boolean }
+/**
+ * 소셜 가입 여부 체크
+ * @returns {boolean} 가입되어 있으면 true, 에러 시 false
+ */
 export const checkSignupRequest = async (
     loginType: string,
     idToken: string
-) => {
+): Promise<boolean> => {
+    const url = `${API_BASE_URL}/auth/signup/open-id/check`
+
     try {
-        const url = `${API_BASE_URL}/api/auth/signup/open-id/check`
-        const params = { loginType, idToken }
-
-        const res = await axios.get(url, {
+        const res = await axios.get<{ isRegistered: boolean }>(url, {
             headers: { 'Content-Type': 'application/json' },
-            params
+            params: { loginType, idToken }
         })
+        return res.data.isRegistered
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Signup check API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected signup check error:', error)
+        }
+        return false
+    }
+}
 
-        return res.data.isRegistered // boolean 값 반환
-    } catch (error) {
-        console.error('회원가입 체크 API 에러:', error)
-        return null
+/**
+ * 리프레시 토큰으로 새로운 액세스 토큰 발급 받아 저장
+ * @throws {Error} 리프레시 토큰이 없거나 발급 실패 시
+ */
+export async function refreshToken(): Promise<TokenResponse> {
+    const stored = localStorage.getItem('refreshToken')
+    if (!stored) {
+        throw new Error('No refresh token available')
+    }
+
+    const url = `${API_BASE_URL}/auth/token/reissue`
+
+    try {
+        const { data } = await axios.post<TokenResponse>(url, {
+            refreshToken: stored
+        })
+        localStorage.setItem('accessToken', data.accessToken)
+        localStorage.setItem('refreshToken', data.refreshToken)
+        return data
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Token reissue API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected token reissue error:', error)
+        }
+        throw error
     }
 }
