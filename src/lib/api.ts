@@ -29,7 +29,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
     failedQueue = []
 }
 
-const api: AxiosInstance = axios.create({
+export const api: AxiosInstance = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL
 })
 
