@@ -18,7 +18,7 @@ export const loginRequest = async (
     idToken: string,
     deviceId: string
 ): Promise<TokenResponse | null> => {
-    const url = `${API_BASE_URL}/auth/signin/open-id`
+    const url = `${API_BASE_URL}/api/auth/signin/open-id`
     const body = {
         loginType,
         idToken,
@@ -52,7 +52,7 @@ export const signupRequest = async (
     idToken: string,
     deviceId: string
 ): Promise<TokenResponse | null> => {
-    const url = `${API_BASE_URL}/auth/signup/open-id`
+    const url = `${API_BASE_URL}/api/auth/signup/open-id`
     const body = {
         loginType,
         idToken,
@@ -91,7 +91,7 @@ export const checkSignupRequest = async (
     loginType: string,
     idToken: string
 ): Promise<boolean> => {
-    const url = `${API_BASE_URL}/auth/signup/open-id/check`
+    const url = `${API_BASE_URL}/api/auth/signup/open-id/check`
 
     try {
         const res = await axios.get<{ isRegistered: boolean }>(url, {
@@ -122,7 +122,7 @@ export async function refreshToken(): Promise<TokenResponse> {
         throw new Error('No refresh token available')
     }
 
-    const url = `${API_BASE_URL}/auth/token/reissue`
+    const url = `${API_BASE_URL}/api/auth/token/reissue`
 
     try {
         const { data } = await axios.post<TokenResponse>(url, {
