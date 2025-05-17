@@ -1,0 +1,79 @@
+import { useCallback, useRef, useState } from 'react'
+import { kakaoLogin } from '@/services/socialAuth.ts'
+import {
+    checkSignupRequest,
+    loginRequest,
+    signupRequest
+} from '@/services/authService.ts'
+import { MainLoginPanel } from '@/modules/Main/login/MainLoginPanel.tsx'
+import {
+    MainTosPanel,
+    TosAgreements
+} from '@/modules/Main/login/MainTosPanel.tsx'
+import { useAuthStore } from '@/store/authStore.ts'
+
+export const MainLoginPage = () => {
+    const [currPanel, setCurrPanel] = useState<'LOGIN' | 'TOS'>('LOGIN')
+    const loginMethod = useRef<'KAKAO' | 'GOOGLE' | 'APPLE' | undefined>(
+        undefined
+    )
+    const idToken = useRef<string | undefined>(undefined)
+    const authStoreLogin = useAuthStore((state) => state.login)
+
+    const handleKakaoClick = useCallback(async () => {
+        const kakaoIdToken = await kakaoLogin()
+        if (!kakaoIdToken) return
+        loginMethod.current = 'KAKAO'
+        idToken.current = kakaoIdToken
+        const hasAccount = await checkSignupRequest('KAKAO', kakaoIdToken)
+        if (!hasAccount) {
+            setCurrPanel('TOS')
+            return
+        }
+        const response = await loginRequest('KAKAO', kakaoIdToken, 'deviceId')
+        if (!response) return
+        authStoreLogin(response.accessToken, response.refreshToken)
+    }, [authStoreLogin])
+
+    const handleGoogleClick = useCallback(async () => {
+        alert('Google login noop')
+    }, [])
+
+    const handleAppleClick = useCallback(async () => {
+        alert('Apple login noop')
+    }, [])
+
+    const handleRegisterClick = useCallback(() => {
+        alert('Register noop')
+    }, [])
+
+    const handleTosAccepted = useCallback(
+        async (tos: TosAgreements) => {
+            if (!loginMethod.current || !idToken.current) return
+            const response = await signupRequest(
+                loginMethod.current,
+                idToken.current,
+                'deviceId',
+                tos
+            )
+            if (!response) return
+            authStoreLogin(response.accessToken, response.refreshToken)
+        },
+        [authStoreLogin]
+    )
+
+    return (
+        <div className={`flex flex-1 flex-col items-center justify-center`}>
+            {currPanel === 'LOGIN' ? (
+                <MainLoginPanel
+                    onKakaoClick={handleKakaoClick}
+                    onGoogleClick={handleGoogleClick}
+                    onAppleClick={handleAppleClick}
+                    onRegisterClick={handleRegisterClick}
+                />
+            ) : (
+                <MainTosPanel onAccepted={handleTosAccepted} />
+            )}
+        </div>
+    )
+}

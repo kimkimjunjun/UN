@@ -14,26 +14,18 @@ import NoticeNewPage from '../pages/Admin/NoticeNewPage'
 import NotFoundPage from '../pages/NotFound'
 import ProtectedRoute from '../components/common/ProtectedRoute'
 import { ComponentShowcasePage } from '@/pages/ComponentShowcase/ComponentShowcasePage.tsx'
-import Login from '@/pages/Login.tsx'
 import { LecturerCenterAnnouncementsPage } from '@/pages/LecturerCenter/LecturerCenterAnnouncementsPage.tsx'
 import { LecturerCenterLayout } from '@/components/Layout/LecturerCenter/LecturerCenterLayout.tsx'
 import LecturerCenterAlarmsPage from '@/pages/LecturerCenter/LecturerCenterAlarmsPage'
 import LecturerCenterProfilePage from '@/pages/LecturerCenter/LecturerCenterProfilePage'
 import LecturerCenterLoginPage from '@/pages/LecturerCenter/LecturerCenterLoginPage'
 import LecturerCenterMainPage from '@/pages/LecturerCenter/LecturerCenterMainPage'
+import { mainRoutes } from '@/modules/Main/mainRoutes.tsx'
 
 const AppRoutes = () => {
     return (
         <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route
-                path="/"
-                element={
-                    <Layout>
-                        <Login />
-                    </Layout>
-                }
-            />
+            {mainRoutes}
             <Route
                 path="/main/*"
                 element={

@@ -13,8 +13,14 @@ export const useAuthStore = create<AuthState>((set) => ({
     accessToken: null,
     refreshToken: null,
     isLoggedIn: false,
-    login: (accessToken, refreshToken) =>
-        set({ accessToken, refreshToken, isLoggedIn: true }),
-    logout: () =>
+    login: (accessToken, refreshToken) => {
+        localStorage.setItem('urMainAccessToken', accessToken)
+        localStorage.setItem('urMainRefreshToken', refreshToken)
+        set({ accessToken, refreshToken, isLoggedIn: true })
+    },
+    logout: () => {
+        localStorage.removeItem('urMainAccessToken')
+        localStorage.removeItem('urMainRefreshToken')
         set({ accessToken: null, refreshToken: null, isLoggedIn: false })
+    }
 }))
