@@ -16,7 +16,9 @@ export const UrMainHeader = ({
 }: UrMainHeaderProps) => {
     return (
         <div className={twMerge(`w-full px-[10px] py-[25px]`, className)}>
-            <div className={`flex max-w-[1440px] flex-row justify-between`}>
+            <div
+                className={`m-auto flex max-w-[1920px] flex-row justify-between`}
+            >
                 <div className={`flex flex-row items-center gap-[20px]`}>
                     <img src={Logo} alt={'logo'} className={`h-[24px]`} />
                     <UrText text={'보관함'} variant={'title-s'} />
