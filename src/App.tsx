@@ -3,6 +3,9 @@ import AppRoutes from './routes/routes'
 import { useEffect } from 'react'
 import { initializeAuth } from '@/services/socialAuth.ts'
 import { useAuthStore } from '@/store/authStore.ts'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
 
 const App: React.FC = () => {
     const login = useAuthStore((state) => state.login)
@@ -17,9 +20,11 @@ const App: React.FC = () => {
     }, [login])
 
     return (
-        <BrowserRouter>
-            <AppRoutes />
-        </BrowserRouter>
+        <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+                <AppRoutes />
+            </BrowserRouter>
+        </QueryClientProvider>
     )
 }
 

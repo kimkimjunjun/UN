@@ -22,6 +22,14 @@ import LecturerCenterLoginPage from '@/pages/LecturerCenter/LecturerCenterLoginP
 import LecturerCenterMainPage from '@/pages/LecturerCenter/LecturerCenterMainPage'
 import { mainRoutes } from '@/modules/Main/mainRoutes.tsx'
 
+import { LecturerCenterMyPagePage } from '@/pages/LecturerCenter/LecturerCenterMyPagePage.tsx'
+import { LecturerCenterMyApplyPage } from '@/pages/LecturerCenter/LecturerCenterMyApplyPage.tsx'
+import { LecturerCenterTalkCurriculumPage } from '@/pages/LecturerCenter/LecturerCenterTalkCurriculumPage.tsx'
+import { LecturerCenterTalkInformationDetailPage } from '@/pages/LecturerCenter/LecturerCenterTalkInformationDetailPage.tsx'
+import { LecturerCenterTalkInformationPage } from '@/pages/LecturerCenter/LecturerCenterTalkInformationPage.tsx'
+import { LecturerCenterChoosePage } from '@/pages/LecturerCenter/LecturerCenterChoosePage.tsx'
+
+
 const AppRoutes = () => {
     return (
         <Routes>
@@ -148,6 +156,54 @@ const AppRoutes = () => {
                 element={
                     <LecturerCenterLayout>
                         <LecturerCenterProfilePage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/my-page"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterMyPagePage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/my-apply"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterMyApplyPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/talk-curriculum"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterTalkCurriculumPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/talk-information-detail"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterTalkInformationDetailPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/talk-information"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterTalkInformationPage />
+                    </LecturerCenterLayout>
+                }
+            />
+            <Route
+                path="/lecturer-center/choose"
+                element={
+                    <LecturerCenterLayout>
+                        <LecturerCenterChoosePage />
                     </LecturerCenterLayout>
                 }
             />
