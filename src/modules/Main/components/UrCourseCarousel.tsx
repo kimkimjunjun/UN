@@ -8,10 +8,12 @@ import useEmblaCarousel from 'embla-carousel-react'
 type UrCourseCarouselProps = {
     className?: string
     courses: UrCourse[]
+    itemSize: 'lg' | 'md' | 'sm'
 }
 
 export const UrCourseCarousel = ({
     className,
+    itemSize,
     courses
 }: UrCourseCarouselProps) => {
     const [emblaRef, emblaApi] = useEmblaCarousel()
@@ -32,7 +34,7 @@ export const UrCourseCarousel = ({
                             className={`shrink-0`}
                             key={course.courseId}
                             course={course}
-                            size={'lg'}
+                            size={itemSize}
                         />
                     ))}
                 </div>

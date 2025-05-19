@@ -9,13 +9,15 @@ type UrCoursesSectionProps = {
     courses: UrCourse[]
     title?: string
     filterBar?: ReactNode
+    itemSize?: 'lg' | 'md' | 'sm'
 }
 
 export const UrCoursesSection = ({
     className,
     courses,
     title,
-    filterBar
+    filterBar,
+    itemSize = 'lg'
 }: UrCoursesSectionProps) => {
     return (
         <div
@@ -27,10 +29,10 @@ export const UrCoursesSection = ({
             {title && <UrText text={title} variant={'title-m'} />}
             {filterBar && filterBar}
             {courses.length > 0 ? (
-                <UrCourseCarousel courses={courses} />
+                <UrCourseCarousel courses={courses} itemSize={itemSize} />
             ) : (
                 <div
-                    className={`flex h-[400px] w-full flex-col items-center justify-center`}
+                    className={`flex h-[300px] w-full flex-col items-center justify-center`}
                 >
                     <UrText text={'콘텐츠가 없습니다'} />
                 </div>

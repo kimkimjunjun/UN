@@ -5,8 +5,8 @@ import { UrText } from '@/components/unretired/UrText.tsx'
 type UrCourseCategoriesFilterBarProps = {
     className?: string
     categories: UrCategory[]
-    selectedCategoryId?: string
-    onCategorySelected?: (categoryId?: string) => void
+    selectedCategoryId?: number
+    onCategorySelected?: (categoryId?: number) => void
 }
 
 export const UrCourseCategoriesFilterBar = ({
@@ -72,10 +72,13 @@ export const FilterBarItem = ({
             onClick={onClick}
         >
             {imageUrl && (
-                <img
-                    className={'h-[24px] w-[24px]'}
-                    src={imageUrl}
-                    alt={text}
+                <div
+                    className={'bg-ur-secondary-1 h-[24px] w-[24px]'}
+                    style={{
+                        WebkitMaskImage: `url(${imageUrl})`,
+                        WebkitMaskRepeat: 'no-repeat',
+                        WebkitMaskSize: '100% 100%'
+                    }}
                 />
             )}
             <UrText className={'text-nowrap'} text={text} variant={'body-m'} />

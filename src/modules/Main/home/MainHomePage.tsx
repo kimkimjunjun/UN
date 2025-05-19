@@ -1,5 +1,5 @@
 import { useMainHomePage } from '@/modules/Main/home/hooks/useMainHomePage.ts'
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { UrCoursesSection } from '@/modules/Main/home/sections/UrCoursesSection.tsx'
 import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
 import Banner1Image from '@/assets/images/main/banner_1.svg'
@@ -7,24 +7,38 @@ import Banner2Image from '@/assets/images/main/banner_2.svg'
 import { UrCourseCategoriesFilterBar } from '@/modules/Main/components/UrCourseCategoriesFilterBar.tsx'
 
 export const MainHomePage = () => {
-    const { courses, recommendedCourses, popularCourses, categories } =
-        useMainHomePage()
+    const { courses, categories } = useMainHomePage()
+
+    //TODO: Temp dev because recommended and popular are empty from server
+    const recommendedCourses = courses
+    const popularCourses = courses
+
     const [selectedCategoryId, setSelectedCategoryId] = useState<
-        string | undefined
+        number | undefined
     >(undefined)
 
-    const handleCategorySelected = useCallback((categoryId?: string) => {
+    const handleCategorySelected = useCallback((categoryId?: number) => {
         setSelectedCategoryId(categoryId)
     }, [])
+
+    console.log(recommendedCourses)
+    const filteredRecommendedCourses = useMemo(() => {
+        if (!recommendedCourses) return []
+        if (selectedCategoryId === undefined) return recommendedCourses
+        return recommendedCourses.filter(
+            (rc) => rc.mainCategory.mainCategoryId === selectedCategoryId
+        )
+    }, [recommendedCourses, selectedCategoryId])
 
     return (
         <div
             className={`m-auto flex w-full max-w-[1920px] flex-1 flex-col gap-[80px] overflow-hidden p-[24px]`}
         >
-            <UrCoursesSection courses={courses || []} />
+            <UrCoursesSection courses={courses || []} itemSize={'lg'} />
             <UrCoursesSection
-                courses={recommendedCourses || []}
+                courses={filteredRecommendedCourses || []}
                 title={'추천하는 콘텐츠'}
+                itemSize={'md'}
                 filterBar={
                     <UrCourseCategoriesFilterBar
                         categories={categories || []}
@@ -48,6 +62,7 @@ export const MainHomePage = () => {
                 />
             </div>
             <UrCoursesSection
+                itemSize={'sm'}
                 courses={popularCourses || []}
                 title={'퇴근 후 이런 콘텐츠는 어때요?'}
             />
