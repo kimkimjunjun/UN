@@ -1,0 +1,77 @@
+import { UrCourse } from '@/modules/Main/services/mainService.ts'
+import { twMerge } from 'tailwind-merge'
+import { UrText } from '@/components/unretired/UrText.tsx'
+import { UrChip } from '@/components/unretired/UrChip.tsx'
+
+type UrCourseCardProps = {
+    className?: string
+    course: UrCourse
+    size: 'lg' | 'md' | 'sm'
+    onClick?: (courseId: string) => void
+}
+
+export const UrCourseCard = ({
+    className,
+    course,
+    size = 'md',
+    onClick
+}: UrCourseCardProps) => {
+    const widthStyle = widthStyles[size]
+    const heightStyle = heightStyles[size]
+    return (
+        <div
+            className={twMerge(
+                'flex flex-col gap-[8px]',
+                'cursor-pointer transition-opacity hover:opacity-70',
+                widthStyle,
+                className
+            )}
+            onClick={() => {
+                onClick?.(course.courseId)
+            }}
+        >
+            <div className={twMerge(`relative`, heightStyle)}>
+                <img
+                    className={twMerge(
+                        `h-full w-full rounded-[12px] object-cover object-left-top`
+                    )}
+                    src={course.thumbnail}
+                    alt={course.thumbnailTitle}
+                />
+                <div
+                    className={
+                        'absolute start-[16px] top-[16px] flex flex-row gap-[8px]'
+                    }
+                >
+                    {course.tags.map((tag) => (
+                        <UrChip
+                            key={tag.text}
+                            className={twMerge('', tag.color)}
+                            text={tag.text}
+                            size={'sm'}
+                        />
+                    ))}
+                </div>
+                <UrText
+                    className={'text-ur-white absolute bottom-[16px] left-0'}
+                    text={course.thumbnailTitle}
+                />
+            </div>
+            <div className={`flex flex-col`}>
+                <UrText text={course.mainTitle} variant={'title-s'} />
+                <UrText text={course.subTitle} variant={'body-l'} />
+            </div>
+        </div>
+    )
+}
+
+const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'max-w-[640px] w-full',
+    md: 'max-w-[334px] w-full',
+    sm: 'max-w-[240px] w-full'
+}
+const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'h-[442px]',
+    md: 'h-[200px]',
+    sm: 'h-[140px]'
+}

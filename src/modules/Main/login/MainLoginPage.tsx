@@ -25,6 +25,7 @@ export const MainLoginPage = () => {
         if (!kakaoIdToken) return
         loginMethod.current = 'KAKAO'
         idToken.current = kakaoIdToken
+        console.log('kakaoToken', kakaoIdToken)
         const hasAccount = await checkSignupRequest('KAKAO', kakaoIdToken)
         if (!hasAccount) {
             setCurrPanel('TOS')

@@ -1,3 +1,56 @@
+import { useMainHomePage } from '@/modules/Main/home/hooks/useMainHomePage.ts'
+import { useCallback, useState } from 'react'
+import { UrCoursesSection } from '@/modules/Main/home/sections/UrCoursesSection.tsx'
+import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
+import Banner1Image from '@/assets/images/main/banner_1.svg'
+import Banner2Image from '@/assets/images/main/banner_2.svg'
+import { UrCourseCategoriesFilterBar } from '@/modules/Main/components/UrCourseCategoriesFilterBar.tsx'
+
 export const MainHomePage = () => {
-    return <div>home page</div>
+    const { courses, recommendedCourses, popularCourses, categories } =
+        useMainHomePage()
+    const [selectedCategoryId, setSelectedCategoryId] = useState<
+        string | undefined
+    >(undefined)
+
+    const handleCategorySelected = useCallback((categoryId?: string) => {
+        setSelectedCategoryId(categoryId)
+    }, [])
+
+    return (
+        <div
+            className={`m-auto flex w-full max-w-[1920px] flex-1 flex-col gap-[80px] overflow-hidden p-[24px]`}
+        >
+            <UrCoursesSection courses={courses || []} />
+            <UrCoursesSection
+                courses={recommendedCourses || []}
+                title={'추천하는 콘텐츠'}
+                filterBar={
+                    <UrCourseCategoriesFilterBar
+                        categories={categories || []}
+                        selectedCategoryId={selectedCategoryId}
+                        onCategorySelected={handleCategorySelected}
+                    />
+                }
+            />
+            <div className={`flex flex-row flex-wrap gap-x-[40px] gap-y-[8px]`}>
+                <UrMessageBanner
+                    className={'min-w-[500px] flex-1'}
+                    image={<img src={Banner1Image} alt={'banner1'} />}
+                    mainText={'보고 싶은 콘텐츠가 있으신가요?'}
+                    subText={'여러분의 제안으로 새로운 콘텐츠가 만들어집니다.'}
+                />
+                <UrMessageBanner
+                    className={'min-w-[500px] flex-1'}
+                    image={<img src={Banner2Image} alt={'banner2'} />}
+                    mainText={'Un:Retired 강사모집!'}
+                    subText={'50세 이상의 베테랑과 전문가 지식 순환 플렛폼'}
+                />
+            </div>
+            <UrCoursesSection
+                courses={popularCourses || []}
+                title={'퇴근 후 이런 콘텐츠는 어때요?'}
+            />
+        </div>
+    )
 }
