@@ -1,13 +1,13 @@
 import api from '@/lib/api.ts'
 
 export type UrCategory = {
-    mainCategoryId: string
+    mainCategoryId: number
     name: string
     imageUrl: string
 }
 
 export type UrCourse = {
-    courseId: string
+    courseId: number
     mainTitle: string
     subTitle: string
     thumbnail: string
