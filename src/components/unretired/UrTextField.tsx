@@ -75,7 +75,7 @@ export const UrTextField = ({
     const inputType = isPassword ? (!showPassword ? 'password' : 'text') : type
 
     return (
-        <div className={twMerge('flex w-full flex-col')}>
+        <div className={twMerge('flex w-full flex-col', className)}>
             {label && (
                 <UrText
                     text={label}
