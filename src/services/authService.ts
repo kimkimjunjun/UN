@@ -1,6 +1,7 @@
 // src/services/authService.ts
 
 import axios from 'axios'
+import { TosAgreements } from '@/modules/Main/login/MainTosPanel.tsx'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 
@@ -50,7 +51,13 @@ export const loginRequest = async (
 export const signupRequest = async (
     loginType: string,
     idToken: string,
-    deviceId: string
+    deviceId: string,
+    tosAgreements: TosAgreements = {
+        isServiceTosAccepted: true,
+        isPersonalInfoAccepted: true,
+        isOver14: true,
+        isNotifyAccepted: true
+    }
 ): Promise<TokenResponse | null> => {
     const url = `${API_BASE_URL}/api/auth/signup/open-id`
     const body = {
@@ -58,10 +65,10 @@ export const signupRequest = async (
         idToken,
         device: { deviceId, os: 'ANDROID', type: 'PC' as const },
         termInfo: {
-            serviceConsent: true,
-            privatePolicyConsent: true,
-            ageOver14: true,
-            serviceNotification: true
+            serviceConsent: tosAgreements.isServiceTosAccepted,
+            privatePolicyConsent: tosAgreements.isPersonalInfoAccepted,
+            ageOver14: tosAgreements.isOver14,
+            serviceNotification: tosAgreements.isNotifyAccepted
         }
     }
 
