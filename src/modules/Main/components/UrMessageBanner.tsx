@@ -1,6 +1,11 @@
 import { twMerge } from 'tailwind-merge'
 import { ReactNode } from 'react'
 import { UrText } from '@/components/unretired/UrText.tsx'
+import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
+import {
+    MAIN_MOBILE_LAYOUT_BREAKPOINT,
+    MAIN_TABLET_LAYOUT_BREAKPOINT
+} from '@/modules/Main/config/main.config.ts'
 
 type UrMessageBannerProps = {
     className?: string
@@ -15,17 +20,36 @@ export const UrMessageBanner = ({
     mainText,
     subText
 }: UrMessageBannerProps) => {
+    const windowDimensions = useWindowDimensions()
+    const mainTextVariant =
+        windowDimensions.width < MAIN_MOBILE_LAYOUT_BREAKPOINT
+            ? 'title-xs'
+            : windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
+              ? 'title-s'
+              : 'title-m'
+
+    const subTextVariant =
+        windowDimensions.width < MAIN_MOBILE_LAYOUT_BREAKPOINT
+            ? 'body-s'
+            : windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
+              ? 'body-m'
+              : 'body-l'
+    const cardStyle =
+        windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
+            ? `min-w-[350px] h-[120px]`
+            : `min-w-[350px] h-[160px]`
     return (
         <div
             className={twMerge(
-                'bg-ur-gray-scale-200 flex flex-row items-center gap-[40px] rounded-[12px] px-[40px] py-[12px]',
+                `bg-ur-gray-scale-200 flex flex-row items-center gap-[16px] rounded-[12px] px-[16px] py-[12px]`,
+                cardStyle,
                 className
             )}
         >
             {image && image}
             <div className={`flex flex-col gap-[8px]`}>
-                <UrText text={mainText} variant={'title-l'} />
-                <UrText text={subText} variant={'body-l'} />
+                <UrText text={mainText} variant={mainTextVariant} />
+                <UrText text={subText} variant={subTextVariant} />
             </div>
         </div>
     )

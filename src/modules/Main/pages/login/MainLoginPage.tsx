@@ -1,9 +1,16 @@
-import {useCallback, useRef, useState} from 'react'
-import {appleLogin, googleLogin, kakaoLogin} from '@/services/socialAuth.ts'
-import {checkSignupRequest, loginRequest, signupRequest} from '@/services/authService.ts'
-import {MainLoginPanel} from '@/modules/Main/login/MainLoginPanel.tsx'
-import {MainTosPanel, TosAgreements} from '@/modules/Main/login/MainTosPanel.tsx'
-import {useAuthStore} from '@/store/authStore.ts'
+import { useCallback, useRef, useState } from 'react'
+import { appleLogin, googleLogin, kakaoLogin } from '@/services/socialAuth.ts'
+import {
+    checkSignupRequest,
+    loginRequest,
+    signupRequest
+} from '@/services/authService.ts'
+import { MainLoginPanel } from '@/modules/Main/pages/login/MainLoginPanel.tsx'
+import {
+    MainTosPanel,
+    TosAgreements
+} from '@/modules/Main/pages/login/MainTosPanel.tsx'
+import { useAuthStore } from '@/store/authStore.ts'
 
 export const MainLoginPage = () => {
     const [currPanel, setCurrPanel] = useState<'LOGIN' | 'TOS'>('LOGIN')

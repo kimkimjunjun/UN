@@ -14,6 +14,8 @@ const App: React.FC = () => {
         initializeAuth()
         const accessToken = localStorage.getItem('urMainAccessToken')
         const refreshToken = localStorage.getItem('urMainRefreshToken')
+        console.log('accessToken', accessToken)
+        console.log('refreshToken', refreshToken)
         if (accessToken && refreshToken) {
             login(accessToken, refreshToken)
         }
