@@ -1,7 +1,7 @@
 // src/services/authService.ts
 
 import axios from 'axios'
-import { TosAgreements } from '@/modules/Main/login/MainTosPanel.tsx'
+import { TosAgreements } from '@/modules/Main/pages/login/MainTosPanel.tsx'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 

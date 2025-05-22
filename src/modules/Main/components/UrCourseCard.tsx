@@ -27,7 +27,7 @@ export const UrCourseCard = ({
                 className
             )}
             onClick={() => {
-                onClick?.(course.courseId)
+                onClick?.(`${course.courseId}`)
             }}
         >
             {size !== 'lg' && (
@@ -43,34 +43,48 @@ export const UrCourseCard = ({
                     <UrText text={course.mainCategory.name} />
                 </div>
             )}
-            <div className={twMerge(`relative`, heightStyle)}>
+            <div
+                className={twMerge(
+                    `relative overflow-hidden rounded-[12px]`,
+                    heightStyle
+                )}
+            >
                 <img
                     className={twMerge(
-                        `h-full w-full rounded-[12px] object-cover object-left-top`
+                        `h-full w-full object-cover object-left-top`
                     )}
                     src={course.thumbnail}
                     alt={course.thumbnailTitle}
                 />
+
                 {size === 'lg' && (
-                    <div
-                        className={
-                            'absolute start-[16px] top-[16px] flex flex-row gap-[8px]'
-                        }
-                    >
-                        {course.tags.map((tag) => (
-                            <UrChip
-                                key={tag.text}
-                                className={twMerge('', tag.color)}
-                                text={tag.text}
-                                size={'sm'}
-                            />
-                        ))}
-                    </div>
+                    <>
+                        <div
+                            className={`absolute inset-0 z-10 bg-gradient-to-b from-transparent to-black`}
+                        />
+                        <div
+                            className={
+                                'absolute start-[16px] top-[16px] z-20 flex flex-row gap-[8px]'
+                            }
+                        >
+                            {course.tags.map((tag) => (
+                                <UrChip
+                                    key={tag.text}
+                                    className={twMerge('', tag.color)}
+                                    text={tag.text}
+                                    size={'sm'}
+                                />
+                            ))}
+                        </div>
+                        <UrText
+                            className={
+                                'text-ur-white absolute right-[16px] bottom-[16px] left-[16px] z-20'
+                            }
+                            text={course.thumbnailTitle}
+                            variant={'title-l'}
+                        />
+                    </>
                 )}
-                <UrText
-                    className={'text-ur-white absolute bottom-[16px] left-0'}
-                    text={course.thumbnailTitle}
-                />
             </div>
             <div className={`flex flex-col gap-[8px]`}>
                 <div className={`flex flex-col`}>

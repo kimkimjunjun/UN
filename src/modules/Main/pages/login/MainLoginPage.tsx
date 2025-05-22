@@ -1,20 +1,20 @@
 import { useCallback, useRef, useState } from 'react'
-import { kakaoLogin } from '@/services/socialAuth.ts'
+import { appleLogin, googleLogin, kakaoLogin } from '@/services/socialAuth.ts'
 import {
     checkSignupRequest,
     loginRequest,
     signupRequest
 } from '@/services/authService.ts'
-import { MainLoginPanel } from '@/modules/Main/login/MainLoginPanel.tsx'
+import { MainLoginPanel } from '@/modules/Main/pages/login/MainLoginPanel.tsx'
 import {
     MainTosPanel,
     TosAgreements
-} from '@/modules/Main/login/MainTosPanel.tsx'
+} from '@/modules/Main/pages/login/MainTosPanel.tsx'
 import { useAuthStore } from '@/store/authStore.ts'
 
 export const MainLoginPage = () => {
     const [currPanel, setCurrPanel] = useState<'LOGIN' | 'TOS'>('LOGIN')
-    const loginMethod = useRef<'KAKAO' | 'GOOGLE' | 'APPLE' | undefined>(
+    const loginMethod = useRef<'KAKAO' | 'Google' | 'APPLE' | undefined>(
         undefined
     )
     const idToken = useRef<string | undefined>(undefined)
@@ -25,7 +25,6 @@ export const MainLoginPage = () => {
         if (!kakaoIdToken) return
         loginMethod.current = 'KAKAO'
         idToken.current = kakaoIdToken
-        console.log('kakaoToken', kakaoIdToken)
         const hasAccount = await checkSignupRequest('KAKAO', kakaoIdToken)
         if (!hasAccount) {
             setCurrPanel('TOS')
@@ -37,12 +36,34 @@ export const MainLoginPage = () => {
     }, [authStoreLogin])
 
     const handleGoogleClick = useCallback(async () => {
-        alert('Google login noop')
-    }, [])
+        const googleIdToken = await googleLogin()
+        if (!googleIdToken) return
+        loginMethod.current = 'Google'
+        idToken.current = googleIdToken
+        const hasAccount = await checkSignupRequest('Google', googleIdToken)
+        if (!hasAccount) {
+            setCurrPanel('TOS')
+            return
+        }
+        const response = await loginRequest('Google', googleIdToken, 'deviceId')
+        if (!response) return
+        authStoreLogin(response.accessToken, response.refreshToken)
+    }, [authStoreLogin])
 
     const handleAppleClick = useCallback(async () => {
-        alert('Apple login noop')
-    }, [])
+        const appleIdToken = await appleLogin()
+        if (!appleIdToken) return
+        loginMethod.current = 'APPLE'
+        idToken.current = appleIdToken
+        const hasAccount = await checkSignupRequest('APPLE', appleIdToken)
+        if (!hasAccount) {
+            setCurrPanel('TOS')
+            return
+        }
+        const response = await loginRequest('APPLE', appleIdToken, 'deviceId')
+        if (!response) return
+        authStoreLogin(response.accessToken, response.refreshToken)
+    }, [authStoreLogin])
 
     const handleRegisterClick = useCallback(() => {
         alert('Register noop')
