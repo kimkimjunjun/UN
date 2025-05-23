@@ -64,14 +64,15 @@ export const MainLoginPanel = ({
                     {/*Login Buttons*/}
                     <div className={`flex w-full flex-col gap-[12px]`}>
                         <UrButton
-                            className={`text-ur-gray-scale-900 bg-[#FEE500]`}
-                            variant={'solid-secondary'}
+                            className={`text-ur-gray-scale-900 bg-[#FEE500] active:opacity-60`}
+                            variant={'solid-ghost'}
                             text={'카카오 로그인'}
                             leading={<img src={KakaoIcon} alt={'kakao icon'} />}
                             onClick={onKakaoClick}
                         />
                         <UrButton
-                            className={`text-ur-gray-scale-900 bg-white`}
+                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-white`}
+                            variant={'solid-ghost'}
                             text={'구글 로그인'}
                             leading={
                                 <img src={GoogleIcon} alt={'google icon'} />
@@ -79,7 +80,8 @@ export const MainLoginPanel = ({
                             onClick={onGoogleClick}
                         />
                         <UrButton
-                            className={`text-ur-gray-scale-900 bg-white`}
+                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-white`}
+                            variant={'solid-ghost'}
                             text={'애플 로그인'}
                             leading={<img src={AppleIcon} alt={'apple icon'} />}
                             onClick={onAppleClick}
