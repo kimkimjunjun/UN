@@ -1,0 +1,388 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLecturePage } from '@/modules/Main/lecture/hooks/useLecturePage'
+import { UrImageCarousel } from '../components/UrImageCarousel'
+import { UrCourseDetail } from '../services/mainService'
+import { UrChip } from '@/components/unretired/UrChip'
+import { twMerge } from 'tailwind-merge'
+import { UrText } from '@/components/unretired/UrText'
+import { UrButton } from '@/components/unretired/UrButton'
+import { MdAdd } from 'react-icons/md'
+import { IoPlayCircleOutline } from 'react-icons/io5'
+import { FaCheck } from 'react-icons/fa6'
+
+export const LecturePage = () => {
+    const { courseId, courseDetail } = useLecturePage()
+    const [activeTab, setActiveTab] = useState('intro')
+    const introRef = useRef(null)
+    const curriculumRef = useRef(null)
+    const instructorRef = useRef(null)
+    const [selectedCard, setSelectedCard] = useState<string>('')
+
+    const handleTabClick = (
+        tabId: 'intro' | 'curriculum' | 'instructor',
+        ref: React.RefObject<HTMLElement>
+    ) => {
+        setActiveTab(tabId)
+        if (ref.current) {
+            const yOffset = -60 // 상단 여백 조정
+            const element = ref.current
+            const y =
+                element.getBoundingClientRect().top +
+                window.pageYOffset +
+                yOffset
+            window.scrollTo({ top: y, behavior: 'smooth' })
+        }
+    }
+
+    const handleUnitClick = (episodeId: number, unitId: number) => {
+        setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
+    }
+
+    const onSubscribe = () => {}
+
+    useEffect(() => {
+        console.log('obj ', courseDetail)
+    }, [courseDetail])
+
+    if (!courseDetail) {
+        return <div>로딩 중...</div>
+    }
+
+    return (
+        <div
+            className={`m-auto flex h-full w-full max-w-[980px] flex-1 flex-col gap-[40px] overflow-hidden`}
+        >
+            <div className={`flex flex-col gap-[40px]`}>
+                <UrImageCarousel
+                    itemSize="lg"
+                    images={courseDetail.introductionImageUrls}
+                />
+                <div className="flex flex-col gap-[16px]">
+                    <div className={'flex flex-row gap-[8px]'}>
+                        {courseDetail.tags.map((tag) => (
+                            <UrChip
+                                key={tag.text}
+                                className={twMerge('', tag.color)}
+                                text={tag.text}
+                                size={'sm'}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="flex flex-col gap-[8px]">
+                        <div className={`flex flex-row gap-[5px]`}>
+                            <div
+                                className={
+                                    'bg-ur-gray-scale-600 h-[24px] w-[24px]'
+                                }
+                                style={{
+                                    WebkitMaskImage: `url(${courseDetail.mainCategory.imageUrl})`,
+                                    WebkitMaskRepeat: 'no-repeat',
+                                    WebkitMaskSize: '100% 100%'
+                                }}
+                            />
+                            <UrText text={courseDetail.mainCategory.name} />
+                        </div>
+                        <UrText
+                            text={courseDetail.mainTitle}
+                            variant="title-l"
+                        />
+                        <UrText text={courseDetail.subTitle} variant="body-l" />
+                    </div>
+                </div>
+                <div className="bg-ur-gray-scale-150 flex flex-col gap-[12px] rounded-[12px] p-[16px]">
+                    <div className="flex flex-row items-center justify-between">
+                        <div className="flex flex-row gap-[12px]">
+                            <img
+                                src={courseDetail.creator.profileUrl}
+                                className="h-[60px] w-[60px] rounded-[100px]"
+                            />
+                            <div className="flex flex-col">
+                                <UrText
+                                    text={courseDetail.creator.job}
+                                    variant="title-xs"
+                                />
+                                <UrText
+                                    text={courseDetail.creator.name}
+                                    variant="title-m"
+                                />
+                            </div>
+                        </div>
+                        <UrButton
+                            text="구독"
+                            variant="outline-primary"
+                            className="text-ur-title-xs text-ur-primary-2 h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]"
+                            leading={<MdAdd />}
+                            onClick={onSubscribe}
+                        />
+                    </div>
+                    <UrText text={courseDetail.description} variant="body-l" />
+                    <div className="flex flex-row items-center gap-[4px]">
+                        <IoPlayCircleOutline className="text-ur-primary-2 h-[24px] w-[24px]" />
+                        <UrText
+                            text={`챕터 ${courseDetail.totalEpisodeCount}개 · ${Math.floor(courseDetail.totalRunningTime / 3600)}시간 ${(courseDetail.totalRunningTime / 3600 - Math.floor(courseDetail.totalRunningTime / 3600)) * 60}분`}
+                            variant="body-m"
+                            className="text-ur-gray-scale-600"
+                        />
+                    </div>
+                </div>
+                {/* 탭 네비게이션 */}
+                <div className="bg-bc-black sticky top-0 z-20">
+                    <div className="relative flex justify-between">
+                        <button
+                            onClick={() => handleTabClick('intro', introRef)}
+                            className={`relative flex-1/3 bg-transparent p-[12px] ${
+                                activeTab === 'intro'
+                                    ? 'text-ur-gray-scale-900'
+                                    : 'text-ur-gray-scale-600'
+                            }`}
+                        >
+                            <UrText
+                                text={`${courseDetail.isOnline ? '강의' : '강연'}소개`}
+                                variant="title-xs"
+                            />
+                        </button>
+                        <button
+                            onClick={() =>
+                                handleTabClick('curriculum', curriculumRef)
+                            }
+                            className={`relative flex-1/3 bg-transparent p-[12px] ${
+                                activeTab === 'curriculum'
+                                    ? 'text-ur-gray-scale-900'
+                                    : 'text-ur-gray-scale-600'
+                            }`}
+                        >
+                            <UrText text={`커리큘럼`} variant="title-xs" />
+                        </button>
+                        <button
+                            onClick={() =>
+                                handleTabClick('instructor', instructorRef)
+                            }
+                            className={`relative flex-1/3 bg-transparent py-[24px] ${
+                                activeTab === 'instructor'
+                                    ? 'text-ur-gray-scale-900'
+                                    : 'text-ur-gray-scale-600'
+                            }`}
+                        >
+                            <UrText text={`강사소개`} variant="title-xs" />
+                        </button>
+                        <div
+                            className="bg-ur-primary-2 absolute bottom-0 h-1 transition-all duration-300 ease-in-out"
+                            style={{
+                                left:
+                                    activeTab === 'intro'
+                                        ? '0%'
+                                        : activeTab === 'curriculum'
+                                          ? '33.33%'
+                                          : '66.66%',
+                                width: '33.33%'
+                            }}
+                        />
+                    </div>
+                </div>
+
+                {/* 강연 소개 섹션 */}
+                <section ref={introRef} className="flex flex-col gap-[24px]">
+                    <UrText
+                        text={`${courseDetail.isOnline ? '강의' : '강연'}소개`}
+                        variant="title-s"
+                        className="text-ur-gray-scale-900"
+                    />
+                    <div className="flex flex-col gap-[8px]">
+                        <div className="flex flex-row gap-[4px]">
+                            <FaCheck className="h-[24px] w-[24px]" />
+                            <UrText
+                                text="강의를 기획하게 된 이유?"
+                                variant="title-xs"
+                                className="text-ur-gray-scale-900"
+                            />
+                        </div>
+                        <UrText
+                            text={courseDetail.reason}
+                            variant="body-l"
+                            className="text-ur-gray-scale-900"
+                        />
+                    </div>
+                    <div className="flex flex-col gap-[8px]">
+                        <div className="flex flex-row gap-[4px]">
+                            <FaCheck className="h-[24px] w-[24px]" />
+                            <UrText
+                                text="강의가 제공해줄 수 있는 혜택"
+                                variant="title-xs"
+                                className="text-ur-gray-scale-900"
+                            />
+                        </div>
+                        <ul className="">
+                            {courseDetail.benefit
+                                .split('\n')
+                                .filter((it) => it.trim() !== '')
+                                .map((item, index) => (
+                                    <li
+                                        key={index}
+                                        className="flex items-start"
+                                    >
+                                        <UrText
+                                            text={'•' + item}
+                                            className="text-ur-gray-scale-900"
+                                            variant="body-l"
+                                        />
+                                    </li>
+                                ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* 커리큘럼 섹션 */}
+                <section
+                    ref={curriculumRef}
+                    className="flex flex-col gap-[24px]"
+                >
+                    <UrText
+                        text={`커리큘럼`}
+                        variant="title-s"
+                        className="text-ur-gray-scale-900"
+                    />
+                    {courseDetail.episodes.map((episode) => (
+                        <div>
+                            {
+                                <div className="flex flex-col gap-[24px]">
+                                    <div className="flex flex-col">
+                                        <UrText
+                                            text={
+                                                episode.isPrologue
+                                                    ? '프롤로그'
+                                                    : `Episode ${episode.sequence}`
+                                            }
+                                            variant="title-xs"
+                                            className="text-ur-gray-scale-900"
+                                        />
+                                        {episode.isPrologue ? (
+                                            ''
+                                        ) : (
+                                            <UrText
+                                                text={episode.name}
+                                                variant="title-xs"
+                                                className="text-ur-gray-scale-900"
+                                            />
+                                        )}
+                                    </div>
+                                    <div className="flex flex-col gap-[16px]">
+                                        {episode.units.map((unit) => (
+                                            <div
+                                                className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
+                                                    selectedCard ===
+                                                    `episode:${episode.episodeId}/unit:${unit.unitId}`
+                                                        ? 'bg-ur-primary-2 text-white'
+                                                        : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
+                                                }`}
+                                                onClick={() =>
+                                                    handleUnitClick(
+                                                        episode.episodeId,
+                                                        unit.unitId
+                                                    )
+                                                }
+                                            >
+                                                <UrText
+                                                    text={unit.title}
+                                                    variant="body-l"
+                                                />
+                                                <div className="flex flex-row items-center gap-[12px]">
+                                                    <UrText
+                                                        text={`${Math.floor(unit.runningTime / 60)}:${(unit.runningTime / 60 - Math.floor(unit.runningTime / 60)) * 60}`}
+                                                    />
+                                                    <div className="flex flex-col items-center justify-center">
+                                                        <IoPlayCircleOutline className="h-[24px] w-[24px]" />
+                                                        {unit.isPreview ? (
+                                                            <UrText
+                                                                text="미리보기"
+                                                                variant="body-m"
+                                                            />
+                                                        ) : (
+                                                            ''
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    ))}
+                </section>
+
+                {/* 강사 소개 섹션 */}
+                <section
+                    ref={instructorRef}
+                    className="bg-ur-gray-scale-150 flex flex-col gap-[24px] rounded-[12px] p-[16px]"
+                >
+                    <UrText
+                        text="강사소개"
+                        className="text-ur-gray-scale-900"
+                        variant="title-s"
+                    />
+                    <div className="flex flex-row items-center justify-between">
+                        <div className="flex flex-row items-center gap-[12px] text-center">
+                            <img
+                                src={courseDetail.creator.profileUrl}
+                                alt="강사 프로필"
+                                className="h-[60px] w-[60px] rounded-full"
+                            />
+                            <div className="flex flex-col items-start justify-start">
+                                <UrText
+                                    text={courseDetail.creator.job}
+                                    className="text-ur-gray-scale-900"
+                                    variant="title-xs"
+                                />
+                                <UrText
+                                    text={courseDetail.creator.name}
+                                    className="text-ur-gray-scale-900"
+                                    variant="title-l"
+                                />
+                            </div>
+                        </div>
+                        <UrButton
+                            text="구독"
+                            variant="outline-primary"
+                            className="text-ur-title-xs text-ur-primary-2 h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]"
+                            leading={<MdAdd />}
+                            onClick={onSubscribe}
+                        />
+                    </div>
+
+                    {/* 경력 섹션 */}
+                    <div className="flex flex-col gap-[24px]">
+                        {courseDetail.creator.descriptions?.map((desc) => (
+                            <>
+                                <div className="flex flex-col gap-[8px]">
+                                    <UrText
+                                        text={desc.title}
+                                        variant="title-xs"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                    <ul className="">
+                                        {desc.message
+                                            .split('\n')
+                                            .filter((it) => it.trim() !== '')
+                                            .map((item, index) => (
+                                                <li
+                                                    key={index}
+                                                    className="flex items-start"
+                                                >
+                                                    <UrText
+                                                        text={'•' + item}
+                                                        className="text-ur-gray-scale-900"
+                                                        variant="body-l"
+                                                    />
+                                                </li>
+                                            ))}
+                                    </ul>
+                                </div>
+                            </>
+                        ))}
+                    </div>
+                </section>
+            </div>
+        </div>
+    )
+}

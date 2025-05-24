@@ -4,7 +4,7 @@ import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
 import { UrCourse } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-
+import { useNavigate } from 'react-router-dom'
 type UrCourseCarouselProps = {
     className?: string
     courses: UrCourse[]
@@ -16,6 +16,7 @@ export const UrCourseCarousel = ({
     itemSize,
     courses
 }: UrCourseCarouselProps) => {
+    const navigate = useNavigate()
     const [emblaRef, emblaApi] = useEmblaCarousel()
 
     const handlePrevClick = useCallback(() => {
@@ -35,6 +36,9 @@ export const UrCourseCarousel = ({
                             key={course.courseId}
                             course={course}
                             size={itemSize}
+                            onClick={() => {
+                                navigate(`/main/lecture/${course.courseId}`)
+                            }}
                         />
                     ))}
                 </div>
