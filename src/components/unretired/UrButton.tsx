@@ -53,6 +53,7 @@ type UrButtonVariant =
     | 'solid-primary'
     | 'solid-secondary'
     | 'solid-neutral'
+    | 'solid-ghost'
     | 'outline-primary'
     | 'outline-secondary'
     | 'outline-neutral'
@@ -67,6 +68,7 @@ const variantStyles: Record<UrButtonVariant | 'disabled', string> = {
     'solid-secondary':
         'bg-ur-secondary-1 active:bg-ur-secondary-2 text-ur-white',
     'solid-neutral': 'bg-ur-grey-2 active:bg-ur-grey-3 text-ur-white',
+    'solid-ghost': '',
 
     'outline-primary':
         'border-[2px] border-ur-primary-1 active:border-ur-primary-2 text-ur-primary-1',

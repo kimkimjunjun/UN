@@ -92,9 +92,9 @@ const variantStyles: Record<
 }
 
 const sizeStyles: Record<UrChipSize, string> = {
-    sm: 'px-[8px] py-[4px] rounded-[8px]',
-    md: 'px-[12px] py-[8px] rounded-[10px]',
-    lg: 'px-[24px] py-[14px] rounded-[12px]'
+    sm: 'px-[8px] py-[4px] rounded-[4px]',
+    md: 'px-[12px] py-[8px] rounded-[4px]',
+    lg: 'px-[24px] py-[14px] rounded-[4px]'
 }
 
 const textStyles: Record<UrChipSize, string> = {

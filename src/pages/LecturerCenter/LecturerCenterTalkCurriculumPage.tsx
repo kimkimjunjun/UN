@@ -1,6 +1,11 @@
-interface LecturerCenterTalkCurriculumPageProps {}
+import { twMerge } from 'tailwind-merge'
 
-export const LecturerCenterTalkCurriculumPage =
-    ({}: LecturerCenterTalkCurriculumPageProps) => {
-        return <div className={`flex flex-col`}>Hello</div>
-    }
+interface LecturerCenterTalkCurriculumPageProps {
+    className?: string
+}
+
+export const LecturerCenterTalkCurriculumPage = ({
+    className
+}: LecturerCenterTalkCurriculumPageProps) => {
+    return <div className={twMerge(`flex flex-col`, className)}>Hello</div>
+}
