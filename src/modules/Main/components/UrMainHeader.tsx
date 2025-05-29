@@ -34,7 +34,7 @@ export const UrMainHeader = ({
             )}
         >
             <div
-                className={`m-auto flex max-w-[1920px] flex-row justify-between`}
+                className={`m-auto flex max-w-[1440px] flex-row justify-between`}
             >
                 <div className={`flex flex-row items-center gap-[80px]`}>
                     <button

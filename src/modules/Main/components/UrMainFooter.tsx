@@ -27,24 +27,24 @@ export const UrMainFooter = ({ className }: UrMainFooterProps) => {
             </div>
             <div className={`text-ur-gray-scale-600 flex flex-col gap-[8px]`}>
                 <div className={`flex flex-row gap-[24px]`}>
-                    <UrText variant={'body-s'} text={`주식회사: 00000000`} />
-                    <UrText variant={'body-s'} text={`대표: ABCD`} />
-                    <UrText variant={'body-s'} text={`주소`} />
+                    <UrText variant={'body-m'} text={`주식회사: 00000000`} />
+                    <UrText variant={'body-m'} text={`대표: ABCD`} />
+                    <UrText variant={'body-m'} text={`주소`} />
                 </div>
                 <div className={`flex flex-row gap-[24px]`}>
-                    <UrText variant={'body-s'} text={`대표전화: 00000000`} />
-                    <UrText variant={'body-s'} text={`이메일: ABCD`} />
+                    <UrText variant={'body-m'} text={`대표전화: 00000000`} />
+                    <UrText variant={'body-m'} text={`이메일: ABCD`} />
                 </div>
                 <div className={`flex flex-row gap-[24px]`}>
                     <UrText
-                        variant={'body-s'}
+                        variant={'body-m'}
                         text={`사업자등록번호: 00000000`}
                     />
-                    <UrText variant={'body-s'} text={`통신판매업신고: ABCD`} />
+                    <UrText variant={'body-m'} text={`통신판매업신고: ABCD`} />
                 </div>
                 <div className={`flex flex-row gap-[24px]`}>
                     <UrText
-                        variant={'body-s'}
+                        variant={'body-m'}
                         text={`©Un:Retired All rights reserved.`}
                     />
                 </div>

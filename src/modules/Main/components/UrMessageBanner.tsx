@@ -49,7 +49,11 @@ export const UrMessageBanner = ({
             {image && image}
             <div className={`flex flex-col gap-[8px]`}>
                 <UrText text={mainText} variant={mainTextVariant} />
-                <UrText text={subText} variant={subTextVariant} />
+                <UrText
+                    text={subText}
+                    variant={subTextVariant}
+                    className={'text-ur-gray-scale-600'}
+                />
             </div>
         </div>
     )

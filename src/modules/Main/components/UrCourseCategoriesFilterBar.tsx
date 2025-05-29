@@ -18,7 +18,7 @@ export const UrCourseCategoriesFilterBar = ({
     return (
         <div
             className={twMerge(
-                'flex flex-row gap-[8px] overflow-x-auto',
+                'flex flex-row items-center gap-[8px] overflow-x-auto',
                 className
             )}
         >
@@ -29,6 +29,7 @@ export const UrCourseCategoriesFilterBar = ({
                     onCategorySelected?.(undefined)
                 }}
             />
+            <div className={twMerge(`bg-ur-gray-scale-300 h-[40px] w-[2px]`)} />
             {categories.map((c) => {
                 const isSelected = selectedCategoryId === c.mainCategoryId
                 return (
@@ -66,14 +67,20 @@ export const FilterBarItem = ({
         <div
             className={twMerge(
                 'border-ur-gray-scale-300 flex cursor-pointer flex-row flex-nowrap items-center justify-center rounded-full border-[1.5px] px-[16px] py-[10px]',
-                isSelected && 'bg-ur-primary-1 text-ur-white cursor-default',
+                isSelected &&
+                    'bg-ur-primary-1 text-ur-gray-scale-100 cursor-default',
                 className
             )}
             onClick={onClick}
         >
             {imageUrl && (
                 <div
-                    className={'bg-ur-secondary-1 h-[24px] w-[24px]'}
+                    className={twMerge(
+                        'h-[24px] w-[24px]',
+                        isSelected
+                            ? 'bg-ur-gray-scale-100'
+                            : 'bg-ur-orange-scale-300'
+                    )}
                     style={{
                         WebkitMaskImage: `url(${imageUrl})`,
                         WebkitMaskRepeat: 'no-repeat',

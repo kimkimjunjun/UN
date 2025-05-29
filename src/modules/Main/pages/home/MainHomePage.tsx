@@ -31,7 +31,7 @@ export const MainHomePage = () => {
 
     return (
         <div
-            className={`m-auto flex w-full max-w-[1920px] flex-1 flex-col gap-[80px] overflow-hidden p-[24px]`}
+            className={`m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pt-[40px] pb-[80px]`}
         >
             <UrCoursesSection courses={courses || []} itemSize={'lg'} />
             <UrCoursesSection
@@ -73,7 +73,7 @@ export const MainHomePage = () => {
                 />
             </div>
             <UrCoursesSection
-                itemSize={'md'}
+                itemSize={'sm'}
                 courses={popularCourses || []}
                 title={'퇴근 후 이런 콘텐츠는 어때요?'}
             />

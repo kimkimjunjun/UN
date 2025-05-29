@@ -18,18 +18,20 @@ export const UrCourseCard = ({
 }: UrCourseCardProps) => {
     const widthStyle = widthStyles[size]
     const heightStyle = heightStyles[size]
+    const imgHeightStyle = imgHeightStyles[size]
+
     return (
         <div
             className={twMerge(
-                'flex flex-col gap-[8px]',
-                'cursor-pointer transition-opacity hover:opacity-70',
-                widthStyle,
-                className
+                'flex shrink-0 flex-col gap-[8px]',
+                'cursor-pointer transition-opacity',
+                widthStyle
             )}
             onClick={() => {
                 onClick?.(`${course.courseId}`)
             }}
         >
+            {/* 카테고리 */}
             {size !== 'lg' && (
                 <div className={`flex flex-row gap-[5px]`}>
                     <div
@@ -45,13 +47,13 @@ export const UrCourseCard = ({
             )}
             <div
                 className={twMerge(
-                    `relative overflow-hidden rounded-[12px]`,
-                    heightStyle
+                    `relative w-full overflow-hidden rounded-[12px]`
                 )}
             >
                 <img
                     className={twMerge(
-                        `h-full w-full object-cover object-left-top`
+                        `w-full object-cover object-left-top`,
+                        imgHeightStyle
                     )}
                     src={course.thumbnail}
                     alt={course.thumbnailTitle}
@@ -88,8 +90,12 @@ export const UrCourseCard = ({
             </div>
             <div className={`flex flex-col gap-[8px]`}>
                 <div className={`flex flex-col`}>
-                    <UrText text={course.mainTitle} variant={'title-s'} />
-                    <UrText text={course.subTitle} variant={'body-l'} />
+                    {size !== 'md' && (
+                        <UrText text={course.mainTitle} variant={'title-s'} />
+                    )}
+                    {size !== 'sm' && (
+                        <UrText text={course.subTitle} variant={'body-l'} />
+                    )}
                 </div>
                 {size === 'md' && (
                     <div className={'flex flex-row gap-[8px]'}>
@@ -109,12 +115,17 @@ export const UrCourseCard = ({
 }
 
 const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
-    lg: 'max-w-[640px] w-full',
-    md: 'max-w-[334px] w-full',
-    sm: 'max-w-[240px] w-full'
+    lg: 'w-[640px]',
+    md: 'w-[334px]',
+    sm: 'w-[240px]'
 }
 const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
     lg: 'h-[442px]',
+    md: 'h-[200px]',
+    sm: 'h-[140px]'
+}
+const imgHeightStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'h-[380px]',
     md: 'h-[200px]',
     sm: 'h-[140px]'
 }
