@@ -1,5 +1,5 @@
 import React from 'react'
-import Footer from '../../components/layout/Footer'
+import Footer from '../../components/Layout/Footer'
 import { useNavigate } from 'react-router-dom'
 
 const PlanningSelection: React.FC = () => {
