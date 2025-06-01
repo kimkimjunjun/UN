@@ -28,6 +28,7 @@ import { LecturerCenterTalkCurriculumPage } from '@/pages/LecturerCenter/Lecture
 import { LecturerCenterTalkInformationDetailPage } from '@/pages/LecturerCenter/LecturerCenterTalkInformationDetailPage.tsx'
 import { LecturerCenterTalkInformationPage } from '@/pages/LecturerCenter/LecturerCenterTalkInformationPage.tsx'
 import { LecturerCenterChoosePage } from '@/pages/LecturerCenter/LecturerCenterChoosePage.tsx'
+import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
 
 const AppRoutes = () => {
     return (
@@ -214,6 +215,7 @@ const AppRoutes = () => {
                     </LecturerCenterLayout>
                 }
             />
+            <Route path="/test/auth" element={<TestAuthPage />} />
             <Route
                 path="/*"
                 element={
