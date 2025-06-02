@@ -11,7 +11,8 @@ import { IoPlayCircleOutline } from 'react-icons/io5'
 import { FaCheck } from 'react-icons/fa6'
 
 export const LecturePage = () => {
-    const { courseId, courseDetail } = useLecturePage()
+    const { courseDetail, subscribeCreator, unsubscribeCreator } =
+        useLecturePage()
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
     const curriculumRef = useRef(null)
@@ -38,7 +39,15 @@ export const LecturePage = () => {
         setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
     }
 
-    const onSubscribe = () => {}
+    const onSubscribe = () => {
+        if (courseDetail) {
+            if (courseDetail.isSubscribe) {
+                unsubscribeCreator(courseDetail.creator.creatorId)
+            } else {
+                subscribeCreator(courseDetail.creator.creatorId)
+            }
+        }
+    }
 
     useEffect(() => {
         console.log('obj ', courseDetail)
@@ -59,7 +68,7 @@ export const LecturePage = () => {
                 />
                 <div className="flex flex-col gap-[16px]">
                     <div className={'flex flex-row gap-[8px]'}>
-                        {courseDetail.tags.map((tag) => (
+                        {courseDetail?.tags?.map((tag) => (
                             <UrChip
                                 key={tag.text}
                                 className={twMerge('', tag.color)}
@@ -109,10 +118,19 @@ export const LecturePage = () => {
                             </div>
                         </div>
                         <UrButton
-                            text="구독"
-                            variant="outline-primary"
-                            className="text-ur-title-xs text-ur-primary-2 h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]"
-                            leading={<MdAdd />}
+                            text={courseDetail?.isSubscribe ? '구독중' : '구독'}
+                            variant={
+                                courseDetail?.isSubscribe
+                                    ? 'solid-primary'
+                                    : 'outline-primary'
+                            }
+                            className={twMerge(
+                                'text-ur-title-xs h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]',
+                                courseDetail?.isSubscribe
+                                    ? 'text-ur-gray-scale-100'
+                                    : 'text-ur-primary-2'
+                            )}
+                            leading={courseDetail?.isSubscribe ? '' : <MdAdd />}
                             onClick={onSubscribe}
                         />
                     </div>
@@ -342,10 +360,19 @@ export const LecturePage = () => {
                             </div>
                         </div>
                         <UrButton
-                            text="구독"
-                            variant="outline-primary"
-                            className="text-ur-title-xs text-ur-primary-2 h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]"
-                            leading={<MdAdd />}
+                            text={courseDetail?.isSubscribe ? '구독중' : '구독'}
+                            variant={
+                                courseDetail?.isSubscribe
+                                    ? 'solid-primary'
+                                    : 'outline-primary'
+                            }
+                            className={twMerge(
+                                'text-ur-title-xs h-[44px] gap-[4px] rounded-[12px] stroke-[2px] px-[16px] py-[8px]',
+                                courseDetail?.isSubscribe
+                                    ? 'text-ur-gray-scale-100'
+                                    : 'text-ur-primary-2'
+                            )}
+                            leading={courseDetail?.isSubscribe ? '' : <MdAdd />}
                             onClick={onSubscribe}
                         />
                     </div>
