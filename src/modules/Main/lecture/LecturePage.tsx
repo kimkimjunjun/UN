@@ -8,6 +8,7 @@ import { UrButton } from '@/components/unretired/UrButton'
 import { MdAdd } from 'react-icons/md'
 import { IoPlayCircleOutline } from 'react-icons/io5'
 import { FaCheck } from 'react-icons/fa6'
+import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 
 export const LecturePage = () => {
     const { courseDetail, subscribeCreator, unsubscribeCreator } =
@@ -133,7 +134,7 @@ export const LecturePage = () => {
                     <div className="flex flex-row items-center gap-[4px]">
                         <IoPlayCircleOutline className="text-ur-primary-2 h-[24px] w-[24px]" />
                         <UrText
-                            text={`챕터 ${courseDetail.totalEpisodeCount}개 · ${Math.floor(courseDetail.totalRunningTime / 3600)}시간 ${(courseDetail.totalRunningTime / 3600 - Math.floor(courseDetail.totalRunningTime / 3600)) * 60}분`}
+                            text={`챕터 ${courseDetail.totalEpisodeCount}개 · ${formatSecondsToHourMinute(courseDetail.totalRunningTime)}`}
                             variant="body-m"
                             className="text-ur-gray-scale-600"
                         />
@@ -302,7 +303,7 @@ export const LecturePage = () => {
                                                 />
                                                 <div className="flex flex-row items-center gap-[12px]">
                                                     <UrText
-                                                        text={`${Math.floor(unit.runningTime / 60)}:${(unit.runningTime / 60 - Math.floor(unit.runningTime / 60)) * 60}`}
+                                                        text={`${secondsToTime(unit.runningTime)}`}
                                                     />
                                                     <div className="flex flex-col items-center justify-center">
                                                         <IoPlayCircleOutline className="h-[24px] w-[24px]" />
