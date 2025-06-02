@@ -467,8 +467,6 @@ export const LecturePage = () => {
                         />
                     </div>
                 </div>
-                {/* Footer 높이만큼 여백 추가 */}
-                <div className="h-[298px]" />
             </div>
         </div>
     )

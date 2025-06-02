@@ -63,6 +63,8 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
                 onProfileClick={handleProfileClick}
             />
             <div className={`flex w-full flex-1`}>{children}</div>
+            {/* Footer 높이만큼 여백 추가 */}
+            <div className="h-[298px]" />
             <UrMainFooter />
             {isMobile && <UrBottomNavBar navItems={navItems} />}
         </div>
