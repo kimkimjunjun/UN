@@ -1,10 +1,11 @@
 import { twMerge } from 'tailwind-merge'
 import { ReactNode, useCallback } from 'react'
-import { UrText } from '@/components/unretired/UrText.tsx'
+import { UrText, UrTextVariant } from '@/components/unretired/UrText.tsx'
 
 type UrButtonProps = {
     className?: string
     text: string
+    textVariant?: UrTextVariant
     variant?: UrButtonVariant
     disabled?: boolean
     leading?: ReactNode
@@ -15,6 +16,7 @@ type UrButtonProps = {
 export const UrButton = ({
     className,
     text,
+    textVariant = 'title-xs',
     variant = 'solid-primary',
     disabled,
     leading,
@@ -43,7 +45,7 @@ export const UrButton = ({
             onClick={handleClick}
         >
             {leading && leading}
-            <UrText variant={'title-xs'} text={text} />
+            <UrText variant={textVariant} text={text} />
             {trailing && trailing}
         </button>
     )

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { useLecturePage } from '@/modules/Main/lecture/hooks/useLecturePage'
-import { UrImageCarousel } from '../components/UrImageCarousel'
+import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
+import { UrImageCarousel } from '../../components/UrImageCarousel'
 import { UrChip } from '@/components/unretired/UrChip'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText'

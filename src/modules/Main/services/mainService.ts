@@ -131,6 +131,21 @@ export const unlikeCourse = async (courseId: number) => {
     return response.data
 }
 
+export const getMyProfileInfo = async () => {
+    const response = await api.get(`/api/members/me`)
+    return response.data
+}
+
+export const logout = async () => {
+    const response = await api.delete(`/api/auth/logout`)
+    return response.data
+}
+
+export const signout = async () => {
+    const response = await api.delete(`/api/auth`)
+    return response.data
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string

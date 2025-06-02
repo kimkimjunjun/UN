@@ -9,6 +9,7 @@ import CommunityIcon from '@/assets/icons/main/bottomNav/bottom_nav_community_ic
 import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
 import { UrBottomNavBar } from '@/modules/Main/components/UrBottomNavBar.tsx'
+import { useNavigate } from 'react-router-dom'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -16,6 +17,7 @@ interface MainLayoutProps {
 }
 
 export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
+    const navigate = useNavigate()
     const logout = useAuthStore((state) => state.logout)
     const windowDimensions = useWindowDimensions()
     const isMobile = windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
@@ -26,8 +28,9 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
 
     const handleProfileClick = useCallback(() => {
         //TODO: Temp for dev
-        logout()
-    }, [logout])
+        //logout()
+        navigate('/main/mypage')
+    }, []) //logout
 
     const navItems: MainNavMenuItem[] = [
         {

@@ -2,8 +2,9 @@ import { Route } from 'react-router-dom'
 import { MainLoginPage } from '@/modules/Main/pages/login/MainLoginPage.tsx'
 import { MainLayout } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MainProtectedRoute } from '@/components/common/MainProtectedRoute.tsx'
-import { LecturePage } from './lecture/LecturePage'
+import { LecturePage } from './pages/lecture/LecturePage'
 import { MainHomePage } from '@/modules/Main/pages/home/MainHomePage.tsx'
+import { MypagePage } from './pages/mypage/MypagePage'
 
 export const mainRoutes = (
     <>
@@ -24,6 +25,16 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={true}>
                     <MainProtectedRoute>
                         <LecturePage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/mypage'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <MypagePage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

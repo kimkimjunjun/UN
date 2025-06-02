@@ -18,6 +18,10 @@ export type UrSvgIconName =
     | 'person_grey-2_icon'
     | 'right_arrow_icon'
     | 'search_icon'
+    | 'edit_icon'
+    | 'info_icon'
+    | 'plus_icon'
+    | 'next_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons

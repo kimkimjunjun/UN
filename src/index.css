@@ -12,6 +12,7 @@ body,
 }
 
 @theme {
+    --color-ur-primary: #3363ff;
     --color-ur-primary-1: #4059f7;
     --color-ur-primary-2: #3348cb;
     --color-ur-secondary: #ff7f00;
@@ -27,6 +28,7 @@ body,
     --color-ur-grey-3: #242323;
     --color-ur-grey-4: #333333;
     --color-ur-blue-1: #4059f7;
+    --color-ur-blue-scale-100: #dae0fb;
     --color-ur-orange-1: #f6922e;
     --color-ur-white-45: rgba(248, 248, 248, 0.45);
     --color-ur-white-25: rgba(248, 248, 248, 0.25);
@@ -38,7 +40,7 @@ body,
     --color-ur-gray-scale-300: #eeeeee;
     --color-ur-gray-scale-400: #cccccc;
     --color-ur-gray-scale-500: #aaaaaa;
-    --color-ur-gray-scale-550: $888888;
+    --color-ur-gray-scale-550: #888888;
     --color-ur-gray-scale-600: #666666;
     --color-ur-gray-scale-850: #2a2a2a;
     --color-ur-gray-scale-900: #222222;
@@ -79,6 +81,12 @@ body,
         line-height: 1.5;
         font-weight: 600;
         font-size: 16px;
+    }
+
+    .ur-text-title-xxxs {
+        line-height: 1.5;
+        font-weight: 600;
+        font-size: 12px;
     }
 
     .ur-text-title-s {
