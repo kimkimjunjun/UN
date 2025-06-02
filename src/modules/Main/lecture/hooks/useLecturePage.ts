@@ -44,10 +44,6 @@ export const useLecturePage = () => {
         }
     })
 
-    useEffect(() => {
-        console.log('asdf ', courseDetail)
-    }, [courseDetail])
-
     return {
         courseId,
         courseDetail,

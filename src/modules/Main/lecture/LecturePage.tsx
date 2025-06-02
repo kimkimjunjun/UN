@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/lecture/hooks/useLecturePage'
 import { UrImageCarousel } from '../components/UrImageCarousel'
-import { UrCourseDetail } from '../services/mainService'
 import { UrChip } from '@/components/unretired/UrChip'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText'
@@ -48,10 +47,6 @@ export const LecturePage = () => {
             }
         }
     }
-
-    useEffect(() => {
-        console.log('obj ', courseDetail)
-    }, [courseDetail])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -261,7 +256,7 @@ export const LecturePage = () => {
                         className="text-ur-gray-scale-900"
                     />
                     {courseDetail.episodes.map((episode) => (
-                        <div>
+                        <div key={`episode:${episode.episodeId}`}>
                             {
                                 <div className="flex flex-col gap-[24px]">
                                     <div className="flex flex-col">
@@ -287,6 +282,7 @@ export const LecturePage = () => {
                                     <div className="flex flex-col gap-[16px]">
                                         {episode.units.map((unit) => (
                                             <div
+                                                key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
                                                 className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
                                                     selectedCard ===
                                                     `episode:${episode.episodeId}/unit:${unit.unitId}`
@@ -379,34 +375,41 @@ export const LecturePage = () => {
 
                     {/* 경력 섹션 */}
                     <div className="flex flex-col gap-[24px]">
-                        {courseDetail.creator.descriptions?.map((desc) => (
-                            <>
-                                <div className="flex flex-col gap-[8px]">
-                                    <UrText
-                                        text={desc.title}
-                                        variant="title-xs"
-                                        className="text-ur-gray-scale-900"
-                                    />
-                                    <ul className="">
-                                        {desc.message
-                                            .split('\n')
-                                            .filter((it) => it.trim() !== '')
-                                            .map((item, index) => (
-                                                <li
-                                                    key={index}
-                                                    className="flex items-start"
-                                                >
-                                                    <UrText
-                                                        text={'•' + item}
-                                                        className="text-ur-gray-scale-900"
-                                                        variant="body-l"
-                                                    />
-                                                </li>
-                                            ))}
-                                    </ul>
-                                </div>
-                            </>
-                        ))}
+                        {courseDetail.creator.descriptions?.map(
+                            (desc, index) => (
+                                <>
+                                    <div
+                                        className="flex flex-col gap-[8px]"
+                                        key={`desc-${index}`}
+                                    >
+                                        <UrText
+                                            text={desc.title}
+                                            variant="title-xs"
+                                            className="text-ur-gray-scale-900"
+                                        />
+                                        <ul className="">
+                                            {desc.message
+                                                .split('\n')
+                                                .filter(
+                                                    (it) => it.trim() !== ''
+                                                )
+                                                .map((item, index) => (
+                                                    <li
+                                                        key={index}
+                                                        className="flex items-start"
+                                                    >
+                                                        <UrText
+                                                            text={'•' + item}
+                                                            className="text-ur-gray-scale-900"
+                                                            variant="body-l"
+                                                        />
+                                                    </li>
+                                                ))}
+                                        </ul>
+                                    </div>
+                                </>
+                            )
+                        )}
                     </div>
                 </section>
             </div>
