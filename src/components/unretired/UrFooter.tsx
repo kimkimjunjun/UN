@@ -13,7 +13,7 @@ export const UrFooter = ({ className }: UrFooterProps) => {
     return (
         <div
             className={twMerge(
-                'bg-ur-white dark:bg-ur-grey-3 text-ur-grey-2 flex min-h-[260px] flex-col justify-center px-[24px]',
+                'bg-ur-white dark:bg-ur-grey-3 text-ur-grey-2 fixed right-0 bottom-0 left-0 flex min-h-[260px] flex-col justify-center px-[24px]',
                 className
             )}
         >

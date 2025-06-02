@@ -29,7 +29,7 @@ export const UrImageCarousel = ({
                         <img
                             key={index}
                             src={image}
-                            className={`rounded-[12px]`}
+                            className={`h-[360px] w-[466px] rounded-[12px]`}
                         />
                     ))}
                 </div>

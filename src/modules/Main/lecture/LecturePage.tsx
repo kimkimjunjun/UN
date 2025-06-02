@@ -8,11 +8,18 @@ import { UrButton } from '@/components/unretired/UrButton'
 import { MdAdd } from 'react-icons/md'
 import { IoPlayCircleOutline } from 'react-icons/io5'
 import { FaCheck } from 'react-icons/fa6'
+import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
+import { formatCurrency } from '@/utils/currencyUtils'
 
 export const LecturePage = () => {
-    const { courseDetail, subscribeCreator, unsubscribeCreator } =
-        useLecturePage()
+    const {
+        courseDetail,
+        subscribeCreator,
+        unsubscribeCreator,
+        likeCourse,
+        unlikeCourse
+    } = useLecturePage()
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
     const curriculumRef = useRef(null)
@@ -49,13 +56,25 @@ export const LecturePage = () => {
         }
     }
 
+    const onClickLike = () => {
+        if (courseDetail) {
+            if (courseDetail.isLike) {
+                unlikeCourse(courseDetail.courseId)
+            } else {
+                likeCourse(courseDetail.courseId)
+            }
+        }
+    }
+
+    const purchageCourse = () => {}
+
     if (!courseDetail) {
         return <div>로딩 중...</div>
     }
 
     return (
         <div
-            className={`m-auto flex h-full w-full max-w-[980px] flex-1 flex-col gap-[40px] overflow-hidden`}
+            className={`mx-auto mt-[40px] flex h-full w-full max-w-[980px] flex-1 flex-col gap-[40px] overflow-hidden`}
         >
             <div className={`flex flex-col gap-[40px]`}>
                 <UrImageCarousel
@@ -413,6 +432,43 @@ export const LecturePage = () => {
                         )}
                     </div>
                 </section>
+                {/* 구매하기 버튼 */}
+                <div className="bg-ur-gray-scale-100 fixed bottom-[272px] z-50 flex w-[980px] flex-row justify-between rounded-[12px] p-[16px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.08)]">
+                    <div className="flex w-[35px] flex-col items-center justify-center">
+                        <div>
+                            {courseDetail?.isLike ? (
+                                <GoHeartFill
+                                    onClick={onClickLike}
+                                    className="text-ur-gray-scale-550 h-[24px] w-[24px]"
+                                />
+                            ) : (
+                                <GoHeart
+                                    onClick={onClickLike}
+                                    className="text-ur-primary h-[24px] w-[24px]"
+                                />
+                            )}
+                        </div>
+                        <UrText
+                            text={`${courseDetail?.likeCount}`}
+                            variant="body-s"
+                            className="text-ur-gray-scale-550"
+                        />
+                    </div>
+                    <div className="flex flex-row items-center gap-[12px]">
+                        <UrText
+                            text={`${formatCurrency(courseDetail?.price)} 원`}
+                            variant="title-s"
+                        />
+                        <UrButton
+                            onClick={purchageCourse}
+                            text="구매 하기"
+                            variant="solid-primary"
+                            className="flex h-[50px] w-[240px] max-w-[240px] flex-row rounded-[12px] px-[32px] py-[12px]"
+                        />
+                    </div>
+                </div>
+                {/* Footer 높이만큼 여백 추가 */}
+                <div className="h-[298px]" />
             </div>
         </div>
     )

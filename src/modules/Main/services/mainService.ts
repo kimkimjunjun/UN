@@ -121,6 +121,16 @@ export const unsubscribeCreator = async (creatorId: number) => {
     return response.data
 }
 
+export const likeCourse = async (courseId: number) => {
+    const response = await api.post(`/api/courses/like/${courseId}`)
+    return response.data
+}
+
+export const unlikeCourse = async (courseId: number) => {
+    const response = await api.delete(`/api/courses/like/${courseId}`)
+    return response.data
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string
