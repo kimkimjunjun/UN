@@ -12,9 +12,10 @@ import { UrBottomNavBar } from '@/modules/Main/components/UrBottomNavBar.tsx'
 
 interface MainLayoutProps {
     children: ReactNode
+    isFooterFixed: boolean
 }
 
-export const MainLayout = ({ children }: MainLayoutProps) => {
+export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     const logout = useAuthStore((state) => state.logout)
     const windowDimensions = useWindowDimensions()
     const isMobile = windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
@@ -63,9 +64,8 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
                 onProfileClick={handleProfileClick}
             />
             <div className={`flex w-full flex-1`}>{children}</div>
-            {/* Footer 높이만큼 여백 추가 */}
-            <div className="h-[298px]" />
-            <UrMainFooter />
+
+            <UrMainFooter isFooterFixed={isFooterFixed} />
             {isMobile && <UrBottomNavBar navItems={navItems} />}
         </div>
     )

@@ -5,13 +5,18 @@ import { UrButton } from '@/components/unretired/UrButton'
 
 type UrMainFooterProps = {
     className?: string
+    isFooterFixed: boolean
 }
 
-export const UrMainFooter = ({ className }: UrMainFooterProps) => {
+export const UrMainFooter = ({
+    className,
+    isFooterFixed
+}: UrMainFooterProps) => {
     return (
         <div
             className={twMerge(
-                'text-ur-gray-scale-600 border-ur-gray-scale-300 fixed bottom-0 flex h-[260px] w-full flex-col items-center border-t-[2px] bg-white pt-[40px]',
+                'text-ur-gray-scale-600 border-ur-gray-scale-300 flex h-[260px] w-full flex-col items-center border-t-[2px] bg-white pt-[40px]',
+                isFooterFixed ? 'fixed bottom-0' : '',
                 className
             )}
         >
