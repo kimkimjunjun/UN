@@ -6,6 +6,8 @@ import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
 import { useMemo } from 'react'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
+import { IoIosMenu } from 'react-icons/io'
 
 type UrMainHeaderProps = {
     className?: string
@@ -20,6 +22,7 @@ export const UrMainHeader = ({
     onAlarmClick,
     onProfileClick
 }: UrMainHeaderProps) => {
+    const breakpoint = useBreakpoint()
     const { width: windowWidth } = useWindowDimensions()
     const homeNavItem = navItems.find((item) => item.id === 'home')
     const navItemsToShow = useMemo(() => {
@@ -29,12 +32,12 @@ export const UrMainHeader = ({
     return (
         <div
             className={twMerge(
-                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 sticky top-0 z-100 w-full border-b-[1px] px-[10px] py-[25px]`,
+                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 sticky top-0 z-100 box-border w-full border-b-[1px] px-[10px] py-[25px]`,
                 className
             )}
         >
             <div
-                className={`m-auto flex max-w-[1440px] flex-row justify-between`}
+                className={`mobile:px-[16px] m-auto flex max-w-[1440px] flex-row items-center justify-between`}
             >
                 <div className={`flex flex-row items-center gap-[80px]`}>
                     <button
@@ -45,7 +48,11 @@ export const UrMainHeader = ({
                             homeNavItem?.onClick?.(homeNavItem.id)
                         }}
                     >
-                        <img src={Logo} alt={'logo'} className={`h-[24px]`} />
+                        <img
+                            src={Logo}
+                            alt={'logo'}
+                            className={`h-[24px] w-[146px]`}
+                        />
                     </button>
                     {windowWidth >= MAIN_TABLET_LAYOUT_BREAKPOINT && (
                         <div
@@ -70,16 +77,23 @@ export const UrMainHeader = ({
                         </div>
                     )}
                 </div>
-                <div className={`flex flex-row items-center gap-[18px]`}>
-                    <MdNotifications
-                        className={'text-ur-gray-scale-600 size-[24px]'}
-                        onClick={onAlarmClick}
-                    />
-                    <MdAccountCircle
-                        className={'text-ur-gray-scale-600 size-[24px]'}
-                        onClick={onProfileClick}
-                    />
-                </div>
+                {breakpoint !== 'web' && (
+                    <>
+                        <IoIosMenu size={24} />
+                    </>
+                )}
+                {breakpoint === 'web' && (
+                    <div className={`flex flex-row items-center gap-[18px]`}>
+                        <MdNotifications
+                            className={'text-ur-gray-scale-600 size-[24px]'}
+                            onClick={onAlarmClick}
+                        />
+                        <MdAccountCircle
+                            className={'text-ur-gray-scale-600 size-[24px]'}
+                            onClick={onProfileClick}
+                        />
+                    </div>
+                )}
             </div>
         </div>
     )

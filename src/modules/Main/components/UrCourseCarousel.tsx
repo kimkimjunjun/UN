@@ -14,12 +14,14 @@ type UrCourseCarouselProps = {
 import { BsPlayFill } from 'react-icons/bs'
 import { BsPause } from 'react-icons/bs'
 import { UrText } from '@/components/unretired/UrText'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const UrCourseCarousel = ({
     className,
     itemSize,
     courses
 }: UrCourseCarouselProps) => {
+    const breakpoint = useBreakpoint()
     const navigate = useNavigate()
     const [emblaRef, emblaApi] = useEmblaCarousel()
 
@@ -108,60 +110,120 @@ export const UrCourseCarousel = ({
                     ))}
                 </div>
                 {/*Controls*/}
-                {!prevBtnDisabled && (
-                    <div
-                        className={`absolute top-0 bottom-0 left-[20px] flex flex-col items-center justify-center`}
-                    >
-                        <div
-                            className={twMerge(
-                                `cursor-pointer rounded-full bg-white p-[4px]`,
-                                `transition-opacity hover:opacity-60`
-                            )}
-                            onClick={handlePrevClick}
-                        >
-                            <MdChevronLeft size={32} />
-                        </div>
-                    </div>
+                {!(breakpoint === 'mobile' && itemSize === 'lg') && (
+                    <>
+                        {!prevBtnDisabled && (
+                            <div
+                                className={`absolute top-0 bottom-0 left-[20px] flex flex-col items-center justify-center`}
+                            >
+                                <div
+                                    className={twMerge(
+                                        `cursor-pointer rounded-full bg-white p-[4px]`,
+                                        `transition-opacity hover:opacity-60`
+                                    )}
+                                    onClick={handlePrevClick}
+                                >
+                                    <MdChevronLeft size={32} />
+                                </div>
+                            </div>
+                        )}
+                        {!nextBtnDisabled && (
+                            <div
+                                className={`absolute top-0 right-[20px] bottom-0 flex flex-col items-center justify-center`}
+                            >
+                                <div
+                                    className={twMerge(
+                                        `cursor-pointer rounded-full bg-white p-[4px]`,
+                                        `transition-opacity hover:opacity-60`
+                                    )}
+                                    onClick={handleNextClick}
+                                >
+                                    <MdChevronRight size={32} />
+                                </div>
+                            </div>
+                        )}
+                    </>
                 )}
-                {!nextBtnDisabled && (
-                    <div
-                        className={`absolute top-0 right-[20px] bottom-0 flex flex-col items-center justify-center`}
-                    >
-                        <div
-                            className={twMerge(
-                                `cursor-pointer rounded-full bg-white p-[4px]`,
-                                `transition-opacity hover:opacity-60`
-                            )}
-                            onClick={handleNextClick}
-                        >
-                            <MdChevronRight size={32} />
-                        </div>
-                    </div>
-                )}
+
                 {itemSize === 'lg' && (
                     <div className="bg-ur-gray-scale-200 mx-auto mt-[12px] flex w-fit flex-row gap-[8px] rounded-[100px] px-[24px] py-[8px]">
-                        {isPlaying ? (
-                            <BsPause
-                                className="h-[24px] w-[24px] cursor-pointer"
-                                onClick={togglePlay}
-                            />
-                        ) : (
-                            <BsPlayFill
-                                className="h-[24px] w-[24px] cursor-pointer"
-                                onClick={togglePlay}
-                            />
+                        {breakpoint !== 'mobile' && (
+                            <>
+                                {isPlaying ? (
+                                    <BsPause
+                                        className="h-[24px] w-[24px] cursor-pointer"
+                                        onClick={togglePlay}
+                                    />
+                                ) : (
+                                    <BsPlayFill
+                                        className="h-[24px] w-[24px] cursor-pointer"
+                                        onClick={togglePlay}
+                                    />
+                                )}
+                            </>
                         )}
                         <div className="flex flex-row items-center gap-[6px]">
                             <UrText
                                 text={`${currentIndex + 1}`}
-                                variant="title-xs"
+                                variant={
+                                    breakpoint === 'mobile'
+                                        ? 'title-xxs'
+                                        : 'title-xs'
+                                }
                                 className="text-ur-gray-scale-900"
                             />
                             <UrText
                                 text={`- ${courses.length}`}
-                                variant="title-xs"
+                                variant={
+                                    breakpoint === 'mobile'
+                                        ? 'title-xxs'
+                                        : 'title-xs'
+                                }
                                 className="text-ur-gray-scale-400"
                             />
+                            {breakpoint === 'mobile' && (
+                                <div className="flex flex-row gap-[8px]">
+                                    <MdChevronLeft
+                                        size={20}
+                                        onClick={
+                                            prevBtnDisabled
+                                                ? () => {}
+                                                : handlePrevClick
+                                        }
+                                        className={
+                                            !prevBtnDisabled
+                                                ? 'text-ur-gray-scale-900'
+                                                : 'text-ur-gray-scale-400'
+                                        }
+                                    />
+                                    {isPlaying ? (
+                                        <BsPause
+                                            size={20}
+                                            className="cursor-pointer"
+                                            onClick={togglePlay}
+                                        />
+                                    ) : (
+                                        <BsPlayFill
+                                            size={20}
+                                            className="cursor-pointer"
+                                            onClick={togglePlay}
+                                        />
+                                    )}
+                                    <MdChevronRight
+                                        size={20}
+                                        onClick={
+                                            nextBtnDisabled
+                                                ? () => {}
+                                                : handleNextClick
+                                        }
+                                        className={
+                                            !nextBtnDisabled
+                                                ? 'text-ur-gray-scale-900'
+                                                : 'text-ur-gray-scale-400'
+                                        }
+                                    />
+                                </div>
+                            )}
                         </div>
                     </div>
                 )}

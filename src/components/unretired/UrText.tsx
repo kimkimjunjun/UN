@@ -30,6 +30,7 @@ export type UrTextVariant =
     | 'body-l'
     | 'body-xl'
     | 'title-xxxs'
+    | 'title-xxs'
     | 'title-xs'
     | 'title-s'
     | 'title-m'

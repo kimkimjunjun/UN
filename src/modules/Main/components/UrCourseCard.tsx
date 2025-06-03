@@ -2,6 +2,7 @@ import { UrCourse } from '@/modules/Main/services/mainService.ts'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { UrChip } from '@/components/unretired/UrChip.tsx'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type UrCourseCardProps = {
     className?: string
@@ -16,6 +17,7 @@ export const UrCourseCard = ({
     size = 'md',
     onClick
 }: UrCourseCardProps) => {
+    const breakpoint = useBreakpoint()
     const widthStyle = widthStyles[size]
     const heightStyle = heightStyles[size]
     const imgHeightStyle = imgHeightStyles[size]
@@ -80,17 +82,28 @@ export const UrCourseCard = ({
                                 'text-ur-white absolute right-[16px] bottom-[16px] left-[16px] z-20'
                             }
                             text={course.thumbnailTitle}
-                            variant={'title-l'}
+                            variant={
+                                breakpoint === 'mobile' ? 'title-m' : 'title-l'
+                            }
                         />
                     </>
                 )}
             </div>
             <div className={`flex flex-col gap-[8px]`}>
                 <div className={`flex flex-col`}>
-                    {size !== 'md' && (
+                    {size === 'lg' && (
+                        <>
+                            <UrText
+                                text={course.mainTitle}
+                                variant={'body-xl'}
+                            />
+                            <UrText text={course.subTitle} variant={'body-l'} />
+                        </>
+                    )}
+                    {size === 'sm' && (
                         <UrText text={course.mainTitle} variant={'title-s'} />
                     )}
-                    {size !== 'sm' && (
+                    {size === 'md' && (
                         <UrText text={course.subTitle} variant={'body-l'} />
                     )}
                 </div>
@@ -112,7 +125,7 @@ export const UrCourseCard = ({
 }
 
 const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
-    lg: 'w-[640px]',
+    lg: 'mobile:w-[328px] tablet:w-[640px]',
     md: 'w-[334px]',
     sm: 'w-[240px]'
 }
@@ -122,7 +135,7 @@ const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
     sm: 'h-[140px]'
 }
 const imgHeightStyles: Record<'lg' | 'md' | 'sm', string> = {
-    lg: 'h-[380px]',
+    lg: 'mobile:h-[194.75px] tablet:h-[380px]',
     md: 'h-[200px]',
     sm: 'h-[140px]'
 }

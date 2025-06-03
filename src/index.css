@@ -50,6 +50,11 @@ body,
     --color-ur-red-scale-300: #ff4545;
     --color-ur-orange-scale-300: #ffb266;
     --color-ur-orange-scale-500: #ff7f00;
+
+    --breakpoint-*: initial;
+    --breakpoint-mobile: 360px;
+    --breakpoint-tablet: 680px;
+    --breakpoint-web: 980px;
 }
 
 @layer components {
@@ -81,6 +86,12 @@ body,
         line-height: 1.5;
         font-weight: 600;
         font-size: 16px;
+    }
+
+    .ur-text-title-xxs {
+        line-height: 1.5;
+        font-weight: 600;
+        font-size: 14px;
     }
 
     .ur-text-title-xxxs {

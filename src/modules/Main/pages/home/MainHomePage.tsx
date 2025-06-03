@@ -1,5 +1,5 @@
 import { useMainHomePage } from '@/modules/Main/pages/home/hooks/useMainHomePage.ts'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { UrCoursesSection } from '@/modules/Main/pages/home/sections/UrCoursesSection.tsx'
 import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
 import Banner1Image from '@/assets/images/main/banner_1.svg'
@@ -31,12 +31,12 @@ export const MainHomePage = () => {
 
     return (
         <div
-            className={`m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pt-[40px] pb-[80px]`}
+            className={`mobile:pt-[24px] tablet:pt-[40px] m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pb-[80px]`}
         >
             <UrCoursesSection courses={courses || []} itemSize={'lg'} />
             <UrCoursesSection
                 courses={filteredRecommendedCourses || []}
-                title={'추천하는 콘텐츠'}
+                title={'저희가 추천하는 콘텐츠에요.'}
                 itemSize={'md'}
                 filterBar={
                     <UrCourseCategoriesFilterBar
