@@ -11,6 +11,9 @@ type UrCourseCarouselProps = {
     courses: UrCourse[]
     itemSize: 'lg' | 'md' | 'sm'
 }
+import { BsPlayFill } from 'react-icons/bs'
+import { BsPause } from 'react-icons/bs'
+import { UrText } from '@/components/unretired/UrText'
 
 export const UrCourseCarousel = ({
     className,
@@ -23,18 +26,36 @@ export const UrCourseCarousel = ({
     const [prevBtnDisabled, setPrevBtnDisabled] = useState(true)
     const [nextBtnDisabled, setNextBtnDisabled] = useState(true)
 
+    const [currentIndex, setCurrentIndex] = useState(0)
+    const [isPlaying, setIsPlaying] = useState(true)
+
     const handlePrevClick = useCallback(() => {
+        if (itemSize === 'lg')
+            setCurrentIndex(
+                (prev) => (prev - 1 + courses.length) % courses.length
+            )
         emblaApi?.scrollPrev()
-    }, [emblaApi])
+    }, [emblaApi, courses, itemSize])
 
     const handleNextClick = useCallback(() => {
+        if (itemSize === 'lg')
+            setCurrentIndex((prev) => (prev + 1) % courses.length)
         emblaApi?.scrollNext()
-    }, [emblaApi])
+    }, [emblaApi, courses, itemSize])
 
-    const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-        setPrevBtnDisabled(!emblaApi.canScrollPrev())
-        setNextBtnDisabled(!emblaApi.canScrollNext())
-    }, [])
+    const onSelect = useCallback(
+        (emblaApi: EmblaCarouselType) => {
+            setPrevBtnDisabled(!emblaApi.canScrollPrev())
+            setNextBtnDisabled(!emblaApi.canScrollNext())
+            if (itemSize === 'lg')
+                setCurrentIndex(emblaApi.selectedScrollSnap())
+        },
+        [itemSize]
+    )
+
+    const togglePlay = () => {
+        setIsPlaying((prev) => !prev)
+    }
 
     useEffect(() => {
         if (!emblaApi) return
@@ -42,6 +63,28 @@ export const UrCourseCarousel = ({
         onSelect(emblaApi)
         emblaApi.on('reInit', onSelect).on('select', onSelect)
     }, [emblaApi, onSelect])
+
+    useEffect(() => {
+        if (itemSize === 'lg') {
+            if (!emblaApi) return
+
+            let interval: NodeJS.Timeout | undefined
+
+            if (isPlaying) {
+                interval = setInterval(() => {
+                    if (emblaApi.canScrollNext()) {
+                        emblaApi.scrollNext()
+                    } else {
+                        emblaApi.scrollTo(0)
+                    }
+                }, 3000)
+            }
+
+            return () => {
+                if (interval) clearInterval(interval)
+            }
+        }
+    }, [isPlaying, emblaApi, itemSize])
 
     return (
         <div className={twMerge('', className)}>
@@ -92,6 +135,33 @@ export const UrCourseCarousel = ({
                             onClick={handleNextClick}
                         >
                             <MdChevronRight size={32} />
+                        </div>
+                    </div>
+                )}
+                {itemSize === 'lg' && (
+                    <div className="bg-ur-gray-scale-200 mx-auto mt-[12px] flex w-fit flex-row gap-[8px] rounded-[100px] px-[24px] py-[8px]">
+                        {isPlaying ? (
+                            <BsPause
+                                className="h-[24px] w-[24px] cursor-pointer"
+                                onClick={togglePlay}
+                            />
+                        ) : (
+                            <BsPlayFill
+                                className="h-[24px] w-[24px] cursor-pointer"
+                                onClick={togglePlay}
+                            />
+                        )}
+                        <div className="flex flex-row items-center gap-[6px]">
+                            <UrText
+                                text={`${currentIndex + 1}`}
+                                variant="title-xs"
+                                className="text-ur-gray-scale-900"
+                            />
+                            <UrText
+                                text={`- ${courses.length}`}
+                                variant="title-xs"
+                                className="text-ur-gray-scale-400"
+                            />
                         </div>
                     </div>
                 )}
