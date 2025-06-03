@@ -23,6 +23,9 @@ export const MypagePage = () => {
     const editProfile = () => {
         navigate('/main/mypage/modify/nickname')
     }
+    const goToMyCoupon = () => {
+        navigate('/main/mypage/mycoupon')
+    }
     const onLogout = () => {
         logoutApi()
         logout()
@@ -105,6 +108,7 @@ export const MypagePage = () => {
                         />
                         <UrButton
                             text={`쿠폰 ${1}`}
+                            onClick={goToMyCoupon}
                             textVariant="body-m"
                             className="text-ur-gray-scale-100 rounded-[100px] px-[16px] py-[8px]"
                         />
