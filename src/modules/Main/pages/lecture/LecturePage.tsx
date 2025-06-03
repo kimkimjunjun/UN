@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
 import { UrImageCarousel } from '../../components/UrImageCarousel'
 import { UrChip } from '@/components/unretired/UrChip'
@@ -11,6 +11,7 @@ import { FaCheck } from 'react-icons/fa6'
 import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
+import { useNavigate } from 'react-router-dom'
 
 export const LecturePage = () => {
     const {
@@ -20,6 +21,7 @@ export const LecturePage = () => {
         likeCourse,
         unlikeCourse
     } = useLecturePage()
+    const navigate = useNavigate()
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
     const curriculumRef = useRef(null)
@@ -66,7 +68,15 @@ export const LecturePage = () => {
         }
     }
 
-    const purchageCourse = () => {}
+    const purchageCourse = () => {
+        if (courseDetail) {
+            navigate(`/main/lecture/${courseDetail?.courseId}/payment`)
+        }
+    }
+
+    useEffect(() => {
+        if (courseDetail) console.log('courseDetail :', courseDetail)
+    }, [courseDetail])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
