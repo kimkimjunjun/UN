@@ -9,8 +9,10 @@ import { UrMessageBanner } from '../../components/UrMessageBanner'
 import MypageBanner1Image from '@/assets/images/mypage_banner_1.svg'
 import MypageBanner2Image from '@/assets/images/mypage_banner_2.svg'
 import { useAuthStore } from '@/store/authStore'
+import { useNavigate } from 'react-router-dom'
 
 export const MypagePage = () => {
+    const navigate = useNavigate()
     const logout = useAuthStore((state) => state.logout)
     const {
         myProfile,
@@ -18,7 +20,9 @@ export const MypagePage = () => {
         signout: signoutApi
     } = useMypagePage()
 
-    const editProfile = () => {}
+    const editProfile = () => {
+        navigate('/main/mypage/modify/nickname')
+    }
     const onLogout = () => {
         logoutApi()
         logout()

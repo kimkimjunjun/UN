@@ -51,10 +51,7 @@ export const UrCourseCard = ({
                 )}
             >
                 <img
-                    className={twMerge(
-                        `w-full object-cover object-left-top`,
-                        imgHeightStyle
-                    )}
+                    className={twMerge(`w-full object-cover`, imgHeightStyle)}
                     src={course.thumbnail}
                     alt={course.thumbnailTitle}
                 />

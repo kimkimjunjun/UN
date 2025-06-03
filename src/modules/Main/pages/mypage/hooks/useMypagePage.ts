@@ -1,14 +1,30 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
     getMyProfileInfo,
     logout,
-    signout
+    signout,
+    modifyNickname
 } from '@/modules/Main/services/mainService.ts'
 
+const modifyNicknameApi = async (nickname: string): Promise<void> => {
+    return modifyNickname(nickname)
+}
+
 export const useMypagePage = () => {
+    const queryClient = useQueryClient()
+
     const { data: myProfile } = useQuery({
         queryKey: ['urMain', 'members', 'me'],
         queryFn: () => getMyProfileInfo()
+    })
+
+    const { mutate: modifyNickname } = useMutation<void, Error, string>({
+        mutationFn: modifyNicknameApi,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: ['urMain', 'members', 'me']
+            })
+        }
     })
 
     const handleLogout = async () => {
@@ -29,6 +45,7 @@ export const useMypagePage = () => {
 
     return {
         myProfile,
+        modifyNickname,
         logout: handleLogout,
         signout: handleSignout
     }

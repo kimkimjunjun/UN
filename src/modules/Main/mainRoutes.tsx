@@ -5,6 +5,7 @@ import { MainProtectedRoute } from '@/components/common/MainProtectedRoute.tsx'
 import { LecturePage } from './pages/lecture/LecturePage'
 import { MainHomePage } from '@/modules/Main/pages/home/MainHomePage.tsx'
 import { MypagePage } from './pages/mypage/MypagePage'
+import { MypageModifyNicknamePage } from './pages/mypage/MypageModifyNicknamePage'
 
 export const mainRoutes = (
     <>
@@ -35,6 +36,16 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <MypagePage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/mypage/modify/nickname'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <MypageModifyNicknamePage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

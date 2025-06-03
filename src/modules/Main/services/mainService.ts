@@ -146,6 +146,11 @@ export const signout = async () => {
     return response.data
 }
 
+export const modifyNickname = async (nickname: string) => {
+    const response = await api.put(`/api/members/nickname`, { nickname })
+    return response.data
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string
