@@ -1,7 +1,7 @@
 // 로그인된 유저만 접근 가능하게 처리
 import { useAuthStore } from '@/store/authStore.ts'
 import { ReactNode } from 'react'
-import { MainLoginPage } from '@/modules/Main/pages/login/MainLoginPage.tsx'
+import { Navigate } from 'react-router-dom'
 
 interface MainProtectedRouteProps {
     children: ReactNode
@@ -9,5 +9,5 @@ interface MainProtectedRouteProps {
 
 export const MainProtectedRoute = ({ children }: MainProtectedRouteProps) => {
     const { isLoggedIn } = useAuthStore()
-    return isLoggedIn ? children : <MainLoginPage />
+    return isLoggedIn ? children : <Navigate to="/main/login" replace />
 }

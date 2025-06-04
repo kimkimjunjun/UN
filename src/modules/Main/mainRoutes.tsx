@@ -11,9 +11,9 @@ import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
 
 export const mainRoutes = (
     <>
-        <Route path={'/main-login'} element={<MainLoginPage />} />
+        <Route path={'/main/login'} element={<MainLoginPage />} />
         <Route
-            path={'/main/home'}
+            path={'/main'}
             element={
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>

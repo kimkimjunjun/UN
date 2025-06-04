@@ -1,10 +1,11 @@
-import Logo from '@/assets/images/main/main_logo_with_text.png'
+import Logo from '@/assets/images/main/logo_ver2.svg'
 import KakaoIcon from '@/assets/icons/kakao_icon.svg'
 import GoogleIcon from '@/assets/icons/google_icon.svg'
 import AppleIcon from '@/assets/icons/apple_icon.svg'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { twMerge } from 'tailwind-merge'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
+import UrIcon from '@/components/unretired/UrIcon'
 
 type MainLoginPanelProps = {
     className?: string
@@ -24,35 +25,38 @@ export const MainLoginPanel = ({
     return (
         <div
             className={twMerge(
-                `bg-ur-gray-scale-150 flex flex-col items-center gap-[32px] rounded-[12px] px-[32px] py-[66px]`,
+                `bg-ur-gray-scale-150 flex h-fit w-[460px] flex-col items-center gap-[24px] rounded-[12px] px-[32px] py-[66px]`,
                 className
             )}
         >
-            <img src={Logo} alt={'Logo'} />
-            <div
-                className={`border-b-ur-gray-scale-300 flex flex-col items-center border-b-[2px]`}
-            >
-                <UrText
-                    text={'숙련자의 노하우, 지금 당신의 것으로!'}
-                    variant={'title-m'}
-                />
-                <UrText
-                    className={`mb-[24px]`}
-                    text={'지금 가입하고 새로운 배움을 시작하세요.'}
-                    variant={'body-xl'}
-                />
+            <div className="flex flex-col gap-[32px]">
+                <img src={Logo} alt={'Logo'} className="mx-auto h-[80px]" />
+                <div className={`flex flex-col items-center gap-[4px]`}>
+                    <UrText
+                        text={'숙련자의 노하우, 지금 당신의 것으로!'}
+                        variant={'title-m'}
+                        className={`text-ur-gray-scale-900 flex h-[36px] w-[396px] items-center justify-center`}
+                    />
+                    <UrText
+                        text={'지금 가입하고 새로운 배움을 시작하세요.'}
+                        variant={'body-xl'}
+                        className={`text-ur-gray-scale-900 flex h-[30px] w-[396px] items-center justify-center`}
+                    />
+                </div>
             </div>
+            <div className="bg-ur-gray-scale-300 h-[1.5px] w-[396px]" />
+            <UrText
+                text={'SNS로 간편하게 로그인하기'}
+                variant={'title-xs'}
+                className={`text-ur-gray-scale-900 flex h-[24px] w-[396px] items-center justify-center`}
+            />
+
             {/*Bottom Section*/}
             <div className={`flex w-full flex-col items-center gap-[24px]`}>
-                <UrText
-                    text={'SNS로 간편하게 로그인하기'}
-                    variant={'title-xs'}
-                    className={`text-ur-gray-scale-900`}
-                />
                 <div className={`flex w-full flex-col items-center gap-[16px]`}>
                     <div
                         className={twMerge(
-                            `bg-ur-primary-1 text-ur-gray-scale-100 w-fit px-[24px] py-[12px]`,
+                            `bg-ur-primary-1 text-ur-gray-scale-100 flex h-[45px] w-fit items-center justify-center px-[24px]`,
                             `rounded-tl-full rounded-tr-full rounded-bl-full`
                         )}
                     >
@@ -64,26 +68,45 @@ export const MainLoginPanel = ({
                     {/*Login Buttons*/}
                     <div className={`flex w-full flex-col gap-[12px]`}>
                         <UrButton
-                            className={`text-ur-gray-scale-900 bg-[#FEE500] active:opacity-60`}
+                            className={`text-ur-black-85 relative h-[55px] bg-[#FEE500] active:opacity-60`}
                             variant={'solid-ghost'}
                             text={'카카오 로그인'}
-                            leading={<img src={KakaoIcon} alt={'kakao icon'} />}
+                            textVariant="title-xs"
+                            leading={
+                                <UrIcon
+                                    name="kakao_icon"
+                                    size={20}
+                                    className="absolute left-[36px]"
+                                />
+                            }
                             onClick={onKakaoClick}
                         />
                         <UrButton
-                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-white`}
+                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 relative h-[55px] bg-white`}
                             variant={'solid-ghost'}
                             text={'구글 로그인'}
+                            textVariant="title-xs"
                             leading={
-                                <img src={GoogleIcon} alt={'google icon'} />
+                                <UrIcon
+                                    name="google_icon"
+                                    size={20}
+                                    className="absolute left-[36px]"
+                                />
                             }
                             onClick={onGoogleClick}
                         />
                         <UrButton
-                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-white`}
+                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 relative h-[55px] bg-white`}
                             variant={'solid-ghost'}
                             text={'애플 로그인'}
-                            leading={<img src={AppleIcon} alt={'apple icon'} />}
+                            textVariant="title-xs"
+                            leading={
+                                <UrIcon
+                                    name="apple_icon"
+                                    size={20}
+                                    className="absolute left-[36px]"
+                                />
+                            }
                             onClick={onAppleClick}
                         />
                     </div>
@@ -93,12 +116,13 @@ export const MainLoginPanel = ({
                 <UrText
                     text={'아직 Un:Retired의 회원이 아니라면?'}
                     variant={'body-l'}
+                    className="text-ur-gray-scale-900"
                 />
                 <div onClick={onRegisterClick}>
                     <UrText
                         text={'이메일로 회원가입하기'}
                         variant={'body-l'}
-                        className={`underline`}
+                        className={`text-ur-gray-scale-900 underline`}
                     />
                 </div>
             </div>
