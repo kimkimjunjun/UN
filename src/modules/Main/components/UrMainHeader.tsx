@@ -8,6 +8,7 @@ import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config
 import { useMemo } from 'react'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { IoIosMenu } from 'react-icons/io'
+import { useNavigate } from 'react-router-dom'
 
 type UrMainHeaderProps = {
     className?: string
@@ -22,6 +23,7 @@ export const UrMainHeader = ({
     onAlarmClick,
     onProfileClick
 }: UrMainHeaderProps) => {
+    const navigate = useNavigate()
     const breakpoint = useBreakpoint()
     const { width: windowWidth } = useWindowDimensions()
     const homeNavItem = navItems.find((item) => item.id === 'home')
@@ -40,20 +42,12 @@ export const UrMainHeader = ({
                 className={`mobile:px-[16px] m-auto flex max-w-[1440px] flex-row items-center justify-between`}
             >
                 <div className={`flex flex-row items-center gap-[80px]`}>
-                    <button
-                        className={`cursor-pointer transition-opacity hover:opacity-60`}
-                        onClick={(e) => {
-                            e.preventDefault()
-                            e.stopPropagation()
-                            homeNavItem?.onClick?.(homeNavItem.id)
-                        }}
-                    >
-                        <img
-                            src={Logo}
-                            alt={'logo'}
-                            className={`h-[24px] w-[146px]`}
-                        />
-                    </button>
+                    <img
+                        src={Logo}
+                        alt={'logo'}
+                        className={`h-[24px] w-[146px] cursor-pointer transition-opacity hover:opacity-60`}
+                        onClick={() => navigate('/main')}
+                    />
                     {windowWidth >= MAIN_TABLET_LAYOUT_BREAKPOINT && (
                         <div
                             className={`flex flex-row items-center gap-[40px]`}
