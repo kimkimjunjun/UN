@@ -9,10 +9,18 @@ interface AuthState {
     logout: () => void
 }
 
+const getInitialState = () => {
+    const accessToken = localStorage.getItem('urMainAccessToken')
+    const refreshToken = localStorage.getItem('urMainRefreshToken')
+    return {
+        accessToken,
+        refreshToken,
+        isLoggedIn: !!accessToken
+    }
+}
+
 export const useAuthStore = create<AuthState>((set) => ({
-    accessToken: null,
-    refreshToken: null,
-    isLoggedIn: false,
+    ...getInitialState(),
     login: (accessToken, refreshToken) => {
         localStorage.setItem('accessToken', accessToken)
         localStorage.setItem('urMainAccessToken', accessToken)

@@ -1,4 +1,4 @@
-import { Route } from 'react-router-dom'
+import { Route, Navigate } from 'react-router-dom'
 import { MainLoginPage } from '@/modules/Main/pages/login/MainLoginPage.tsx'
 import { MainLayout } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MainProtectedRoute } from '@/components/common/MainProtectedRoute.tsx'
@@ -8,6 +8,17 @@ import { MypagePage } from './pages/mypage/MypagePage'
 import { MypageModifyNicknamePage } from './pages/mypage/MypageModifyNicknamePage'
 import { MypageMyCouponPage } from './pages/mypage/MypageMyCouponPage'
 import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
+
+const NotFoundPage = () => {
+    return (
+        <div className="flex h-full w-full items-center justify-center">
+            <div className="text-center">
+                <h1 className="text-4xl font-bold">404</h1>
+                <p className="mt-2">페이지를 찾을 수 없습니다.</p>
+            </div>
+        </div>
+    )
+}
 
 export const mainRoutes = (
     <>
@@ -68,6 +79,17 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <MypageMyCouponPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        {/* 404 처리 */}
+        <Route
+            path={'/main/*'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <NotFoundPage />
                     </MainProtectedRoute>
                 </MainLayout>
             }
