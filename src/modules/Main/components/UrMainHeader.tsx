@@ -34,19 +34,17 @@ export const UrMainHeader = ({
     const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
 
     const handleCategoryMouseEnter = () => {
-        // console.log(true)
         setIsCategoryMenuOpen(true)
     }
 
     const handleCategoryMouseLeave = () => {
-        // console.log(false)
         setIsCategoryMenuOpen(false)
     }
 
     return (
         <div
             className={twMerge(
-                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 sticky top-0 z-100 box-border w-full border-b-[1px] px-[10px] py-[25px]`,
+                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 relative sticky top-0 z-100 box-border w-full border-b-[1px] px-[10px]`,
                 className
             )}
         >
@@ -67,7 +65,7 @@ export const UrMainHeader = ({
                             {navItemsToShow.map((item) => (
                                 <button
                                     key={item.id}
-                                    className={`cursor-pointer transition-opacity hover:opacity-60`}
+                                    className={`cursor-pointer py-[25px] transition-opacity hover:opacity-60`}
                                     onClick={(e) => {
                                         e.preventDefault()
                                         e.stopPropagation()
@@ -81,7 +79,7 @@ export const UrMainHeader = ({
                                 </button>
                             ))}
                             <div
-                                className="relative"
+                                className="py-[25px]"
                                 onMouseEnter={handleCategoryMouseEnter}
                                 onMouseLeave={handleCategoryMouseLeave}
                             >
@@ -90,6 +88,11 @@ export const UrMainHeader = ({
                                     variant={'title-s'}
                                     className="cursor-pointer"
                                 />
+                                {isCategoryMenuOpen && (
+                                    <div className="absolute top-[calc(100%+1px)] right-0 left-0 z-50 px-[10px]">
+                                        <UrCategoryMenuBar />
+                                    </div>
+                                )}
                             </div>
                         </div>
                     )}
@@ -112,7 +115,6 @@ export const UrMainHeader = ({
                     </div>
                 )}
             </div>
-            {isCategoryMenuOpen && <UrCategoryMenuBar />}
         </div>
     )
 }
