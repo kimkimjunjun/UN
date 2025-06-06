@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import {
     fetchCourseCategories,
     fetchCourses,
+    fetchCourseSubCategories,
     fetchPopularCourses,
     fetchRecommendedCourses
 } from '@/modules/Main/services/mainService.ts'
@@ -23,10 +24,18 @@ export const useMainHomePage = () => {
         queryKey: ['urMain', 'home', 'categories'],
         queryFn: fetchCourseCategories
     })
+    const useSubCategories = (mainCategoryIds: number[]) => {
+        return useQuery({
+            queryKey: ['urMain', 'home', 'subCategories', mainCategoryIds],
+            queryFn: () => fetchCourseSubCategories(mainCategoryIds),
+            enabled: !!mainCategoryIds && mainCategoryIds.length > 0
+        })
+    }
     return {
         courses,
         recommendedCourses,
         popularCourses,
-        categories
+        categories,
+        useSubCategories
     }
 }

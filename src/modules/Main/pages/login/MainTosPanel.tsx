@@ -55,31 +55,39 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
     return (
         <div
             className={twMerge(
-                `bg-ur-gray-scale-150 flex flex-col items-center gap-[32px] rounded-[12px] px-[32px] py-[66px]`,
+                `bg-ur-gray-scale-150 flex flex-col items-center gap-[32px] rounded-[12px] px-[32px] py-[24px]`,
                 className
             )}
         >
             <div className={`flex flex-col gap-[24px]`}>
                 {/*Header*/}
                 <div className={`flex flex-col gap-[8px]`}>
-                    <img src={Logo} alt={'Logo'} className={`w-[60px]`} />
+                    <img
+                        src={Logo}
+                        alt={'Logo'}
+                        className={`h-[40px] w-[60px]`}
+                    />
                     <UrText
                         text={'Un:Retired에\n오신 것을 환영합니다!'}
                         variant={'title-m'}
-                        className={`whitespace-pre-line`}
+                        className={`text-ur-gray-scale-900 h-[72px] w-full whitespace-pre-line`}
                     />
                     <UrText
                         text={'회원가입 전, 약관에 동의해주세요.'}
                         variant={'body-m'}
+                        className={`text-ur-gray-scale-900 h-[21px] w-full`}
                     />
                 </div>
-                {/*Checkboxes*/}
-                <div className={`flex flex-col`}>
+                <div className={`flex h-[439px] flex-col`}>
                     {/*All*/}
                     <div
-                        className={`border-b-ur-gray-scale-300 flex flex-row justify-between gap-[200px] border-b-[1.5px] py-[16px]`}
+                        className={`border-b-ur-gray-scale-300 flex flex-row justify-between border-b-[1.5px] py-[16px]`}
                     >
-                        <UrText text={'전체동의'} variant={'title-xs'} />
+                        <UrText
+                            text={'전체동의'}
+                            variant={'title-xs'}
+                            className="text-ur-gray-scale-900"
+                        />
                         <UrCheckbox
                             label={''}
                             checked={isAllAccepted}
@@ -103,7 +111,7 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                                 className={`text-ur-gray-scale-600`}
                             />
                             <UrIcon
-                                name={'MdChevronLeft'}
+                                name={'MdChevronRight'}
                                 className={`text-ur-gray-scale-600`}
                             />
                         </div>
@@ -132,7 +140,7 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                                 className={`text-ur-gray-scale-600`}
                             />
                             <UrIcon
-                                name={'MdChevronLeft'}
+                                name={'MdChevronRight'}
                                 className={`text-ur-gray-scale-600`}
                             />
                         </div>
@@ -161,7 +169,7 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                                 className={`text-ur-gray-scale-600`}
                             />
                             <UrIcon
-                                name={'MdChevronLeft'}
+                                name={'MdChevronRight'}
                                 className={`text-ur-gray-scale-600`}
                             />
                         </div>
@@ -189,7 +197,7 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                                 className={`text-ur-gray-scale-600`}
                             />
                             <UrIcon
-                                name={'MdChevronLeft'}
+                                name={'MdChevronRight'}
                                 className={`text-ur-gray-scale-600`}
                             />
                         </div>

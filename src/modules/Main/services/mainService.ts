@@ -71,6 +71,12 @@ export type UrCourseDetail = {
     tags: UrCourseTag[]
 }
 
+export type UrSubCategory = {
+    subCategoryId: number
+    name: string
+    mainCategoryId: number // 매칭을 위해 이 필드가 필요합니다.
+}
+
 export const fetchCourses = async () => {
     const response = await api.get<CoursesResponse>(`/api/courses`)
     return response.data.courses.map((c) => {
@@ -104,6 +110,22 @@ export const fetchCourseCategories = async () => {
         '/api/categories/main'
     )
     return response.data.mainCategories
+}
+
+export const fetchCourseSubCategories = async (
+    mainCategoryIds: number[]
+): Promise<UrSubCategory[]> => {
+    const response = await api.get('/api/categories/sub', {
+        params: { mainCategoryIds },
+        paramsSerializer: (params) => {
+            const ids = params.mainCategoryIds
+            if (!ids || !Array.isArray(ids)) {
+                return ''
+            }
+            return ids.map((id) => `mainCategoryIds=${id}`).join('&')
+        }
+    })
+    return response.data.subCategories as UrSubCategory[]
 }
 
 export const fetchCourseDetail = async (courseId: number) => {
