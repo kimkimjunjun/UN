@@ -47,31 +47,34 @@ export const UrMainFooter = ({
             >
                 <div className={`flex flex-col gap-[8px]`}>
                     <div className={`flex flex-row gap-[16px]`}>
-                        <UrText variant={'body-m'} text={`주식회사 000000`} />
-                        <UrText variant={'body-m'} text={`대표 000`} />
                         <UrText
                             variant={'body-m'}
-                            text={`주소가 들어갑니다 주소를 넣어주세요.`}
+                            text={`주식회사 Un:Retired`}
+                        />
+                        <UrText variant={'body-m'} text={`대표 정인후`} />
+                        <UrText
+                            variant={'body-m'}
+                            text={`서울특별시 광진구 능동로 39길 32`}
                         />
                     </div>
                     <div className={`flex flex-row gap-[16px]`}>
                         <UrText
                             variant={'body-m'}
-                            text={`대표전화 : 대표전화번호가 들어갑니다`}
+                            text={`대표전화 : 0507-0348-1771`}
                         />
                         <UrText
                             variant={'body-m'}
-                            text={`이메일 : 이메일 주소가 들어갑니다`}
+                            text={`이메일 : support@unretired.co.kr`}
                         />
                     </div>
                     <div className={`flex flex-row gap-[16px]`}>
                         <UrText
                             variant={'body-m'}
-                            text={`사업자등록번호 : 사업자 등록번호가들어갑니다 `}
+                            text={`사업자등록번호 : 614-21-62514`}
                         />
                         <UrText
                             variant={'body-m'}
-                            text={`통신판매업신고 : 통신판매업신고번호가 들어갑니다`}
+                            text={`통신판매업신고 : 통신판매업 신고 예정`}
                         />
                     </div>
                     <div className={`flex flex-row gap-[16px]`}>
