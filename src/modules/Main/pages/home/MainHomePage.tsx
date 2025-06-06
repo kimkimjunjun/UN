@@ -74,7 +74,7 @@ export const MainHomePage = () => {
                 <UrCoursesSection courses={courses || []} itemSize={'lg'} />
                 <UrCoursesSection
                     courses={filteredRecommendedCourses || []}
-                    title={'저희가 추천하는 콘텐츠에요.'}
+                    title={'추천하는 콘텐츠'}
                     itemSize={'md'}
                     filterBar={
                         <UrCourseCategoriesFilterBar

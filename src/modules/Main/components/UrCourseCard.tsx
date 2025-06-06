@@ -101,7 +101,10 @@ export const UrCourseCard = ({
                         </>
                     )}
                     {size === 'sm' && (
-                        <UrText text={course.mainTitle} variant={'title-s'} />
+                        <UrText
+                            text={course.thumbnailTitle}
+                            variant={'title-xs'}
+                        />
                     )}
                     {size === 'md' && (
                         <UrText text={course.subTitle} variant={'body-l'} />
