@@ -77,6 +77,22 @@ export type UrSubCategory = {
     mainCategoryId: number // 매칭을 위해 이 필드가 필요합니다.
 }
 
+// 비디오 응답 데이터 타입 정의 (signed cookie 정보 포함)
+// HLSPlayer에 맞는 쿠키 구조
+export type HLSSignedCookies = {
+    'CloudFront-Policy': string
+    'CloudFront-Signature': string
+    'CloudFront-Key-Pair-Id': string
+}
+
+// 가공된 최종 반환 타입
+export type CourseUnitVideoData = {
+    unitId: number
+    unitName: string
+    vodUrl: string
+    cloudFrontCookies?: HLSSignedCookies
+}
+
 export const fetchCourses = async () => {
     const response = await api.get<CoursesResponse>(`/api/courses`)
     return response.data.courses.map((c) => {
@@ -180,9 +196,15 @@ export const registerPreferCategories = async (subCategoryIds: number[]) => {
     return response.data
 }
 
-export const getCourseUnitVideo = async (unitId: number) => {
-    const response = await api.get(`/api/units/${unitId}`)
-    return response.data
+export const getCourseUnitVideo = async (
+    unitId: number
+): Promise<CourseUnitVideoData> => {
+    const response = await api.get(`/api/units/${unitId}`, {
+        withCredentials: true
+    })
+
+    const data = response.data
+    return data
 }
 
 // TODO: Temp dev

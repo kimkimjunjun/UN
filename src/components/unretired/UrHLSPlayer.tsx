@@ -5,15 +5,31 @@ interface UrHLSPlayerProps {
     src: string
     autoPlay?: boolean
     controls?: boolean
+    cloudFrontCookies?: {
+        'CloudFront-Policy': string
+        'CloudFront-Signature': string
+        'CloudFront-Key-Pair-Id': string
+    }
 }
 
 const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
     src,
     autoPlay = true,
-    controls = true
+    controls = true,
+    cloudFrontCookies
 }) => {
     const videoRef = useRef<HTMLVideoElement | null>(null)
 
+    useEffect(() => {
+        if (cloudFrontCookies) {
+            const cookieOptions = 'path=/; Secure; SameSite=None'
+            document.cookie = `CloudFront-Policy=${cloudFrontCookies['CloudFront-Policy']}; ${cookieOptions}`
+            document.cookie = `CloudFront-Signature=${cloudFrontCookies['CloudFront-Signature']}; ${cookieOptions}`
+            document.cookie = `CloudFront-Key-Pair-Id=${cloudFrontCookies['CloudFront-Key-Pair-Id']}; ${cookieOptions}`
+        }
+    }, [cloudFrontCookies])
+
+    // HLS 연결
     useEffect(() => {
         const video = videoRef.current
         if (!video) return
@@ -27,7 +43,6 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
                 hls.destroy()
             }
         } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            // Safari 지원 (기본 지원됨)
             video.src = src
         }
     }, [src])
