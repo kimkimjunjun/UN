@@ -5,7 +5,8 @@ import {
     subscribeCreator,
     unsubscribeCreator,
     likeCourse,
-    unlikeCourse
+    unlikeCourse,
+    getCourseUnitVideo
 } from '@/modules/Main/services/mainService.ts'
 
 // API 호출 함수를 별도로 분리
@@ -23,6 +24,11 @@ const likeCourseApi = async (courseId: number): Promise<void> => {
 
 const unlikeCourseApi = async (courseId: number): Promise<void> => {
     return unlikeCourse(courseId)
+}
+
+// getCourseUnitVideo API 호출 함수
+const fetchCourseUnitVideoApi = async (unitId: number) => {
+    return getCourseUnitVideo(unitId)
 }
 
 export const useLecturePage = () => {
@@ -71,12 +77,26 @@ export const useLecturePage = () => {
         }
     })
 
+    // unitId를 받아 비디오 데이터를 fetch하고 반환하는 함수 추가
+    const fetchUnitVideo = async (unitId: number) => {
+        // 쿼리 키는 unitId에 따라 고유하게 설정
+        const queryKey = ['urMain', 'units', unitId]
+
+        // queryClient.fetchQuery를 사용하여 데이터 fetch 또는 캐시된 데이터 반환
+        // 이 함수는 Promise를 반환하므로 await 사용 가능
+        return queryClient.fetchQuery({
+            queryKey,
+            queryFn: () => fetchCourseUnitVideoApi(unitId)
+        })
+    }
+
     return {
         courseId,
         courseDetail,
         subscribeCreator,
         unsubscribeCreator,
         likeCourse,
-        unlikeCourse
+        unlikeCourse,
+        fetchUnitVideo
     }
 }

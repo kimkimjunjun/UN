@@ -180,6 +180,11 @@ export const registerPreferCategories = async (subCategoryIds: number[]) => {
     return response.data
 }
 
+export const getCourseUnitVideo = async (unitId: number) => {
+    const response = await api.get(`/api/units/${unitId}`)
+    return response.data
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string

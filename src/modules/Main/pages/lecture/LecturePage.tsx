@@ -12,7 +12,7 @@ import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate } from 'react-router-dom'
-import { useScrollBottom } from '@/hooks/useScrollBottom'
+import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
 
 export const LecturePage = () => {
     const {
@@ -20,15 +20,16 @@ export const LecturePage = () => {
         subscribeCreator,
         unsubscribeCreator,
         likeCourse,
-        unlikeCourse
+        unlikeCourse,
+        fetchUnitVideo
     } = useLecturePage()
     const navigate = useNavigate()
-    const { isBottom, gapFromBottom } = useScrollBottom(298)
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
     const curriculumRef = useRef(null)
     const instructorRef = useRef(null)
     const [selectedCard, setSelectedCard] = useState<string>('')
+    const [prologueVideoSrc, setPrologueVideoSrc] = useState<string>('')
 
     const handleTabClick = (
         tabId: 'intro' | 'curriculum' | 'instructor',
@@ -77,12 +78,16 @@ export const LecturePage = () => {
     }
 
     useEffect(() => {
-        if (courseDetail) console.log('courseDetail :', courseDetail)
-    }, [courseDetail])
-
-    useEffect(() => {
-        console.log(isBottom, parseInt(`${gapFromBottom}`))
-    }, [isBottom, gapFromBottom])
+        if (courseDetail) {
+            const prologueEpisode = courseDetail.episodes?.filter(
+                (episode) => episode.isPrologue
+            )?.[0]
+            const unitId = prologueEpisode?.units[0]?.unitId
+            fetchUnitVideo(unitId).then((obj) => {
+                setPrologueVideoSrc(obj?.vodUrl)
+            })
+        }
+    }, [courseDetail, fetchUnitVideo])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -291,74 +296,90 @@ export const LecturePage = () => {
                         variant="title-s"
                         className="text-ur-gray-scale-900"
                     />
-                    {courseDetail.episodes.map((episode) => (
-                        <div key={`episode:${episode.episodeId}`}>
-                            {
-                                <div className="flex flex-col gap-[24px]">
-                                    <div className="flex flex-col">
-                                        <UrText
-                                            text={
-                                                episode.isPrologue
-                                                    ? '프롤로그'
-                                                    : `Episode ${episode.sequence}`
-                                            }
-                                            variant="title-xs"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        {episode.isPrologue ? (
-                                            ''
-                                        ) : (
+                    {courseDetail.episodes.map((episode, epIndex) => {
+                        return (
+                            <div key={`episode:${episode.episodeId}`}>
+                                {
+                                    <div className="flex flex-col gap-[24px]">
+                                        <div className="flex flex-col">
                                             <UrText
-                                                text={episode.name}
+                                                text={
+                                                    episode.isPrologue
+                                                        ? '프롤로그 미리보기'
+                                                        : `Episode ${episode.sequence}`
+                                                }
                                                 variant="title-xs"
                                                 className="text-ur-gray-scale-900"
                                             />
-                                        )}
-                                    </div>
-                                    <div className="flex flex-col gap-[16px]">
-                                        {episode.units.map((unit, index) => (
-                                            <div
-                                                key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
-                                                className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
-                                                    selectedCard ===
-                                                    `episode:${episode.episodeId}/unit:${unit.unitId}`
-                                                        ? 'bg-ur-primary-2 text-white'
-                                                        : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
-                                                }`}
-                                                onClick={() =>
-                                                    handleUnitClick(
-                                                        episode.episodeId,
-                                                        unit.unitId
-                                                    )
-                                                }
-                                            >
+                                            {episode.isPrologue ? (
                                                 <UrText
-                                                    text={`${index + 1}. ${unit.title}`}
-                                                    variant="body-l"
+                                                    text={`"${episode.units[0]?.title}"`}
+                                                    variant="title-xs"
+                                                    className="text-ur-gray-scale-900"
                                                 />
-                                                <div className="flex flex-row items-center gap-[12px]">
-                                                    <UrText
-                                                        text={`${secondsToTime(unit.runningTime)}`}
-                                                    />
-                                                    <div className="flex flex-col items-center justify-center">
-                                                        <IoPlayCircleOutline className="h-[24px] w-[24px]" />
-                                                        {unit.isPreview ? (
-                                                            <UrText
-                                                                text="미리보기"
-                                                                variant="body-m"
-                                                            />
-                                                        ) : (
-                                                            ''
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
+                                            ) : (
+                                                <UrText
+                                                    text={episode.name}
+                                                    variant="title-xs"
+                                                    className="text-ur-gray-scale-900"
+                                                />
+                                            )}
+                                        </div>
+                                        <div className="flex flex-col gap-[16px]">
+                                            {episode.isPrologue ? (
+                                                <UrHLSPlayer
+                                                    src={prologueVideoSrc}
+                                                />
+                                            ) : (
+                                                <>
+                                                    {episode.units.map(
+                                                        (unit, index) => (
+                                                            <div
+                                                                key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
+                                                                className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
+                                                                    selectedCard ===
+                                                                    `episode:${episode.episodeId}/unit:${unit.unitId}`
+                                                                        ? 'bg-ur-primary-2 text-white'
+                                                                        : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
+                                                                }`}
+                                                                onClick={() =>
+                                                                    handleUnitClick(
+                                                                        episode.episodeId,
+                                                                        unit.unitId
+                                                                    )
+                                                                }
+                                                            >
+                                                                <UrText
+                                                                    text={`${index + 1}. ${unit.title}`}
+                                                                    variant="body-l"
+                                                                />
+                                                                <div className="flex flex-row items-center gap-[12px]">
+                                                                    <UrText
+                                                                        text={`${secondsToTime(unit.runningTime)}`}
+                                                                    />
+                                                                    <div className="flex flex-col items-center justify-center">
+                                                                        <IoPlayCircleOutline className="h-[24px] w-[24px]" />
+                                                                        {unit.isPreview ? (
+                                                                            <UrText
+                                                                                text="미리보기"
+                                                                                variant="body-m"
+                                                                            />
+                                                                        ) : (
+                                                                            ''
+                                                                        )}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        )
+                                                    )}
+                                                </>
+                                            )}
+                                        </div>
                                     </div>
-                                </div>
-                            }
-                        </div>
-                    ))}
+                                }
+                            </div>
+                        )
+                    })}
                 </section>
 
                 {/* 강사 소개 섹션 */}
