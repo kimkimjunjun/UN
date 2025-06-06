@@ -38,8 +38,10 @@ export const useMypagePage = () => {
         if (!window.confirm('정말로 회원탈퇴 하시겠습니까?')) return false
         try {
             await signout()
+            return true
         } catch {
             alert('회원탈퇴에 실패했습니다.')
+            return false
         }
     }
 

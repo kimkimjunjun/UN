@@ -12,9 +12,24 @@ import {
 } from '@/modules/Main/pages/login/MainTosPanel.tsx'
 import { useAuthStore } from '@/store/authStore.ts'
 import { useNavigate } from 'react-router-dom'
+import { MainPreferencePanel } from './MainPreferencePanel'
+import { MainSubCategoryPanel } from './MainSubCategoryPanel'
+import api from '@/lib/api'
+import { registerPreferCategories } from '../../services/mainService'
 
 export const MainLoginPage = () => {
-    const [currPanel, setCurrPanel] = useState<'LOGIN' | 'TOS'>('LOGIN')
+    const [currPanel, setCurrPanel] = useState<
+        'LOGIN' | 'TOS' | 'PREFERENCE' | 'SUB'
+    >('LOGIN')
+    const [currTos, setCurrTos] = useState<TosAgreements>({
+        isServiceTosAccepted: false,
+        isPersonalInfoAccepted: false,
+        isOver14: false,
+        isNotifyAccepted: false
+    })
+    const [selectedMainCategoryIds, setSelectedMainCategoryIds] = useState<
+        number[]
+    >([])
     const loginMethod = useRef<'KAKAO' | 'Google' | 'APPLE' | undefined>(
         undefined
     )
@@ -78,35 +93,58 @@ export const MainLoginPage = () => {
         alert('Register noop')
     }, [])
 
-    const handleTosAccepted = useCallback(
-        async (tos: TosAgreements) => {
+    const handleTos = useCallback(async (tos: TosAgreements) => {
+        setCurrTos(tos)
+        setCurrPanel('PREFERENCE')
+    }, [])
+
+    const handlePreference = useCallback(
+        async (selectedCategoryIds: number[]) => {
+            setSelectedMainCategoryIds(selectedCategoryIds)
+            setCurrPanel('SUB')
+        },
+        []
+    )
+
+    const handleSub = useCallback(
+        async (selectedSubCategoryIds: number[]) => {
+            console.log(selectedSubCategoryIds)
             if (!loginMethod.current || !idToken.current) return
             const response = await signupRequest(
                 loginMethod.current,
                 idToken.current,
                 'deviceId',
-                tos
+                currTos
             )
             if (!response) return
             authStoreLogin(response.accessToken, response.refreshToken)
+            registerPreferCategories(selectedMainCategoryIds)
             handleLoginSuccess()
         },
-        [authStoreLogin, handleLoginSuccess]
+        [authStoreLogin, currTos, handleLoginSuccess, selectedMainCategoryIds]
     )
 
     return (
         <div
             className={`flex h-full flex-1 flex-col items-center justify-center`}
         >
-            {currPanel === 'LOGIN' ? (
+            {currPanel === 'LOGIN' && (
                 <MainLoginPanel
                     onKakaoClick={handleKakaoClick}
                     onGoogleClick={handleGoogleClick}
                     onAppleClick={handleAppleClick}
                     onRegisterClick={handleRegisterClick}
                 />
-            ) : (
-                <MainTosPanel onAccepted={handleTosAccepted} />
+            )}
+            {currPanel === 'TOS' && <MainTosPanel onAccepted={handleTos} />}
+            {currPanel === 'PREFERENCE' && (
+                <MainPreferencePanel handleNextClick={handlePreference} />
+            )}
+            {currPanel === 'SUB' && (
+                <MainSubCategoryPanel
+                    selectedMainCategoryIds={selectedMainCategoryIds}
+                    handleNextClick={handleSub}
+                />
             )}
         </div>
     )

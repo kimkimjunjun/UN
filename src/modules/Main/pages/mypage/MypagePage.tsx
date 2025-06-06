@@ -33,6 +33,7 @@ export const MypagePage = () => {
     const onSignout = async () => {
         const isOk = await signoutApi()
         if (!isOk) return
+        logoutApi()
         logout()
     }
 

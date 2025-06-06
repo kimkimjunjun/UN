@@ -173,6 +173,13 @@ export const modifyNickname = async (nickname: string) => {
     return response.data
 }
 
+export const registerPreferCategories = async (subCategoryIds: number[]) => {
+    const response = await api.post(`/api/members/preference`, {
+        subCategories: subCategoryIds
+    })
+    return response.data
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string
