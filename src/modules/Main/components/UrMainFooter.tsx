@@ -33,7 +33,17 @@ export const UrMainFooter = ({
                     <div
                         className={`text-ur-gray-scale-600 flex flex-row items-center gap-[24px]`}
                     >
-                        <UrText variant={'title-xs'} text={'이용 약관'} />
+                        <div
+                            className="cursor-pointer"
+                            onClick={() =>
+                                window.open(
+                                    'https://amused-cell-b5b.notion.site/1a3c2c93536980b7818cfcddb0b27570?source=copy_link',
+                                    '_blank'
+                                )
+                            }
+                        >
+                            <UrText variant={'title-xs'} text={'이용 약관'} />
+                        </div>
                         <UrText
                             variant={'title-xs'}
                             text={'제휴 및 대외 협력'}
