@@ -201,7 +201,7 @@ export const MypagePage = () => {
                     </div>
                 </div>
             </div>
-            <div className={`flex flex-row flex-wrap gap-x-[40px] gap-y-[8px]`}>
+            <div className={`flex flex-row flex-wrap gap-x-[24px] gap-y-[8px]`}>
                 <UrMessageBanner
                     className={'flex-1'}
                     image={
