@@ -1,13 +1,33 @@
 import { useMainHomePage } from '@/modules/Main/pages/home/hooks/useMainHomePage.ts'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, useEffect } from 'react'
 import { UrCoursesSection } from '@/modules/Main/pages/home/sections/UrCoursesSection.tsx'
 import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
 import Banner1Image from '@/assets/images/main/banner_1.svg'
 import Banner2Image from '@/assets/images/main/banner_2.svg'
 import { UrCourseCategoriesFilterBar } from '@/modules/Main/components/UrCourseCategoriesFilterBar.tsx'
+import UrPopupModal from '@/components/unretired/UrPopupModal.tsx'
+import { useAuthStore } from '@/store/authStore.ts'
+import { UrText } from '@/components/unretired/UrText'
+import { useLocation } from 'react-router-dom'
 
 export const MainHomePage = () => {
     const { courses, categories } = useMainHomePage()
+    const [showWelcomeModal, setShowWelcomeModal] = useState(false)
+    const setFirstLogin = useAuthStore((state) => state.setFirstLogin)
+    const location = useLocation()
+
+    useEffect(() => {
+        const isFirstLoginFromLocation = location.state?.isFirstLogin
+        if (isFirstLoginFromLocation) {
+            setShowWelcomeModal(true)
+            setFirstLogin(true)
+        }
+    }, [location.state, setFirstLogin])
+
+    const handleWelcomeModalClose = () => {
+        setShowWelcomeModal(false)
+        setFirstLogin(false)
+    }
 
     //TODO: Temp dev because recommended and popular are empty from server
     const recommendedCourses = courses
@@ -31,6 +51,23 @@ export const MainHomePage = () => {
 
     return (
         <div className="h-full w-full">
+            <UrPopupModal
+                open={showWelcomeModal}
+                onOpenChange={setShowWelcomeModal}
+                title="첫 가입을 축하합니다!"
+                confirmText="확인"
+                onConfirm={handleWelcomeModalClose}
+            >
+                <div className="flex h-[72px] w-full items-center justify-center">
+                    <UrText
+                        text={
+                            '첫 가입 고객을 위한\n1회 무료 수강 쿠폰이 발급되었습니다.\n지금 바로 확인해 보세요! 🎁✨'
+                        }
+                        variant="body-l"
+                        className="text-ur-gray-scale-900 text-center whitespace-pre-wrap"
+                    />
+                </div>
+            </UrPopupModal>
             <div
                 className={`mobile:pt-[24px] tablet:pt-[40px] m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pb-[80px]`}
             >

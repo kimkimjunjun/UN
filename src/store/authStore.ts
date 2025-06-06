@@ -1,12 +1,15 @@
 // src/store/authStore.ts
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
-interface AuthState {
+type AuthState = {
     accessToken: string | null
     refreshToken: string | null
+    isFirstLogin: boolean
     isLoggedIn: boolean
     login: (accessToken: string, refreshToken: string) => void
     logout: () => void
+    setFirstLogin: (isFirst: boolean) => void
 }
 
 const getInitialState = () => {
@@ -15,21 +18,40 @@ const getInitialState = () => {
     return {
         accessToken,
         refreshToken,
+        isFirstLogin: true,
         isLoggedIn: !!accessToken
     }
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-    ...getInitialState(),
-    login: (accessToken, refreshToken) => {
-        localStorage.setItem('accessToken', accessToken)
-        localStorage.setItem('urMainAccessToken', accessToken)
-        localStorage.setItem('urMainRefreshToken', refreshToken)
-        set({ accessToken, refreshToken, isLoggedIn: true })
-    },
-    logout: () => {
-        localStorage.removeItem('urMainAccessToken')
-        localStorage.removeItem('urMainRefreshToken')
-        set({ accessToken: null, refreshToken: null, isLoggedIn: false })
-    }
-}))
+export const useAuthStore = create<AuthState>()(
+    persist(
+        (set) => ({
+            ...getInitialState(),
+            login: (accessToken, refreshToken) => {
+                localStorage.setItem('accessToken', accessToken)
+                localStorage.setItem('urMainAccessToken', accessToken)
+                localStorage.setItem('urMainRefreshToken', refreshToken)
+                set({
+                    accessToken,
+                    refreshToken,
+                    isFirstLogin: false,
+                    isLoggedIn: true
+                })
+            },
+            logout: () => {
+                localStorage.removeItem('urMainAccessToken')
+                localStorage.removeItem('urMainRefreshToken')
+                set({
+                    accessToken: null,
+                    refreshToken: null,
+                    isFirstLogin: true,
+                    isLoggedIn: false
+                })
+            },
+            setFirstLogin: (isFirst) => set({ isFirstLogin: isFirst })
+        }),
+        {
+            name: 'auth-storage'
+        }
+    )
+)

@@ -5,10 +5,11 @@ import { twMerge } from 'tailwind-merge'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { IoIosMenu } from 'react-icons/io'
 import { useNavigate } from 'react-router-dom'
+import { UrCategoryMenuBar } from '@/modules/Main/components/UrCategoryMenuBar.tsx'
 
 type UrMainHeaderProps = {
     className?: string
@@ -26,10 +27,21 @@ export const UrMainHeader = ({
     const navigate = useNavigate()
     const breakpoint = useBreakpoint()
     const { width: windowWidth } = useWindowDimensions()
-    const homeNavItem = navItems.find((item) => item.id === 'home')
     const navItemsToShow = useMemo(() => {
         return navItems.filter((item) => item.id !== 'home')
     }, [navItems])
+
+    const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
+
+    const handleCategoryMouseEnter = () => {
+        // console.log(true)
+        setIsCategoryMenuOpen(true)
+    }
+
+    const handleCategoryMouseLeave = () => {
+        // console.log(false)
+        setIsCategoryMenuOpen(false)
+    }
 
     return (
         <div
@@ -68,6 +80,17 @@ export const UrMainHeader = ({
                                     />
                                 </button>
                             ))}
+                            <div
+                                className="relative"
+                                onMouseEnter={handleCategoryMouseEnter}
+                                onMouseLeave={handleCategoryMouseLeave}
+                            >
+                                <UrText
+                                    text={'카테고리'}
+                                    variant={'title-s'}
+                                    className="cursor-pointer"
+                                />
+                            </div>
                         </div>
                     )}
                 </div>
@@ -89,6 +112,7 @@ export const UrMainHeader = ({
                     </div>
                 )}
             </div>
+            {isCategoryMenuOpen && <UrCategoryMenuBar />}
         </div>
     )
 }

@@ -14,7 +14,6 @@ import { useAuthStore } from '@/store/authStore.ts'
 import { useNavigate } from 'react-router-dom'
 import { MainPreferencePanel } from './MainPreferencePanel'
 import { MainSubCategoryPanel } from './MainSubCategoryPanel'
-import api from '@/lib/api'
 import { registerPreferCategories } from '../../services/mainService'
 
 export const MainLoginPage = () => {
@@ -37,9 +36,12 @@ export const MainLoginPage = () => {
     const authStoreLogin = useAuthStore((state) => state.login)
     const navigate = useNavigate()
 
-    const handleLoginSuccess = useCallback(() => {
-        navigate('/main')
-    }, [navigate])
+    const handleLoginSuccess = useCallback(
+        (isFirstLogin: boolean) => {
+            navigate('/main', { state: { isFirstLogin } })
+        },
+        [navigate]
+    )
 
     const handleKakaoClick = useCallback(async () => {
         const kakaoIdToken = await kakaoLogin()
@@ -54,7 +56,7 @@ export const MainLoginPage = () => {
         const response = await loginRequest('KAKAO', kakaoIdToken, 'deviceId')
         if (!response) return
         authStoreLogin(response.accessToken, response.refreshToken)
-        handleLoginSuccess()
+        handleLoginSuccess(false)
     }, [authStoreLogin, handleLoginSuccess])
 
     const handleGoogleClick = useCallback(async () => {
@@ -70,7 +72,7 @@ export const MainLoginPage = () => {
         const response = await loginRequest('Google', googleIdToken, 'deviceId')
         if (!response) return
         authStoreLogin(response.accessToken, response.refreshToken)
-        handleLoginSuccess()
+        handleLoginSuccess(false)
     }, [authStoreLogin, handleLoginSuccess])
 
     const handleAppleClick = useCallback(async () => {
@@ -86,7 +88,7 @@ export const MainLoginPage = () => {
         const response = await loginRequest('APPLE', appleIdToken, 'deviceId')
         if (!response) return
         authStoreLogin(response.accessToken, response.refreshToken)
-        handleLoginSuccess()
+        handleLoginSuccess(false)
     }, [authStoreLogin, handleLoginSuccess])
 
     const handleRegisterClick = useCallback(() => {
@@ -119,7 +121,7 @@ export const MainLoginPage = () => {
             if (!response) return
             authStoreLogin(response.accessToken, response.refreshToken)
             registerPreferCategories(selectedMainCategoryIds)
-            handleLoginSuccess()
+            handleLoginSuccess(true)
         },
         [authStoreLogin, currTos, handleLoginSuccess, selectedMainCategoryIds]
     )

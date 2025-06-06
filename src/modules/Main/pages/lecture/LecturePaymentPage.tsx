@@ -156,7 +156,7 @@ export const LecturePaymentPage = () => {
                                 <img
                                     src={KakaopayImg}
                                     alt="카카오페이 이미지"
-                                    className="h-full w-full px-[50px] py-[0px]"
+                                    className="h-full w-full"
                                 />
                             </div>
                             <div
@@ -171,7 +171,7 @@ export const LecturePaymentPage = () => {
                                 <img
                                     src={TosspayImg}
                                     alt="토스페이 이미지"
-                                    className="h-full w-full px-[50px] py-[0px]"
+                                    className="h-full w-full"
                                 />
                             </div>
                         </div>
