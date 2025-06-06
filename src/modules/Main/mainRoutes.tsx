@@ -36,7 +36,7 @@ export const mainRoutes = (
         <Route
             path={'/main/lecture/:courseId'}
             element={
-                <MainLayout isFooterFixed={true}>
+                <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <LecturePage />
                     </MainProtectedRoute>

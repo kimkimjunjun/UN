@@ -1,7 +1,6 @@
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import Logo from '@/assets/images/main/logo_ver2.png'
-import { UrButton } from '@/components/unretired/UrButton'
 
 type UrMainFooterProps = {
     className?: string
@@ -15,7 +14,7 @@ export const UrMainFooter = ({
     return (
         <div
             className={twMerge(
-                'text-ur-gray-scale-600 border-ur-gray-scale-300 flex h-[260px] w-full flex-col items-center border-t-[2px] bg-white pt-[40px]',
+                'text-ur-gray-scale-600 border-ur-gray-scale-300 mx-auto flex h-[284px] w-full flex-col items-center border-t-[2px] bg-white py-[40px]',
                 isFooterFixed ? 'fixed bottom-0' : '',
                 className
             )}

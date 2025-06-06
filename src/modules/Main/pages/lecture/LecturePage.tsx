@@ -12,6 +12,7 @@ import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate } from 'react-router-dom'
+import { useScrollBottom } from '@/hooks/useScrollBottom'
 
 export const LecturePage = () => {
     const {
@@ -22,6 +23,7 @@ export const LecturePage = () => {
         unlikeCourse
     } = useLecturePage()
     const navigate = useNavigate()
+    const { isBottom, gapFromBottom } = useScrollBottom(298)
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
     const curriculumRef = useRef(null)
@@ -77,6 +79,10 @@ export const LecturePage = () => {
     useEffect(() => {
         if (courseDetail) console.log('courseDetail :', courseDetail)
     }, [courseDetail])
+
+    useEffect(() => {
+        console.log(isBottom, parseInt(`${gapFromBottom}`))
+    }, [isBottom, gapFromBottom])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -443,7 +449,12 @@ export const LecturePage = () => {
                     </div>
                 </section>
                 {/* 구매하기 버튼 */}
-                <div className="bg-ur-gray-scale-100 fixed bottom-[272px] z-50 flex w-[980px] flex-row justify-between rounded-[12px] p-[16px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.08)]">
+                <div
+                    className={twMerge(
+                        'bg-ur-gray-scale-100 z-50 flex w-[980px] flex-row justify-between rounded-[12px] p-[16px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.08)]',
+                        'fixed bottom-[8px]'
+                    )}
+                >
                     <div className="flex w-[35px] flex-col items-center justify-center">
                         <div>
                             {courseDetail?.isLike ? (
@@ -479,7 +490,7 @@ export const LecturePage = () => {
                 </div>
             </div>
             {/* Footer 높이만큼 여백 추가 */}
-            <div className="h-[298px]" />
+            <div className="h-[30px]" />
         </div>
     )
 }
