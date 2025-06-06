@@ -10,6 +10,7 @@ import MypageBanner1Image from '@/assets/images/mypage_banner_1.svg'
 import MypageBanner2Image from '@/assets/images/mypage_banner_2.svg'
 import { useAuthStore } from '@/store/authStore'
 import { useNavigate } from 'react-router-dom'
+import { UrTooltip } from '@/components/unretired/UrTooltip'
 
 export const MypagePage = () => {
     const navigate = useNavigate()
@@ -140,7 +141,49 @@ export const MypagePage = () => {
                                         className="text-ur-gray-scale-500"
                                     />
                                 </div>
-                                <UrIcon name="info_icon" size={24} />
+                                {/* Info icon with tooltip */}
+                                <UrTooltip
+                                    content={
+                                        <div className="flex flex-col gap-[12px]">
+                                            <div className="flex flex-col gap-[8px]">
+                                                <UrText
+                                                    text="학습등급이란?"
+                                                    variant="title-xs"
+                                                    className="text-ur-gray-scale-900 h-[24px] w-[228px]"
+                                                />
+                                                <UrText
+                                                    text="학습 등급은 내가 획득한 EXP 점수에 따라 결정되는 나의 학습 단계예요."
+                                                    variant="body-m"
+                                                    className="text-ur-gray-scale-600 whitespace-pre-wrap"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <UrText
+                                                    text="입문자 (0~99 EXP)"
+                                                    variant="body-m"
+                                                />
+                                                <UrText
+                                                    text="초급자 (100~249 EXP)"
+                                                    variant="body-m"
+                                                />
+                                                <UrText
+                                                    text="중급자 (250~499 EXP)"
+                                                    variant="body-m"
+                                                />
+                                                <UrText
+                                                    text="고수 (500~999 EXP)"
+                                                    variant="body-m"
+                                                />
+                                                <UrText
+                                                    text="전문가 (1000 EXP 이상)"
+                                                    variant="body-m"
+                                                />
+                                            </div>
+                                        </div>
+                                    }
+                                >
+                                    <UrIcon name="info_icon" size={24} />
+                                </UrTooltip>
                             </div>
                         </div>
                         <UrButton

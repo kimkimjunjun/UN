@@ -24,6 +24,7 @@ export type UrSvgIconName =
     | 'next_icon'
     | 'prev_icon'
     | 'photo_icon'
+    | 'close_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons
