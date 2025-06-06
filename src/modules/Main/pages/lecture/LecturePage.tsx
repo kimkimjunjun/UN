@@ -271,7 +271,7 @@ export const LecturePage = () => {
                                         className="flex items-start"
                                     >
                                         <UrText
-                                            text={'•' + item}
+                                            text={'• ' + item}
                                             className="text-ur-gray-scale-900"
                                             variant="body-l"
                                         />
@@ -316,7 +316,7 @@ export const LecturePage = () => {
                                         )}
                                     </div>
                                     <div className="flex flex-col gap-[16px]">
-                                        {episode.units.map((unit) => (
+                                        {episode.units.map((unit, index) => (
                                             <div
                                                 key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
                                                 className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
@@ -333,7 +333,7 @@ export const LecturePage = () => {
                                                 }
                                             >
                                                 <UrText
-                                                    text={unit.title}
+                                                    text={`${index + 1}. ${unit.title}`}
                                                     variant="body-l"
                                                 />
                                                 <div className="flex flex-row items-center gap-[12px]">
@@ -419,7 +419,7 @@ export const LecturePage = () => {
                                         key={`desc-${index}`}
                                     >
                                         <UrText
-                                            text={desc.title}
+                                            text={`${index === 0 ? '🏃‍♂️ ' : index === 1 ? '👍 ' : ''}${desc.title}`}
                                             variant="title-xs"
                                             className="text-ur-gray-scale-900"
                                         />
@@ -435,7 +435,7 @@ export const LecturePage = () => {
                                                         className="flex items-start"
                                                     >
                                                         <UrText
-                                                            text={'•' + item}
+                                                            text={'• ' + item}
                                                             className="text-ur-gray-scale-900"
                                                             variant="body-l"
                                                         />

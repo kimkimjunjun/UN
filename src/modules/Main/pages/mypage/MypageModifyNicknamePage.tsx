@@ -56,15 +56,22 @@ export const MypageModifyNicknamePage = () => {
                         <UrIcon name="photo_icon" />
                     </div>
                 </div>
-                <UrTextField
-                    label="닉네임"
-                    labelVariant="body-m"
-                    labelStyle="text-ur-gray-scale-900"
-                    value={nickname}
-                    onChange={setNickname}
-                    className="max-w-[343px]"
-                    placeholder="닉네임을 입력해주세요"
-                />
+                <div>
+                    <UrTextField
+                        label="닉네임"
+                        labelVariant="body-m"
+                        labelStyle="text-ur-gray-scale-900"
+                        value={nickname}
+                        onChange={setNickname}
+                        className="max-w-[343px]"
+                        placeholder="닉네임을 입력해주세요"
+                    />
+                    <UrText
+                        text="닉네임은 공백 없이 한글, 영문, 숫자 포함 10자만 입력해 주세요."
+                        variant="body-m"
+                        className="text-ur-gray-scale-600"
+                    />
+                </div>
             </div>
             <UrButton
                 textVariant="title-xs"
