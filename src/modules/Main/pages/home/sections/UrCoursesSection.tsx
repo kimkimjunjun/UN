@@ -34,7 +34,11 @@ export const UrCoursesSection = ({
                 <div
                     className={`flex h-[300px] w-full flex-col items-center justify-center`}
                 >
-                    <UrText text={'열심히 콘텐츠를 만들어 가고 있어요!'} />
+                    <UrText
+                        text={
+                            '좋은 콘텐츠는 시간과 정성으로 빚어집니다. 곧 만나요 🌱'
+                        }
+                    />
                 </div>
             )}
         </div>
