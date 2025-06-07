@@ -8,6 +8,7 @@ import {
     unlikeCourse,
     getCourseUnitVideo
 } from '@/modules/Main/services/mainService.ts'
+import { useCallback } from 'react'
 
 // API 호출 함수를 별도로 분리
 const subscribeCreatorApi = async (creatorId: number): Promise<void> => {
@@ -77,18 +78,16 @@ export const useLecturePage = () => {
         }
     })
 
-    // unitId를 받아 비디오 데이터를 fetch하고 반환하는 함수 추가
-    const fetchUnitVideo = async (unitId: number) => {
-        // 쿼리 키는 unitId에 따라 고유하게 설정
-        const queryKey = ['urMain', 'units', unitId]
-
-        // queryClient.fetchQuery를 사용하여 데이터 fetch 또는 캐시된 데이터 반환
-        // 이 함수는 Promise를 반환하므로 await 사용 가능
-        return queryClient.fetchQuery({
-            queryKey,
-            queryFn: () => fetchCourseUnitVideoApi(unitId)
-        })
-    }
+    const fetchUnitVideo = useCallback(
+        async (unitId: number) => {
+            return queryClient.fetchQuery({
+                queryKey: ['urMain', 'units', unitId],
+                queryFn: () => fetchCourseUnitVideoApi(unitId),
+                staleTime: 1000 * 60 * 10
+            })
+        },
+        [queryClient]
+    )
 
     return {
         courseId,

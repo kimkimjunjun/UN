@@ -11,7 +11,7 @@ interface UrHLSPlayerProps {
 
 const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
     src,
-    autoPlay = true,
+    autoPlay = false,
     controls = true,
     cloudFrontCookies
 }) => {

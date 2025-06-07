@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
 import { UrImageCarousel } from '../../components/UrImageCarousel'
 import { UrChip } from '@/components/unretired/UrChip'
@@ -32,7 +32,6 @@ export const LecturePage = () => {
     const [selectedCard, setSelectedCard] = useState<string>('')
     const [prologueVideoData, setPrologueVideoData] =
         useState<CourseUnitVideoData>()
-    const [isLoading, setIsLoading] = useState(false)
 
     const handleTabClick = (
         tabId: 'intro' | 'curriculum' | 'instructor',
@@ -80,27 +79,24 @@ export const LecturePage = () => {
         }
     }
 
-    const handleFetchUnitVideo = useCallback(async () => {
-        try {
-            setIsLoading(true)
-            if (courseDetail) {
-                const prologueEpisode = courseDetail.episodes?.filter(
-                    (episode) => episode.isPrologue
-                )?.[0]
-                const unitId = prologueEpisode?.units[0]?.unitId
-                const obj = await fetchUnitVideo(unitId)
-                setPrologueVideoData(obj)
-            }
-        } catch (err) {
-            console.error('Failed to fetch unit video:', err)
-        } finally {
-            setIsLoading(false)
-        }
-    }, [courseDetail, fetchUnitVideo])
+    const prologueUnitId = useMemo(() => {
+        return courseDetail?.episodes?.find((e) => e.isPrologue)?.units?.[0]
+            ?.unitId
+    }, [courseDetail])
+
+    const prevIdRef = useRef<number | null>(null)
 
     useEffect(() => {
-        handleFetchUnitVideo()
-    }, [handleFetchUnitVideo])
+        if (!prologueUnitId || prevIdRef.current === prologueUnitId) return
+        prevIdRef.current = prologueUnitId
+
+        const load = async () => {
+            const data = await fetchUnitVideo(prologueUnitId)
+            setPrologueVideoData(data)
+        }
+
+        load()
+    }, [prologueUnitId])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
