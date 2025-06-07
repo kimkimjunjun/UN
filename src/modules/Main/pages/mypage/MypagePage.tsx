@@ -295,7 +295,12 @@ export const MypagePage = () => {
                 </div>
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
-                    onClick={() => {}}
+                    onClick={() =>
+                        window.open(
+                            'https://amused-cell-b5b.notion.site/1a3c2c93536980b7818cfcddb0b27570?source=copy_link',
+                            '_blank'
+                        )
+                    }
                 >
                     <UrText
                         text="이용약관"
@@ -304,7 +309,7 @@ export const MypagePage = () => {
                     />
                     <UrIcon name="next_icon" />
                 </div>
-                <div
+                {/* <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
                     onClick={() => {}}
                 >
@@ -314,7 +319,7 @@ export const MypagePage = () => {
                         className="text-ur-gray-scale-900"
                     />
                     <UrIcon name="next_icon" />
-                </div>
+                </div> */}
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
                     onClick={onLogout}
