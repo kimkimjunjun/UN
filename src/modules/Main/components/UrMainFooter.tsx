@@ -56,10 +56,7 @@ export const UrMainFooter = ({
             >
                 <div className={`flex flex-col gap-[8px]`}>
                     <div className={`flex flex-row gap-[16px]`}>
-                        <UrText
-                            variant={'body-m'}
-                            text={`주식회사 Un:Retired`}
-                        />
+                        <UrText variant={'body-m'} text={`Un:Retired`} />
                         <UrText variant={'body-m'} text={`대표 정인후`} />
                         <UrText
                             variant={'body-m'}
