@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
 import { UrImageCarousel } from '../../components/UrImageCarousel'
 import { UrChip } from '@/components/unretired/UrChip'
@@ -80,7 +80,7 @@ export const LecturePage = () => {
         }
     }
 
-    const handleFetchUnitVideo = async () => {
+    const handleFetchUnitVideo = useCallback(async () => {
         try {
             setIsLoading(true)
             if (courseDetail) {
@@ -96,7 +96,7 @@ export const LecturePage = () => {
         } finally {
             setIsLoading(false)
         }
-    }
+    }, [courseDetail, fetchUnitVideo])
 
     useEffect(() => {
         handleFetchUnitVideo()
