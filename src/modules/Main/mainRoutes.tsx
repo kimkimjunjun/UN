@@ -1,4 +1,4 @@
-import { Route, Navigate } from 'react-router-dom'
+import { Route } from 'react-router-dom'
 import { MainLoginPage } from '@/modules/Main/pages/login/MainLoginPage.tsx'
 import { MainLayout } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MainProtectedRoute } from '@/components/common/MainProtectedRoute.tsx'
@@ -7,6 +7,7 @@ import { MainHomePage } from '@/modules/Main/pages/home/MainHomePage.tsx'
 import { MypagePage } from './pages/mypage/MypagePage'
 import { MypageModifyNicknamePage } from './pages/mypage/MypageModifyNicknamePage'
 import { MypageMyCouponPage } from './pages/mypage/MypageMyCouponPage'
+import { PaymentHistoryPage } from './pages/mypage/PaymentHistoryPage'
 import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
 
 const NotFoundPage = () => {
@@ -79,6 +80,16 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <MypageMyCouponPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/mypage/payment-history'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <PaymentHistoryPage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

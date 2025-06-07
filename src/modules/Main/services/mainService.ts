@@ -85,11 +85,14 @@ export type HLSSignedCookies = {
     'CloudFront-Key-Pair-Id': string
 }
 
-// 가공된 최종 반환 타입
-export type CourseUnitVideoData = {
+export type HLSVideoData = {
     unitId: number
     unitName: string
     vodUrl: string
+}
+// 가공된 최종 반환 타입
+export type CourseUnitVideoData = {
+    data: HLSVideoData
     cloudFrontCookies?: HLSSignedCookies
 }
 
@@ -204,7 +207,15 @@ export const getCourseUnitVideo = async (
     })
 
     const data = response.data
-    return data
+    const cloudFrontCookies = data.signedCookie
+        ? {
+              'CloudFront-Policy': data.signedCookie.policy,
+              'CloudFront-Signature': data.signedCookie.signature,
+              'CloudFront-Key-Pair-Id': data.signedCookie.keyPairId
+          }
+        : undefined
+
+    return { data, cloudFrontCookies }
 }
 
 // TODO: Temp dev

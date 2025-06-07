@@ -273,7 +273,7 @@ export const MypagePage = () => {
             <div className="flex w-full flex-col">
                 <div
                     className="flex w-full cursor-pointer flex-row items-center justify-between p-[16px]"
-                    onClick={() => {}}
+                    onClick={() => navigate('/main/mypage/payment-history')}
                 >
                     <UrText
                         text="결제 내역"

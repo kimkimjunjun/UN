@@ -18,7 +18,7 @@ export const UrCategoryMenuBar = () => {
     const { categories } = useMainHomePage()
 
     if (!categories) {
-        return <>카테고리가 없습니다.</>
+        return <>카테고리를 불러오지 못했습니다.</>
     }
 
     return (

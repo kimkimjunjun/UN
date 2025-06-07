@@ -1,15 +1,12 @@
 import React, { useEffect, useRef } from 'react'
 import Hls from 'hls.js'
+import { HLSSignedCookies } from '@/modules/Main/services/mainService'
 
 interface UrHLSPlayerProps {
     src: string
     autoPlay?: boolean
     controls?: boolean
-    cloudFrontCookies?: {
-        'CloudFront-Policy': string
-        'CloudFront-Signature': string
-        'CloudFront-Key-Pair-Id': string
-    }
+    cloudFrontCookies?: HLSSignedCookies
 }
 
 const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
@@ -22,7 +19,8 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
 
     useEffect(() => {
         if (cloudFrontCookies) {
-            const cookieOptions = 'path=/; Secure; SameSite=None'
+            const cookieOptions =
+                'path=/; domain=.unretired.co.kr; Secure; SameSite=None'
             document.cookie = `CloudFront-Policy=${cloudFrontCookies['CloudFront-Policy']}; ${cookieOptions}`
             document.cookie = `CloudFront-Signature=${cloudFrontCookies['CloudFront-Signature']}; ${cookieOptions}`
             document.cookie = `CloudFront-Key-Pair-Id=${cloudFrontCookies['CloudFront-Key-Pair-Id']}; ${cookieOptions}`
@@ -35,7 +33,11 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
         if (!video) return
 
         if (Hls.isSupported()) {
-            const hls = new Hls()
+            const hls = new Hls({
+                xhrSetup: function (xhr) {
+                    xhr.withCredentials = true
+                }
+            })
             hls.loadSource(src)
             hls.attachMedia(video)
 

@@ -13,6 +13,7 @@ import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate } from 'react-router-dom'
 import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
+import { CourseUnitVideoData } from '../../services/mainService'
 
 export const LecturePage = () => {
     const {
@@ -29,7 +30,9 @@ export const LecturePage = () => {
     const curriculumRef = useRef(null)
     const instructorRef = useRef(null)
     const [selectedCard, setSelectedCard] = useState<string>('')
-    const [prologueVideoSrc, setPrologueVideoSrc] = useState<string>('')
+    const [prologueVideoData, setPrologueVideoData] =
+        useState<CourseUnitVideoData>()
+    const [isLoading, setIsLoading] = useState(false)
 
     const handleTabClick = (
         tabId: 'intro' | 'curriculum' | 'instructor',
@@ -77,17 +80,27 @@ export const LecturePage = () => {
         }
     }
 
-    useEffect(() => {
-        if (courseDetail) {
-            const prologueEpisode = courseDetail.episodes?.filter(
-                (episode) => episode.isPrologue
-            )?.[0]
-            const unitId = prologueEpisode?.units[0]?.unitId
-            fetchUnitVideo(unitId).then((obj) => {
-                setPrologueVideoSrc(obj?.vodUrl)
-            })
+    const handleFetchUnitVideo = async () => {
+        try {
+            setIsLoading(true)
+            if (courseDetail) {
+                const prologueEpisode = courseDetail.episodes?.filter(
+                    (episode) => episode.isPrologue
+                )?.[0]
+                const unitId = prologueEpisode?.units[0]?.unitId
+                const obj = await fetchUnitVideo(unitId)
+                setPrologueVideoData(obj)
+            }
+        } catch (err) {
+            console.error('Failed to fetch unit video:', err)
+        } finally {
+            setIsLoading(false)
         }
-    }, [courseDetail, fetchUnitVideo])
+    }
+
+    useEffect(() => {
+        handleFetchUnitVideo()
+    }, [handleFetchUnitVideo])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -289,7 +302,7 @@ export const LecturePage = () => {
                 {/* 커리큘럼 섹션 */}
                 <section
                     ref={curriculumRef}
-                    className="flex flex-col gap-[24px]"
+                    className="border-ur-gray-scale-300 flex flex-col gap-[24px] border-x-0 border-y-[1.5px]"
                 >
                     <UrText
                         text={`커리큘럼`}
@@ -328,7 +341,13 @@ export const LecturePage = () => {
                                         <div className="flex flex-col gap-[16px]">
                                             {episode.isPrologue ? (
                                                 <UrHLSPlayer
-                                                    src={prologueVideoSrc}
+                                                    src={
+                                                        prologueVideoData?.data
+                                                            ?.vodUrl || ''
+                                                    }
+                                                    cloudFrontCookies={
+                                                        prologueVideoData?.cloudFrontCookies
+                                                    }
                                                 />
                                             ) : (
                                                 <>
