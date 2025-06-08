@@ -162,7 +162,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${courseDetail?.price} 원`}
+                                    text={`${courseDetail?.price || 5000} 원`}
                                     variant="body-l"
                                     className="text-ur-gray-scale-900"
                                 />
@@ -187,7 +187,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${formatCurrency(32000)} 원`}
+                                    text={`${formatCurrency(5000)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
                                 />
