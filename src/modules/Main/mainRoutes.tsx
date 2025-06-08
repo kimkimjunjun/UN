@@ -9,6 +9,9 @@ import { MypageModifyNicknamePage } from './pages/mypage/MypageModifyNicknamePag
 import { MypageMyCouponPage } from './pages/mypage/MypageMyCouponPage'
 import { PaymentHistoryPage } from './pages/mypage/PaymentHistoryPage'
 import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
+import { LecturePaymentBillingPage } from './pages/lecture/LecturePaymentBillingPage'
+import { LecturePaymentSuccessPage } from './pages/lecture/LecturePaymentSuccessPage'
+import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
 
 const NotFoundPage = () => {
     return (
@@ -50,6 +53,36 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <LecturePaymentPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/lecture/payment/billing'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <LecturePaymentBillingPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/lecture/payment/success'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <LecturePaymentSuccessPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/lecture/payment/fail'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <LecturePaymentFailPage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

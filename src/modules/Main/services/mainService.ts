@@ -1,4 +1,6 @@
 import api from '@/lib/api.ts'
+import { CONFIG } from '@/services/config'
+import axios, { AxiosResponse } from 'axios'
 
 export type UrCategory = {
     mainCategoryId: number
@@ -216,6 +218,80 @@ export const getCourseUnitVideo = async (
         : undefined
 
     return { data, cloudFrontCookies }
+}
+
+export type UrOrder = {
+    courseId: number
+    couponCode?: string
+}
+
+export type OrderResponse = {
+    orderId: number
+}
+
+export const orderCourse = async (
+    orders: UrOrder[]
+): Promise<OrderResponse> => {
+    const response = await api.post<OrderResponse>(`/api/orders`, { orders })
+    return response.data
+}
+
+export const verifyPayment = async (orderId: number, amount: number) => {
+    const response = await api.post(`/api/payments/verify`, { orderId, amount })
+    return response.data
+}
+
+export const successPayment = async (
+    orderId: number,
+    code: string,
+    message: string
+) => {
+    const response = await api.post(
+        `/api/payments/succes?code=${code}&message=${message}&orderId=${orderId}`
+    )
+    return response.data
+}
+
+export const preparePayment = async (orderId: number) => {
+    const response = await api.post(`/api/payments/prepare`, { orderId })
+    return response.data
+}
+
+export const failPayment = async (
+    orderId: number,
+    code: string,
+    message: string
+) => {
+    const response = await api.post(
+        `/api/payments/fail?code=${code}&message=${message}&orderId=${orderId}`
+    )
+    return response.data
+}
+
+export const confirmPayment = async (
+    orderId: number,
+    amount: number,
+    paymentKey: string
+) => {
+    const response = await api.post(`/api/payments/confirm`, {
+        orderId,
+        amount,
+        paymentKey
+    })
+    return response.data
+}
+
+export const cancelPayment = async (
+    orderId: number,
+    paymentKey: string,
+    cancelReason: string
+) => {
+    const response = await api.post(`/api/payments/cancel`, {
+        orderId,
+        paymentKey,
+        cancelReason
+    })
+    return response.data
 }
 
 // TODO: Temp dev

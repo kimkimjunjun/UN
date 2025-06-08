@@ -4,19 +4,76 @@ import { formatCurrency } from '@/utils/currencyUtils'
 import { UrButton } from '@/components/unretired/UrButton'
 import UrIcon from '@/components/unretired/UrIcon'
 import { twMerge } from 'tailwind-merge'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Coupon } from '../../types/coupon'
-import KakaopayImg from '@/assets/images/kakaopay.png'
-import TosspayImg from '@/assets/images/tosspay.png'
+import { useNavigate } from 'react-router-dom'
+import { TossPaymentsSDK } from '@tosspayments/tosspayments-sdk'
+import { getTossPaymentsInstance } from '@/utils/tossPayments'
+import { generateUUID } from '@/utils/uuidUtils'
 
 export const LecturePaymentPage = () => {
-    const { courseDetail } = useLecturePage()
+    const navigate = useNavigate()
+    const { courseDetail, orderCourse } = useLecturePage()
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
-    const [selectedPayment, setSelectedPayment] = useState<
-        null | 'kakaopay' | 'tosspay'
-    >(null)
+    const paymentRequestButtonRef = useRef<HTMLButtonElement>(null)
+    const [tossPayments, setTossPayments] = useState<TossPaymentsSDK | null>(
+        null
+    )
+    const handlePurchageLecture = async (
+        amount: number,
+        contentsName: string
+    ) => {
+        if (tossPayments) {
+            try {
+                // const result = await orderCourse([
+                //     { courseId: courseDetail!.courseId! }
+                // ])
 
-    const handlePurchageLecture = () => {}
+                // if (!result?.orderId) {
+                //     throw new Error('주문 ID를 받지 못했습니다.')
+                // }
+
+                const customerKey = generateUUID()
+                const payment = tossPayments.payment({
+                    customerKey: customerKey
+                })
+
+                const response = await payment.requestPayment({
+                    method: 'CARD',
+                    amount: {
+                        currency: 'KRW',
+                        value: 5000 // amount
+                    },
+                    orderId: `${customerKey}-10`,
+                    orderName: contentsName,
+                    successUrl:
+                        window.location.origin +
+                        '/main/lecture/payment/success',
+                    failUrl:
+                        window.location.origin + '/main/lecture/payment/fail',
+                    card: {
+                        useEscrow: true,
+                        flowMode: 'DEFAULT',
+                        useCardPoint: false,
+                        useAppCardOnly: true
+                    }
+                })
+                console.log('response :', response)
+            } catch (error) {
+                console.error('결제 요청 실패:', error)
+                navigate('/main/lecture/payment/fail')
+            }
+        }
+    }
+
+    useEffect(() => {
+        const initializeTossPayments = async () => {
+            const loadedTossPayments = await getTossPaymentsInstance()
+            setTossPayments(loadedTossPayments)
+        }
+
+        initializeTossPayments()
+    }, [])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -137,7 +194,7 @@ export const LecturePaymentPage = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="flex flex-col gap-[16px]">
+                    {/* <div className="flex flex-col gap-[16px]">
                         <UrText
                             text="결제 수단"
                             variant="title-xs"
@@ -175,14 +232,23 @@ export const LecturePaymentPage = () => {
                                 />
                             </div>
                         </div>
-                    </div>
-                    <UrButton
-                        text="결제하기"
-                        textVariant="title-xs"
-                        className="bg-ur-primary h-[50px] w-full px-[32px] py-[12px]"
-                        onClick={handlePurchageLecture}
-                    />
+                    </div> */}
+                    <button
+                        id="payment-request-button"
+                        ref={paymentRequestButtonRef}
+                        onClick={() =>
+                            handlePurchageLecture(
+                                courseDetail?.price,
+                                courseDetail?.mainTitle
+                            )
+                        }
+                        className="active:bg-ur-primary-2 text-ur-white bg-ur-primary ur-text-title-xs h-[50px] w-full cursor-pointer rounded-[10px] px-[32px] py-[12px]"
+                    >
+                        결제하기
+                    </button>
                 </div>
+                <script src="https://js.tosspayments.com/v1/payment-widget"></script>
+                <div id="payment-widget"></div>
             </div>
         </div>
     )
