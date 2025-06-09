@@ -36,18 +36,18 @@ export const LecturePaymentSuccessPage = () => {
                         />
                         <div className="flex h-fit w-full flex-row gap-[12px]">
                             <img
-                                src={courseDetail!.courseImageUrl}
+                                src={courseDetail?.courseImageUrl}
                                 alt="강좌 대표 이미지"
                                 className="h-[100px] w-[160px] rounded-[8px] object-cover"
                             />
                             <div className="flex flex-col justify-start gap-[4px]">
                                 <UrText
-                                    text={courseDetail!.mainTitle}
+                                    text={courseDetail?.mainTitle || '없음'}
                                     variant="body-l"
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`에피소드 ${courseDetail!.totalEpisodeCount}개, 강의 ${courseDetail!.episodes.reduce(
+                                    text={`에피소드 ${courseDetail?.totalEpisodeCount}개, 강의 ${courseDetail?.episodes.reduce(
                                         (total, episode) => {
                                             return total + episode.units.length
                                         },
