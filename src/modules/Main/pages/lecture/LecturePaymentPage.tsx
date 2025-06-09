@@ -42,15 +42,16 @@ export const LecturePaymentPage = () => {
                     method: 'CARD',
                     amount: {
                         currency: 'KRW',
-                        value: 5000 // amount
+                        value: 400 // amount
                     },
                     orderId: `${customerKey}-10`,
                     orderName: contentsName,
                     successUrl:
                         window.location.origin +
-                        '/main/lecture/payment/success',
+                        `/main/lecture/${courseDetail!.courseId}/payment/success`,
                     failUrl:
-                        window.location.origin + '/main/lecture/payment/fail',
+                        window.location.origin +
+                        `/main/lecture/${courseDetail!.courseId}/payment/fail`,
                     card: {
                         useEscrow: true,
                         flowMode: 'DEFAULT',

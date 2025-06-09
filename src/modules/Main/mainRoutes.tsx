@@ -58,17 +58,7 @@ export const mainRoutes = (
             }
         />
         <Route
-            path={'/main/lecture/payment/billing'}
-            element={
-                <MainLayout isFooterFixed={false}>
-                    <MainProtectedRoute>
-                        <LecturePaymentBillingPage />
-                    </MainProtectedRoute>
-                </MainLayout>
-            }
-        />
-        <Route
-            path={'/main/lecture/payment/success'}
+            path={'/main/lecture/:courseId/payment/success'}
             element={
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
@@ -78,7 +68,7 @@ export const mainRoutes = (
             }
         />
         <Route
-            path={'/main/lecture/payment/fail'}
+            path={'/main/lecture/:courseId/payment/fail'}
             element={
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
