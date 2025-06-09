@@ -62,7 +62,7 @@ export const LecturePaymentPage = () => {
                 console.log('response :', response)
             } catch (error) {
                 console.error('결제 요청 실패:', error)
-                navigate('/main/lecture/payment/fail')
+                navigate(`/main/lecture/${courseDetail!.courseId}/payment/fail`)
             }
         }
     }
@@ -248,8 +248,6 @@ export const LecturePaymentPage = () => {
                         결제하기
                     </button>
                 </div>
-                <script src="https://js.tosspayments.com/v1/payment-widget"></script>
-                <div id="payment-widget"></div>
             </div>
         </div>
     )

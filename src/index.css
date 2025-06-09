@@ -96,6 +96,7 @@ body,
     --color-ur-red-scale-300: #ff4545;
     --color-ur-orange-scale-300: #ffb266;
     --color-ur-orange-scale-500: #ff7f00;
+    --color-ur-orange-scale-900: #331900;
 
     --breakpoint-*: initial;
     --breakpoint-mobile: 360px;
