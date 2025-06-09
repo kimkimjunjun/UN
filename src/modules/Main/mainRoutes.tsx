@@ -12,6 +12,7 @@ import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
 import { LecturePaymentBillingPage } from './pages/lecture/LecturePaymentBillingPage'
 import { LecturePaymentSuccessPage } from './pages/lecture/LecturePaymentSuccessPage'
 import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
+import { StoragePage } from './pages/storage/StoragePage'
 
 const NotFoundPage = () => {
     return (
@@ -113,6 +114,16 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <PaymentHistoryPage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/storage'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <StoragePage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

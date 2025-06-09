@@ -43,7 +43,9 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
             id: 'archive',
             displayText: '보관함',
             iconUrl: ArchiveIcon,
-            onClick: () => {}
+            onClick: () => {
+                navigate('/main/storage')
+            }
         },
         {
             id: 'calendar',
