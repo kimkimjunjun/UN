@@ -11,7 +11,7 @@ import { FaCheck } from 'react-icons/fa6'
 import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
 import { CourseUnitVideoData } from '../../services/mainService'
 
@@ -24,6 +24,7 @@ export const LecturePage = () => {
         unlikeCourse,
         fetchUnitVideo
     } = useLecturePage()
+    const { courseId } = useParams()
     const navigate = useNavigate()
     const [activeTab, setActiveTab] = useState('intro')
     const introRef = useRef(null)
@@ -75,7 +76,7 @@ export const LecturePage = () => {
 
     const purchageCourse = () => {
         if (courseDetail) {
-            navigate(`/main/lecture/${courseDetail?.courseId}/payment`)
+            navigate(`/main/lecture/${courseId}/payment`)
         }
     }
 

@@ -6,13 +6,14 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { twMerge } from 'tailwind-merge'
 import { useEffect, useRef, useState } from 'react'
 import { Coupon } from '../../types/coupon'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { TossPaymentsSDK } from '@tosspayments/tosspayments-sdk'
 import { getTossPaymentsInstance } from '@/utils/tossPayments'
 import { generateUUID } from '@/utils/uuidUtils'
 
 export const LecturePaymentPage = () => {
     const navigate = useNavigate()
+    const { courseId } = useParams()
     const { courseDetail, orderCourse } = useLecturePage()
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
     const paymentRequestButtonRef = useRef<HTMLButtonElement>(null)
@@ -48,10 +49,10 @@ export const LecturePaymentPage = () => {
                     orderName: contentsName,
                     successUrl:
                         window.location.origin +
-                        `/main/lecture/${courseDetail!.courseId}/payment/success`,
+                        `/main/lecture/${courseId}/payment/success`,
                     failUrl:
                         window.location.origin +
-                        `/main/lecture/${courseDetail!.courseId}/payment/fail`,
+                        `/main/lecture/${courseId}/payment/fail`,
                     card: {
                         useEscrow: true,
                         flowMode: 'DEFAULT',
@@ -62,7 +63,7 @@ export const LecturePaymentPage = () => {
                 console.log('response :', response)
             } catch (error) {
                 console.error('결제 요청 실패:', error)
-                navigate(`/main/lecture/${courseDetail!.courseId}/payment/fail`)
+                navigate(`/main/lecture/${courseId}/payment/fail`)
             }
         }
     }
