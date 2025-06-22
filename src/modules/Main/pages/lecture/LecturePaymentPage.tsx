@@ -43,7 +43,7 @@ export const LecturePaymentPage = () => {
                     method: 'CARD',
                     amount: {
                         currency: 'KRW',
-                        value: 400 // amount
+                        value: amount // amount
                     },
                     orderId: `${customerKey}-10`,
                     orderName: contentsName,
@@ -112,6 +112,11 @@ export const LecturePaymentPage = () => {
                                 variant="body-m"
                                 className="text-ur-gray-scale-600"
                             />
+                            <UrText
+                                text={`* 해당 콘텐츠는 결제일로부터 3개월 간 수강 가능합니다.`}
+                                variant="body-m"
+                                className="text-ur-gray-scale-600"
+                            />
                         </div>
                     </div>
                     <div className="flex flex-row justify-between">
@@ -164,7 +169,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${courseDetail?.price || 5000} 원`}
+                                    text={`${formatCurrency(courseDetail?.price) || 5000} 원`}
                                     variant="body-l"
                                     className="text-ur-gray-scale-900"
                                 />
@@ -189,7 +194,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${formatCurrency(5000)} 원`}
+                                    text={`${formatCurrency(courseDetail?.price)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
                                 />
