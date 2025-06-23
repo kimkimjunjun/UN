@@ -193,10 +193,26 @@ export const LecturePaymentPage = () => {
                                     variant="title-xs"
                                     className="text-ur-gray-scale-900"
                                 />
+
                                 <UrText
                                     text={`${formatCurrency(courseDetail?.price)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
+                                />
+                            </div>
+                            <div
+                                className="cursor-pointer"
+                                onClick={() =>
+                                    window.open(
+                                        'https://www.notion.so/1a3c2c93536980b7818cfcddb0b27570?pvs=4',
+                                        '_blank'
+                                    )
+                                }
+                            >
+                                <UrText
+                                    text={'환불정책 바로가기'}
+                                    variant="body-m"
+                                    className="text-ur-gray-scale-550 underline underline-offset-2"
                                 />
                             </div>
                         </div>
