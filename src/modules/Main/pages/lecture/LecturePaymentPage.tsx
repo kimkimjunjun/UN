@@ -6,53 +6,68 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { twMerge } from 'tailwind-merge'
 import { useEffect, useRef, useState } from 'react'
 import { Coupon } from '../../types/coupon'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { TossPaymentsSDK } from '@tosspayments/tosspayments-sdk'
 import { getTossPaymentsInstance } from '@/utils/tossPayments'
 import { generateUUID } from '@/utils/uuidUtils'
 
 export const LecturePaymentPage = () => {
-    const navigate = useNavigate()
     const { courseId } = useParams()
-    const { courseDetail, orderCourse } = useLecturePage()
+    const { courseDetail, orderCourse, preparePayment, verifyPayment } =
+        useLecturePage()
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
     const paymentRequestButtonRef = useRef<HTMLButtonElement>(null)
     const [tossPayments, setTossPayments] = useState<TossPaymentsSDK | null>(
         null
     )
+
+    /* 1. 구매하기 버튼 핸들러 ---------------------- */
+    /* TODO ------------------------------------
+        1. 결제창 호출 [클라->토스]
+        2. 결제창 띄우기
+        3. 결제 수단 인증
+        4. SuccessURL 이동 [토스->클라]
+        5. 승인 API 요청 [서버->토스]
+        6. 승인 결과 응답 [토스->서버]
+        7. 결제 결과 응답 [클라->사용자]        */
     const handlePurchageLecture = async (
         amount: number,
         contentsName: string
     ) => {
+        if (!courseDetail) {
+            return
+        }
+
         if (tossPayments) {
             try {
-                // const result = await orderCourse([
-                //     { courseId: courseDetail!.courseId! }
-                // ])
+                const result = await orderCourse([
+                    { courseId: courseDetail.courseId, couponCode: null }
+                ])
+                const orderId = result.orderId
 
-                // if (!result?.orderId) {
-                //     throw new Error('주문 ID를 받지 못했습니다.')
-                // }
+                await preparePayment(orderId)
+
+                await verifyPayment({ orderId, amount })
 
                 const customerKey = generateUUID()
-                const payment = tossPayments.payment({
-                    customerKey: customerKey
-                })
+                const payment = tossPayments.payment({ customerKey })
 
-                const response = await payment.requestPayment({
+                await payment.requestPayment({
                     method: 'CARD',
                     amount: {
                         currency: 'KRW',
-                        value: 400 // amount
+                        value: amount
                     },
-                    orderId: `${customerKey}-10`,
+                    orderId: `${orderId}`,
                     orderName: contentsName,
                     successUrl:
                         window.location.origin +
                         `/main/lecture/${courseId}/payment/success`,
+
                     failUrl:
                         window.location.origin +
                         `/main/lecture/${courseId}/payment/fail`,
+
                     card: {
                         useEscrow: true,
                         flowMode: 'DEFAULT',
@@ -60,10 +75,8 @@ export const LecturePaymentPage = () => {
                         useAppCardOnly: true
                     }
                 })
-                console.log('response :', response)
             } catch (error) {
                 console.error('결제 요청 실패:', error)
-                navigate(`/main/lecture/${courseId}/payment/fail`)
             }
         }
     }
@@ -189,7 +202,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${formatCurrency(5000)} 원`}
+                                    text={`${formatCurrency(courseDetail?.price)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
                                 />

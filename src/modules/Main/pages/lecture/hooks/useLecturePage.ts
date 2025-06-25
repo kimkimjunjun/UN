@@ -46,21 +46,23 @@ const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
 }
 
 const verifyPaymentApi = async (
-    orderId: number,
+    orderId: string,
     amount: number
 ): Promise<void> => {
+    console.log('[verifyPaymentApi] 호출됨:', { orderId, amount })
     return verifyPayment(orderId, amount)
 }
 
 const successPaymentApi = async (
-    orderId: number,
-    code: string,
-    message: string
+    orderId: string,
+    paymentKey: string,
+    amount: number
 ): Promise<void> => {
-    return successPayment(orderId, code, message)
+    return successPayment(orderId, paymentKey, amount)
 }
 
-const preparePaymentApi = async (orderId: number): Promise<void> => {
+const preparePaymentApi = async (orderId: string): Promise<void> => {
+    console.log('[preparePaymentApi] 호출됨:', { orderId })
     return preparePayment(orderId)
 }
 
@@ -73,7 +75,7 @@ const failPaymentApi = async (
 }
 
 const confirmPaymentApi = async (
-    orderId: number,
+    orderId: string,
     amount: number,
     paymentKey: string
 ): Promise<void> => {
@@ -168,25 +170,16 @@ export const useLecturePage = () => {
         }
     })
 
-    const { mutate: orderCourse, isPending: isOrderingCourse } = useMutation<
-        OrderResponse,
-        Error,
-        UrOrder[]
-    >({
-        mutationFn: async (orders) => {
-            const response = await orderCourseApi(orders)
-            return response
-        },
-        onSuccess: (data) => {
-            return data
-        },
-        onError: (error) => {
-            console.error('콘텐츠 주문 실패 :', error)
-        }
-    })
+    const { mutateAsync: orderCourse, isPending: isOrderingCourse } =
+        useMutation<OrderResponse, Error, UrOrder[]>({
+            mutationFn: orderCourseApi,
+            onError: (error) => {
+                console.error('콘텐츠 주문 실패 :', error)
+            }
+        })
 
-    const { mutate: verifyPayment, isPending: isVerifyingPayment } =
-        useMutation<void, Error, { orderId: number; amount: number }>({
+    const { mutateAsync: verifyPayment, isPending: isVerifyingPayment } =
+        useMutation<void, Error, { orderId: string; amount: number }>({
             mutationFn: ({ orderId, amount }) =>
                 verifyPaymentApi(orderId, amount),
             onError: (error) => {
@@ -194,21 +187,21 @@ export const useLecturePage = () => {
             }
         })
 
-    const { mutate: successPayment, isPending: isSuccessingPayment } =
+    const { mutateAsync: successPayment, isPending: isSuccessingPayment } =
         useMutation<
             void,
             Error,
-            { orderId: number; code: string; message: string }
+            { orderId: string; paymentKey: string; amount: number }
         >({
-            mutationFn: ({ orderId, code, message }) =>
-                successPaymentApi(orderId, code, message),
+            mutationFn: ({ orderId, paymentKey, amount }) =>
+                successPaymentApi(orderId, paymentKey, amount),
             onError: (error) => {
                 console.error('결제 성공 처리 실패:', error)
             }
         })
 
     const { mutate: preparePayment, isPending: isPreparingPayment } =
-        useMutation<void, Error, number>({
+        useMutation<void, Error, string>({
             mutationFn: preparePaymentApi,
             onError: (error) => {
                 console.error('결제 준비 실패:', error)
@@ -231,7 +224,7 @@ export const useLecturePage = () => {
         useMutation<
             void,
             Error,
-            { orderId: number; amount: number; paymentKey: string }
+            { orderId: string; amount: number; paymentKey: string }
         >({
             mutationFn: ({ orderId, amount, paymentKey }) =>
                 confirmPaymentApi(orderId, amount, paymentKey),

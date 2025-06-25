@@ -222,37 +222,48 @@ export const getCourseUnitVideo = async (
 
 export type UrOrder = {
     courseId: number
-    couponCode?: string
+    couponCode?: string | null
 }
 
 export type OrderResponse = {
-    orderId: number
+    orderId: string
 }
 
 export const orderCourse = async (
     orders: UrOrder[]
 ): Promise<OrderResponse> => {
-    const response = await api.post<OrderResponse>(`/api/orders`, { orders })
+    const response = await api.post<OrderResponse>(`/api/orders`, {
+        orders
+    })
     return response.data
 }
 
-export const verifyPayment = async (orderId: number, amount: number) => {
+export const getOrderDetail = async (orderId: string) => {
+    const response = await api.get(`/api/orders/${orderId}`)
+    return response.data
+}
+
+export const verifyPayment = async (orderId: string, amount: number) => {
     const response = await api.post(`/api/payments/verify`, { orderId, amount })
     return response.data
 }
 
 export const successPayment = async (
-    orderId: number,
-    code: string,
-    message: string
+    orderId: string,
+    paymentKey: string,
+    amount: number
 ) => {
-    const response = await api.post(
-        `/api/payments/succes?code=${code}&message=${message}&orderId=${orderId}`
-    )
+    const response = await api.get(`/api/payments/success`, {
+        params: {
+            orderId,
+            paymentKey,
+            amount
+        }
+    })
     return response.data
 }
 
-export const preparePayment = async (orderId: number) => {
+export const preparePayment = async (orderId: string) => {
     const response = await api.post(`/api/payments/prepare`, { orderId })
     return response.data
 }
@@ -269,7 +280,7 @@ export const failPayment = async (
 }
 
 export const confirmPayment = async (
-    orderId: number,
+    orderId: string,
     amount: number,
     paymentKey: string
 ) => {
