@@ -18,7 +18,7 @@ export const useMypagePage = () => {
         queryFn: () => getMyProfileInfo()
     })
 
-    const { mutate: modifyNickname } = useMutation<void, Error, string>({
+    const { mutateAsync: modifyNickname } = useMutation<void, Error, string>({
         mutationFn: modifyNicknameApi,
         onSuccess: () => {
             queryClient.invalidateQueries({

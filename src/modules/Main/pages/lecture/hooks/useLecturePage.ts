@@ -49,7 +49,6 @@ const verifyPaymentApi = async (
     orderId: string,
     amount: number
 ): Promise<void> => {
-    console.log('[verifyPaymentApi] 호출됨:', { orderId, amount })
     return verifyPayment(orderId, amount)
 }
 
@@ -62,7 +61,6 @@ const successPaymentApi = async (
 }
 
 const preparePaymentApi = async (orderId: string): Promise<void> => {
-    console.log('[preparePaymentApi] 호출됨:', { orderId })
     return preparePayment(orderId)
 }
 

@@ -6,20 +6,35 @@ import { UrTextField } from '@/components/unretired/UrTextField'
 import { useState } from 'react'
 import { UrButton } from '@/components/unretired/UrButton'
 import { useNavigate } from 'react-router-dom'
+import { AxiosError } from 'axios'
 
 export const MypageModifyNicknamePage = () => {
     const navigate = useNavigate()
     const { myProfile, modifyNickname } = useMypagePage()
-    const [nickname, setNickname] = useState(myProfile?.nickname || '')
+    const [nickname, setNickname] = useState<string>(myProfile?.nickname || '')
+    const [nicknameError, setNicknameError] = useState('')
 
     const handleChangeProfileImage = () => {}
 
     const goBack = () => {
         navigate('/main/mypage')
     }
-    const hanleModifyNickname = () => {
-        modifyNickname(nickname)
-        navigate(`/main/mypage`)
+    const hanleModifyNickname = async () => {
+        try {
+            await modifyNickname(nickname)
+            navigate(`/main/mypage`)
+        } catch (error) {
+            const axiosErr = error as AxiosError<{
+                code: number
+                message: string
+            }>
+            if (
+                axiosErr.response?.status === 400 &&
+                axiosErr.response.data?.code === 2001
+            ) {
+                setNicknameError('이미 사용 중인 아이디 입니다.')
+            }
+        }
     }
 
     return (
@@ -63,14 +78,23 @@ export const MypageModifyNicknamePage = () => {
                         labelStyle="text-ur-gray-scale-900"
                         value={nickname}
                         onChange={setNickname}
-                        className="max-w-[343px]"
+                        className="w-[343px]"
                         placeholder="닉네임을 입력해주세요"
+                        maxLength={10}
                     />
-                    <UrText
-                        text="닉네임은 공백 없이 한글, 영문, 숫자 포함 10자만 입력해 주세요."
-                        variant="body-m"
-                        className="text-ur-gray-scale-600"
-                    />
+                    {nicknameError ? (
+                        <UrText
+                            text="이미 사용 중인 아이디 입니다."
+                            variant="body-m"
+                            className="text-ur-error"
+                        />
+                    ) : (
+                        <UrText
+                            text="닉네임은 공백 없이 한글, 영문, 숫자 포함 10자만 입력해 주세요."
+                            variant="body-m"
+                            className="text-ur-gray-scale-600"
+                        />
+                    )}
                 </div>
             </div>
             <UrButton
