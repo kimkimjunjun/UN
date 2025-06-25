@@ -125,6 +125,11 @@ export const LecturePaymentPage = () => {
                                 variant="body-m"
                                 className="text-ur-gray-scale-600"
                             />
+                            <UrText
+                                text={`* 해당 콘텐츠는 결제일로부터 3개월 간 수강 가능합니다.`}
+                                variant="body-m"
+                                className="text-ur-gray-scale-600"
+                            />
                         </div>
                     </div>
                     <div className="flex flex-row justify-between">
@@ -177,7 +182,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${courseDetail?.price || 5000} 원`}
+                                    text={`${formatCurrency(courseDetail?.price) || 5000} 원`}
                                     variant="body-l"
                                     className="text-ur-gray-scale-900"
                                 />
@@ -201,10 +206,26 @@ export const LecturePaymentPage = () => {
                                     variant="title-xs"
                                     className="text-ur-gray-scale-900"
                                 />
+
                                 <UrText
                                     text={`${formatCurrency(courseDetail?.price)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
+                                />
+                            </div>
+                            <div
+                                className="cursor-pointer"
+                                onClick={() =>
+                                    window.open(
+                                        'https://www.notion.so/1a3c2c93536980b7818cfcddb0b27570?pvs=4',
+                                        '_blank'
+                                    )
+                                }
+                            >
+                                <UrText
+                                    text={'환불정책 바로가기'}
+                                    variant="body-m"
+                                    className="text-ur-gray-scale-550 underline underline-offset-2"
                                 />
                             </div>
                         </div>

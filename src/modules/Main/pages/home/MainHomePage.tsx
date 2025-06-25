@@ -49,6 +49,18 @@ export const MainHomePage = () => {
         )
     }, [recommendedCourses, selectedCategoryId])
 
+    const filteredCategories = useMemo(() => {
+        if (!categories || !recommendedCourses) return []
+
+        return categories.filter((category) =>
+            recommendedCourses.some(
+                (course) =>
+                    course.mainCategory.mainCategoryId ===
+                    category.mainCategoryId
+            )
+        )
+    }, [recommendedCourses, categories])
+
     return (
         <div className="h-full w-full">
             <UrPopupModal
@@ -78,7 +90,7 @@ export const MainHomePage = () => {
                     itemSize={'md'}
                     filterBar={
                         <UrCourseCategoriesFilterBar
-                            categories={categories || []}
+                            categories={filteredCategories || []}
                             selectedCategoryId={selectedCategoryId}
                             onCategorySelected={handleCategorySelected}
                         />

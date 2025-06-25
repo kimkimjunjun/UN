@@ -125,7 +125,7 @@ export const LecturePaymentSuccessPage = () => {
                                             className="text-ur-gray-scale-900"
                                         />
                                         <UrText
-                                            text={`${amount || 5000} 원`}
+                                            text={`${formatCurrency(amount)} 원`}
                                             variant="body-l"
                                             className="text-ur-gray-scale-900"
                                         />
