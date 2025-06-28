@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useMypagePage } from './hooks/useMypagePage'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText'
@@ -11,6 +11,9 @@ import MypageBanner2Image from '@/assets/images/mypage_banner_2.svg'
 import { useAuthStore } from '@/store/authStore'
 import { useNavigate } from 'react-router-dom'
 import { UrTooltip } from '@/components/unretired/UrTooltip'
+import UrModal from '@/components/unretired/UrModal'
+import { UrTextArea } from '@/components/unretired/UrTextArea'
+import UrPopupModal from '@/components/unretired/UrPopupModal'
 
 export const MypagePage = () => {
     const navigate = useNavigate()
@@ -18,8 +21,14 @@ export const MypagePage = () => {
     const {
         myProfile,
         logout: logoutApi,
-        signout: signoutApi
+        delteAccount: handleDeleteAccount
     } = useMypagePage()
+    const [showOpenModal, setShowOpenModal] = useState(false)
+    const [selected, setSelected] =
+        useState<DeleteAccountReasons>('NOT_SATISFIED')
+    const [customReason, setCustomReason] = useState('')
+    const [error, setError] = useState('')
+    const [showDeleteDoneModal, setShowDeleteDoneModal] = useState(false)
 
     const editProfile = () => {
         navigate('/main/mypage/modify/nickname')
@@ -31,11 +40,30 @@ export const MypagePage = () => {
         logoutApi()
         logout()
     }
-    const onSignout = async () => {
-        const isOk = await signoutApi()
-        if (!isOk) return
+
+    const onClickDeleteAccount = () => {
+        setShowOpenModal(true)
+    }
+
+    const onClickDeleteConfirm = () => {
+        setShowDeleteDoneModal(false)
         logoutApi()
         logout()
+    }
+
+    const onDeleteAccount = async () => {
+        const isOk = await handleDeleteAccount(
+            selected,
+            selected === 'ETC'
+                ? customReason.trim()
+                : DELETE_ACCOUNT_REASONS[selected]
+        )
+        if (!isOk) {
+            setError('탈퇴 사유를 입력해 주세요.')
+            return
+        }
+        setShowOpenModal(false)
+        setShowDeleteDoneModal(true)
     }
 
     useEffect(() => {
@@ -332,7 +360,7 @@ export const MypagePage = () => {
                 </div>
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
-                    onClick={onSignout}
+                    onClick={onClickDeleteAccount}
                 >
                     <UrText
                         text="회원탈퇴"
@@ -341,6 +369,105 @@ export const MypagePage = () => {
                     />
                 </div>
             </div>
+            <UrModal
+                open={showOpenModal}
+                onOpenChange={setShowOpenModal}
+                title="이용 중 불편한 점이 있으셨나요?"
+                headerSpacing={'mb-0'}
+                description={
+                    <UrText
+                        variant="body-l"
+                        text={
+                            '더 나은 서비스를 제공하기 위해 의견을 듣고 싶어요.\n탈퇴 이유를 알려주시면 개선에 반영하겠습니다. '
+                        }
+                        className="whitespace-pre-wrap"
+                    />
+                }
+                footer={
+                    <div className="flex w-full justify-center gap-[24px]">
+                        <UrButton
+                            text={`취소`}
+                            onClick={() => setShowOpenModal(false)}
+                            textVariant="title-s"
+                            variant="solid-outline-neutral"
+                            className="text-ur-gray-scale-100 w-full basis-1/2 rounded-[12px] py-4"
+                        />
+                        <UrButton
+                            text={`탈퇴`}
+                            onClick={onDeleteAccount}
+                            textVariant="title-s"
+                            className="text-ur-gray-scale-100 w-full basis-1/2 rounded-[12px] py-4"
+                        />
+                    </div>
+                }
+            >
+                <div className="flex flex-col items-start gap-6">
+                    <UrText variant="title-s" text={'탈퇴 사유'} />
+                    {Object.entries(DELETE_ACCOUNT_REASONS).map(
+                        ([key, label]) => (
+                            <label
+                                key={key}
+                                className="flex flex-row items-center gap-2"
+                            >
+                                <input
+                                    type="radio"
+                                    name="exit_reason"
+                                    checked={selected === key}
+                                    onChange={() =>
+                                        setSelected(key as DeleteAccountReasons)
+                                    }
+                                />
+                                <UrText
+                                    variant="body-l"
+                                    text={label}
+                                    className={
+                                        selected === key
+                                            ? 'text-ur-gray-scale-900'
+                                            : 'text-ur-gray-scale-600'
+                                    }
+                                ></UrText>
+                            </label>
+                        )
+                    )}
+                </div>
+                <UrTextArea
+                    placeholder="탈퇴 사유를 입력해 주세요."
+                    value={customReason}
+                    onChange={setCustomReason}
+                    maxLength={100}
+                    maxRows={24}
+                    rows={1}
+                    className="mt-2"
+                    onFocus={() => setSelected('ETC')}
+                    error={error}
+                />
+            </UrModal>
+            <UrPopupModal
+                open={showDeleteDoneModal}
+                onOpenChange={setShowDeleteDoneModal}
+                title="소중한 의견 감사합니다."
+                confirmText="확인"
+                onConfirm={onClickDeleteConfirm}
+            >
+                <div className="flex h-[72px] w-full items-center justify-center">
+                    <UrText
+                        text={
+                            '고객님의 의견을 바탕으로 더 나은 서비스를 제공할 수 있도록 노력하겠습니다. 탈퇴가 완료되었으며,\n다시 돌아오실 날을 기다릴게요. 😊'
+                        }
+                        variant="body-l"
+                        className="text-ur-gray-scale-900 text-center whitespace-pre-wrap"
+                    />
+                </div>
+            </UrPopupModal>
         </div>
     )
 }
+
+const DELETE_ACCOUNT_REASONS = {
+    NOT_SATISFIED: '서비스가 기대에 미치치 못함',
+    SWITCH_TO_OTHER_SERVICE: '다른 서비스를 이용할 계획',
+    TEMPORALLY_SIGN_OUT: '일시적으로 사용하지 않음',
+    ETC: '직접 입력'
+} as const
+
+type DeleteAccountReasons = keyof typeof DELETE_ACCOUNT_REASONS

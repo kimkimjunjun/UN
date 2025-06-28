@@ -184,8 +184,10 @@ export const logout = async () => {
     return response.data
 }
 
-export const signout = async () => {
-    const response = await api.delete(`/api/auth`)
+export const deleteAccount = async (reason: string, detail: string) => {
+    const response = await api.delete(`/api/auth/v2`, {
+        data: { reason, detail }
+    })
     return response.data
 }
 
@@ -240,6 +242,17 @@ export const orderCourse = async (
 
 export const getOrderDetail = async (orderId: string) => {
     const response = await api.get(`/api/orders/${orderId}`)
+    return response.data
+}
+
+export const cancelOrder = async (
+    paymentProvider: any,
+    orderId: any
+): Promise<OrderResponse> => {
+    const response = await api.post<OrderResponse>(`/api/orders/cancel`, {
+        paymentProvider,
+        orderId
+    })
     return response.data
 }
 

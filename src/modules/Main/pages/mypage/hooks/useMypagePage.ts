@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
     getMyProfileInfo,
     logout,
-    signout,
+    deleteAccount,
     modifyNickname
 } from '@/modules/Main/services/mainService.ts'
 
@@ -34,13 +34,11 @@ export const useMypagePage = () => {
             alert('로그아웃에 실패했습니다.')
         }
     }
-    const handleSignout = async () => {
-        if (!window.confirm('정말로 회원탈퇴 하시겠습니까?')) return false
+    const handleDeleteAccount = async (reason: string, detail: string) => {
         try {
-            await signout()
+            await deleteAccount(reason, detail)
             return true
         } catch {
-            alert('회원탈퇴에 실패했습니다.')
             return false
         }
     }
@@ -49,6 +47,6 @@ export const useMypagePage = () => {
         myProfile,
         modifyNickname,
         logout: handleLogout,
-        signout: handleSignout
+        delteAccount: handleDeleteAccount
     }
 }

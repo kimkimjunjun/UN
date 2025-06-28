@@ -19,6 +19,7 @@ type UrTextAreaProps = {
     rows?: number
     maxRows?: number
     lineHeight?: number // px 단위 줄 높이
+    onFocus?: () => void
 }
 
 type UrTextFieldSize = 'sm' | 'md' | 'lg'
@@ -52,7 +53,8 @@ export const UrTextArea = ({
     autoGrow = true,
     rows = 3,
     maxRows = 10,
-    lineHeight = 24 // 기본 줄 높이 (px)
+    lineHeight = 24, // 기본 줄 높이 (px)
+    onFocus
 }: UrTextAreaProps) => {
     const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -103,6 +105,7 @@ export const UrTextArea = ({
                     disabled={disabled}
                     placeholder={placeholder}
                     rows={rows}
+                    onFocus={onFocus}
                     style={{ lineHeight: `${lineHeight}px` }}
                     className={twMerge(
                         'placeholder:text-ur-grey-1 w-full flex-1 resize-none bg-transparent outline-none',
