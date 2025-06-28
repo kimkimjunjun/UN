@@ -15,6 +15,7 @@ import {
     cancelPayment,
     UrOrder,
     orderCourse,
+    cancelOrder,
     OrderResponse
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
@@ -43,6 +44,10 @@ const fetchCourseUnitVideoApi = async (unitId: number) => {
 
 const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
     return orderCourse(orders)
+}
+
+const cancelOrderApi = async (paymentProvider: string, orderId: string) => {
+    return cancelOrder(paymentProvider, orderId)
 }
 
 const verifyPaymentApi = async (
@@ -176,6 +181,15 @@ export const useLecturePage = () => {
             }
         })
 
+    const { mutateAsync: cancelOrder, isPending: isCancelingOrder } =
+        useMutation<void, Error, { paymentProvider: string; orderId: string }>({
+            mutationFn: ({ paymentProvider, orderId }) =>
+                cancelOrderApi(paymentProvider, orderId),
+            onError: (error) => {
+                console.error('콘텐츠 주문 실패 :', error)
+            }
+        })
+
     const { mutateAsync: verifyPayment, isPending: isVerifyingPayment } =
         useMutation<void, Error, { orderId: string; amount: number }>({
             mutationFn: ({ orderId, amount }) =>
@@ -269,6 +283,7 @@ export const useLecturePage = () => {
         orderCourse: orderCourse as (
             orders: UrOrder[]
         ) => Promise<OrderResponse>,
+        cancelOrder,
         verifyPayment,
         successPayment,
         preparePayment,
@@ -281,6 +296,7 @@ export const useLecturePage = () => {
         isLiking,
         isUnliking,
         isOrderingCourse,
+        isCancelingOrder,
         isVerifyingPayment,
         isSuccessingPayment,
         isPreparingPayment,

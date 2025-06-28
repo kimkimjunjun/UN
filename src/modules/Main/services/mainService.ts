@@ -245,11 +245,8 @@ export const getOrderDetail = async (orderId: string) => {
     return response.data
 }
 
-export const cancelOrder = async (
-    paymentProvider: any,
-    orderId: any
-): Promise<OrderResponse> => {
-    const response = await api.post<OrderResponse>(`/api/orders/cancel`, {
+export const cancelOrder = async (paymentProvider: string, orderId: string) => {
+    const response = await api.post(`/api/orders/cancel`, {
         paymentProvider,
         orderId
     })

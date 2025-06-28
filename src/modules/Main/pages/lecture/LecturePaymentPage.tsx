@@ -13,8 +13,13 @@ import { generateUUID } from '@/utils/uuidUtils'
 
 export const LecturePaymentPage = () => {
     const { courseId } = useParams()
-    const { courseDetail, orderCourse, preparePayment, verifyPayment } =
-        useLecturePage()
+    const {
+        courseDetail,
+        orderCourse,
+        cancelOrder,
+        preparePayment,
+        verifyPayment
+    } = useLecturePage()
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
     const paymentRequestButtonRef = useRef<HTMLButtonElement>(null)
     const [tossPayments, setTossPayments] = useState<TossPaymentsSDK | null>(
@@ -34,6 +39,7 @@ export const LecturePaymentPage = () => {
         amount: number,
         contentsName: string
     ) => {
+        let orderId = ''
         if (!courseDetail) {
             return
         }
@@ -43,7 +49,7 @@ export const LecturePaymentPage = () => {
                 const result = await orderCourse([
                     { courseId: courseDetail.courseId, couponCode: null }
                 ])
-                const orderId = result.orderId
+                orderId = result.orderId
 
                 await preparePayment(orderId)
 
@@ -77,6 +83,7 @@ export const LecturePaymentPage = () => {
                 })
             } catch (error) {
                 console.error('결제 요청 실패:', error)
+                await cancelOrder({ paymentProvider: 'TOSSPAYMENTS', orderId })
             }
         }
     }
