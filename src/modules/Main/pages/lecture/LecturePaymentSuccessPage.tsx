@@ -1,6 +1,6 @@
 import { UrText } from '@/components/unretired/UrText'
 import PaySuccessImg from '@assets/images/paysuccess.svg'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useLecturePage } from './hooks/useLecturePage'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { UrButton } from '@/components/unretired/UrButton'
@@ -8,9 +8,9 @@ import { useEffect, useState } from 'react'
 import { getOrderDetail } from '../../services/mainService'
 
 export const LecturePaymentSuccessPage = () => {
+    const navigate = useNavigate()
     const { courseDetail, successPayment } = useLecturePage()
     const [searchParams] = useSearchParams()
-    const [isConfirmed, setIsConfirmed] = useState(true)
 
     const paymentKey = searchParams.get('paymentKey')
     const orderId = searchParams.get('orderId')
@@ -55,116 +55,105 @@ export const LecturePaymentSuccessPage = () => {
                         alt="결제 완료 이미지"
                         className="h-[100px] w-[100px]"
                     />
-                    {isConfirmed ? (
-                        <UrText
-                            text="결제가 완료 되었습니다."
-                            className="h-[30px] w-[536px] justify-center text-center"
-                            variant="title-s"
-                        />
-                    ) : (
-                        <UrText
-                            text="결제 상태를 확인 중입니다."
-                            className="h-[30px] w-[536px] justify-center text-center"
-                            variant="title-s"
-                        />
-                    )}
+
+                    <UrText
+                        text="결제가 완료 되었습니다."
+                        className="h-[30px] w-[536px] justify-center text-center"
+                        variant="title-s"
+                    />
                 </div>
-                {isConfirmed && (
-                    <>
-                        <div className="bg-ur-gray-scale-100 flex h-fit w-full max-w-[680px] rounded-[12px] p-[16px]">
-                            <div className="flex flex-col gap-[16px]">
-                                <UrText
-                                    text="결제 콘텐츠"
-                                    className="text-ur-gray-scale-900 h-[24px] w-[536px]"
-                                    variant="title-xs"
+
+                <>
+                    <div className="bg-ur-gray-scale-100 flex h-fit w-full max-w-[680px] rounded-[12px] p-[16px]">
+                        <div className="flex flex-col gap-[16px]">
+                            <UrText
+                                text="결제 콘텐츠"
+                                className="text-ur-gray-scale-900 h-[24px] w-[536px]"
+                                variant="title-xs"
+                            />
+                            <div className="flex h-fit w-full flex-row gap-[12px]">
+                                <img
+                                    src={courseDetail?.courseImageUrl}
+                                    alt="강좌 대표 이미지"
+                                    className="h-[100px] w-[160px] rounded-[8px] object-cover"
                                 />
-                                <div className="flex h-fit w-full flex-row gap-[12px]">
-                                    <img
-                                        src={courseDetail?.courseImageUrl}
-                                        alt="강좌 대표 이미지"
-                                        className="h-[100px] w-[160px] rounded-[8px] object-cover"
+                                <div className="flex flex-col justify-start gap-[4px]">
+                                    <UrText
+                                        text={courseDetail?.mainTitle || '없음'}
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-900"
                                     />
-                                    <div className="flex flex-col justify-start gap-[4px]">
-                                        <UrText
-                                            text={
-                                                courseDetail?.mainTitle ||
-                                                '없음'
-                                            }
-                                            variant="body-l"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        <UrText
-                                            text={`에피소드 ${courseDetail?.totalEpisodeCount}개, 강의 ${courseDetail?.episodes.reduce(
-                                                (total, episode) => {
-                                                    return (
-                                                        total +
-                                                        episode.units.length
-                                                    )
-                                                },
-                                                0
-                                            )}개`}
-                                            variant="body-m"
-                                            className="text-ur-gray-scale-600"
-                                        />
-                                    </div>
+                                    <UrText
+                                        text={`에피소드 ${courseDetail?.totalEpisodeCount}개, 강의 ${courseDetail?.episodes.reduce(
+                                            (total, episode) => {
+                                                return (
+                                                    total + episode.units.length
+                                                )
+                                            },
+                                            0
+                                        )}개`}
+                                        variant="body-m"
+                                        className="text-ur-gray-scale-600"
+                                    />
                                 </div>
                             </div>
                         </div>
-                        <div className="bg-ur-gray-scale-100 flex h-fit w-full max-w-[680px] rounded-[12px] p-[16px]">
-                            <div className="flex w-full flex-col gap-[16px]">
-                                <UrText
-                                    text="결제 금액"
-                                    variant="title-xs"
-                                    className="text-ur-gray-scale-900"
-                                />
-                                <div className="flex flex-col gap-[20px]">
-                                    <div className="flex w-full flex-row justify-between">
-                                        <UrText
-                                            text="상품 금액"
-                                            variant="body-l"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        <UrText
-                                            text={`${formatCurrency(amount)} 원`}
-                                            variant="body-l"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                    </div>
-                                    <div className="flex w-full flex-row justify-between">
-                                        <UrText
-                                            text="할인 금액"
-                                            variant="body-l"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        <UrText
-                                            text={`- ${0} 원`}
-                                            variant="body-l"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                    </div>
-                                    <div className="bg-ur-gray-scale-300 h-[1.5px] w-full"></div>
-                                    <div className="flex w-full flex-row justify-between">
-                                        <UrText
-                                            text="최종 결제 금액"
-                                            variant="title-xs"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        <UrText
-                                            text={`${formatCurrency(amount)} 원`}
-                                            variant="title-xs"
-                                            className="text-ur-red-scale-300"
-                                        />
-                                    </div>
+                    </div>
+                    <div className="bg-ur-gray-scale-100 flex h-fit w-full max-w-[680px] rounded-[12px] p-[16px]">
+                        <div className="flex w-full flex-col gap-[16px]">
+                            <UrText
+                                text="결제 금액"
+                                variant="title-xs"
+                                className="text-ur-gray-scale-900"
+                            />
+                            <div className="flex flex-col gap-[20px]">
+                                <div className="flex w-full flex-row justify-between">
+                                    <UrText
+                                        text="상품 금액"
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                    <UrText
+                                        text={`${formatCurrency(amount)} 원`}
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                </div>
+                                <div className="flex w-full flex-row justify-between">
+                                    <UrText
+                                        text="할인 금액"
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                    <UrText
+                                        text={`- ${0} 원`}
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                </div>
+                                <div className="bg-ur-gray-scale-300 h-[1.5px] w-full"></div>
+                                <div className="flex w-full flex-row justify-between">
+                                    <UrText
+                                        text="최종 결제 금액"
+                                        variant="title-xs"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                    <UrText
+                                        text={`${formatCurrency(amount)} 원`}
+                                        variant="title-xs"
+                                        className="text-ur-red-scale-300"
+                                    />
                                 </div>
                             </div>
                         </div>
-                        <UrButton
-                            text="내 보관함으로 이동"
-                            textVariant="title-xs"
-                            className="text-ur-gray-scale-100"
-                        />
-                    </>
-                )}
+                    </div>
+                    <UrButton
+                        text="내 보관함으로 이동"
+                        textVariant="title-xs"
+                        className="text-ur-gray-scale-100"
+                        onClick={() => navigate('/main/storage')}
+                    />
+                </>
             </div>
         </div>
     )

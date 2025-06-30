@@ -145,7 +145,7 @@ export const LecturePage = () => {
                         <UrText text={courseDetail.subTitle} variant="body-l" />
                     </div>
                 </div>
-                <div className="bg-ur-gray-scale-150 flex flex-col gap-[12px] rounded-[12px] p-[16px]">
+                <div className="flex flex-col gap-[12px] border-y-[1.5px] border-gray-200 p-[16px]">
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row gap-[12px]">
                             <img
@@ -190,6 +190,7 @@ export const LecturePage = () => {
                         />
                     </div>
                 </div>
+
                 {/* 탭 네비게이션 */}
                 <div className="bg-bc-black sticky top-0 z-20">
                     <div className="relative flex justify-between">
@@ -201,10 +202,7 @@ export const LecturePage = () => {
                                     : 'text-ur-gray-scale-600'
                             }`}
                         >
-                            <UrText
-                                text={`${courseDetail.isOnline ? '강의' : '강연'}소개`}
-                                variant="title-xs"
-                            />
+                            <UrText text={`콘텐츠 소개`} variant="title-xs" />
                         </button>
                         <button
                             onClick={() =>
@@ -248,7 +246,7 @@ export const LecturePage = () => {
                 {/* 강연 소개 섹션 */}
                 <section ref={introRef} className="flex flex-col gap-[24px]">
                     <UrText
-                        text={`${courseDetail.isOnline ? '강의' : '강연'}소개`}
+                        text={`콘텐츠 소개`}
                         variant="title-s"
                         className="text-ur-gray-scale-900"
                     />
@@ -299,7 +297,7 @@ export const LecturePage = () => {
                 {/* 커리큘럼 섹션 */}
                 <section
                     ref={curriculumRef}
-                    className="border-ur-gray-scale-300 flex flex-col gap-[24px] border-x-0 border-y-[1.5px]"
+                    className="border-ur-gray-scale-300 flex flex-col gap-[24px] border-x-0 border-y-[1.5px] py-[40px]"
                 >
                     <UrText
                         text={`커리큘럼`}

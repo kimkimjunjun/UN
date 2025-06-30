@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { UrButton } from './UrButton'
 import { UrText } from './UrText'
+import { twMerge } from 'tailwind-merge'
 
 export interface UrPopupModalProps {
     /** 모달 열림 상태 */
@@ -21,6 +22,8 @@ export interface UrPopupModalProps {
     onCancel?: () => void
     /** 확인 클릭 핸들러 */
     onConfirm: () => void
+    widthSize?: string
+    padding?: string
 }
 
 const UrPopupModal: React.FC<UrPopupModalProps> = ({
@@ -31,13 +34,21 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
     cancelText = '취소',
     confirmText = '확인',
     onCancel,
-    onConfirm
+    onConfirm,
+    widthSize,
+    padding
 }) => {
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
                 <Dialog.Overlay className="bg-ur-black-40 fixed inset-0" />
-                <Dialog.Content className="bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex h-fit w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-[16px] rounded-[12px] px-[40px] py-[35px] focus:outline-none">
+                <Dialog.Content
+                    className={twMerge(
+                        'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex h-fit w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-[16px] rounded-[12px] focus:outline-none',
+                        widthSize ?? 'w-[420px]',
+                        padding ?? 'px-[40px] py-[35px]'
+                    )}
+                >
                     {/* Header */}
                     {onCancel && (
                         <div className="flex items-center justify-end">

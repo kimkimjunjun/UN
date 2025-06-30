@@ -28,7 +28,7 @@ export const LecturePaymentFailPage = () => {
                     />
                     <UrText
                         text={
-                            '5회 초과 비정상적인 결제 시도가 감지되었습니다.\n결제를 원할 시 아래 고객센터로 연락주시길 바랍니다.'
+                            '5회 이상 결제 실패 시 아래 고객센터로 연락주시길 바랍니다.'
                         }
                         className="text-ur-orange-scale-900 h-[48px] w-full max-w-[400px] text-center whitespace-pre-wrap"
                         variant="body-l"

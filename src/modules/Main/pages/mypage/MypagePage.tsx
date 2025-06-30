@@ -29,6 +29,7 @@ export const MypagePage = () => {
     const [customReason, setCustomReason] = useState('')
     const [error, setError] = useState('')
     const [showDeleteDoneModal, setShowDeleteDoneModal] = useState(false)
+    const [showLogoutModal, setShowLogoutModal] = useState(false)
 
     const editProfile = () => {
         navigate('/main/mypage/modify/nickname')
@@ -39,6 +40,9 @@ export const MypagePage = () => {
     const onLogout = () => {
         logoutApi()
         logout()
+    }
+    const onClickCancel = () => {
+        setShowLogoutModal(false)
     }
 
     const onClickDeleteAccount = () => {
@@ -350,7 +354,7 @@ export const MypagePage = () => {
                 </div> */}
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
-                    onClick={onLogout}
+                    onClick={() => setShowLogoutModal(true)}
                 >
                     <UrText
                         text="로그아웃"
@@ -369,6 +373,19 @@ export const MypagePage = () => {
                     />
                 </div>
             </div>
+            <UrPopupModal
+                open={showLogoutModal}
+                onOpenChange={setShowLogoutModal}
+                title="로그아웃 하시겠어요?"
+                confirmText="로그아웃"
+                cancelText="취소"
+                onConfirm={onLogout}
+                onCancel={onClickCancel}
+                widthSize="w-[316px]"
+                padding="p-[32px]"
+            >
+                <></>
+            </UrPopupModal>
             <UrModal
                 open={showOpenModal}
                 onOpenChange={setShowOpenModal}
