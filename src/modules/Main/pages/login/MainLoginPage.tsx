@@ -15,10 +15,13 @@ import { useNavigate } from 'react-router-dom'
 import { MainPreferencePanel } from './MainPreferencePanel'
 import { MainSubCategoryPanel } from './MainSubCategoryPanel'
 import { registerPreferCategories } from '../../services/mainService'
+import { MainEmailRegisterPanel } from './MainEmailRegisterPanel'
+import { MainEmailLoginPanel } from './MainEmailLoginPanel'
 
 export const MainLoginPage = () => {
+    // 패널 상태: 로그인, 약관동의, 선호, SUB
     const [currPanel, setCurrPanel] = useState<
-        'LOGIN' | 'TOS' | 'PREFERENCE' | 'SUB'
+        'LOGIN' | 'TOS' | 'PREFERENCE' | 'SUB' | 'EMAIL' | 'REGISTER'
     >('LOGIN')
     const [currTos, setCurrTos] = useState<TosAgreements>({
         isServiceTosAccepted: false,
@@ -26,6 +29,9 @@ export const MainLoginPage = () => {
         isOver14: false,
         isNotifyAccepted: false
     })
+    const [nextPanelAfterTos, setNextPanelAfterTos] = useState<
+        'REGISTER' | 'PREFERENCE'
+    >('PREFERENCE')
     const [selectedMainCategoryIds, setSelectedMainCategoryIds] = useState<
         number[]
     >([])
@@ -50,6 +56,7 @@ export const MainLoginPage = () => {
         idToken.current = kakaoIdToken
         const hasAccount = await checkSignupRequest('KAKAO', kakaoIdToken)
         if (!hasAccount) {
+            setNextPanelAfterTos('PREFERENCE')
             setCurrPanel('TOS')
             return
         }
@@ -66,7 +73,9 @@ export const MainLoginPage = () => {
         idToken.current = googleIdToken
         const hasAccount = await checkSignupRequest('Google', googleIdToken)
         if (!hasAccount) {
+            setNextPanelAfterTos('PREFERENCE')
             setCurrPanel('TOS')
+
             return
         }
         const response = await loginRequest('Google', googleIdToken, 'deviceId')
@@ -82,6 +91,7 @@ export const MainLoginPage = () => {
         idToken.current = appleIdToken
         const hasAccount = await checkSignupRequest('APPLE', appleIdToken)
         if (!hasAccount) {
+            setNextPanelAfterTos('PREFERENCE')
             setCurrPanel('TOS')
             return
         }
@@ -92,13 +102,25 @@ export const MainLoginPage = () => {
     }, [authStoreLogin, handleLoginSuccess])
 
     const handleRegisterClick = useCallback(() => {
-        alert('Register noop')
+        setNextPanelAfterTos('REGISTER')
+        setCurrPanel('TOS')
     }, [])
 
-    const handleTos = useCallback(async (tos: TosAgreements) => {
-        setCurrTos(tos)
+    const handleEmailClick = useCallback(() => {
+        setCurrPanel('EMAIL')
+    }, [])
+
+    const handleEmailRegisterComplete = useCallback(() => {
         setCurrPanel('PREFERENCE')
     }, [])
+
+    const handleTos = useCallback(
+        async (tos: TosAgreements) => {
+            setCurrTos(tos)
+            setCurrPanel(nextPanelAfterTos)
+        },
+        [nextPanelAfterTos]
+    )
 
     const handlePreference = useCallback(
         async (selectedCategoryIds: number[]) => {
@@ -111,15 +133,22 @@ export const MainLoginPage = () => {
     const handleSub = useCallback(
         async (selectedSubCategoryIds: number[]) => {
             console.log(selectedSubCategoryIds)
-            if (!loginMethod.current || !idToken.current) return
-            const response = await signupRequest(
-                loginMethod.current,
-                idToken.current,
-                'deviceId',
-                currTos
-            )
-            if (!response) return
-            authStoreLogin(response.accessToken, response.refreshToken)
+
+            // 소셜 로그인 플로우
+            if (loginMethod.current && idToken.current) {
+                const response = await signupRequest(
+                    loginMethod.current,
+                    idToken.current,
+                    'deviceId',
+                    currTos
+                )
+                if (!response) return
+
+                authStoreLogin(response.accessToken, response.refreshToken)
+            }
+
+            // if (!loginMethod.current || !idToken.current) return
+
             registerPreferCategories(selectedMainCategoryIds)
             handleLoginSuccess(true)
         },
@@ -136,6 +165,7 @@ export const MainLoginPage = () => {
                     onGoogleClick={handleGoogleClick}
                     onAppleClick={handleAppleClick}
                     onRegisterClick={handleRegisterClick}
+                    onEmailClick={handleEmailClick}
                 />
             )}
             {currPanel === 'TOS' && <MainTosPanel onAccepted={handleTos} />}
@@ -146,6 +176,21 @@ export const MainLoginPage = () => {
                 <MainSubCategoryPanel
                     selectedMainCategoryIds={selectedMainCategoryIds}
                     handleNextClick={handleSub}
+                />
+            )}
+            {currPanel === 'REGISTER' && (
+                <MainEmailRegisterPanel
+                    onKakaoClick={handleKakaoClick}
+                    handleNextClick={handleEmailRegisterComplete}
+                    currTos={currTos}
+                    authStoreLogin={authStoreLogin}
+                />
+            )}
+            {currPanel === 'EMAIL' && (
+                <MainEmailLoginPanel
+                    onKakaoClick={handleKakaoClick}
+                    authStoreLogin={authStoreLogin}
+                    handleLoginSuccess={handleLoginSuccess}
                 />
             )}
         </div>

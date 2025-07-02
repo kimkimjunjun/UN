@@ -1,7 +1,4 @@
 import Logo from '@/assets/images/main/logo_ver2.svg'
-import KakaoIcon from '@/assets/icons/kakao_icon.svg'
-import GoogleIcon from '@/assets/icons/google_icon.svg'
-import AppleIcon from '@/assets/icons/apple_icon.svg'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { twMerge } from 'tailwind-merge'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
@@ -13,6 +10,7 @@ type MainLoginPanelProps = {
     onGoogleClick?: () => void
     onAppleClick?: () => void
     onRegisterClick?: () => void
+    onEmailClick: () => void
 }
 
 export const MainLoginPanel = ({
@@ -20,7 +18,8 @@ export const MainLoginPanel = ({
     onKakaoClick,
     onGoogleClick,
     onAppleClick,
-    onRegisterClick
+    onRegisterClick,
+    onEmailClick
 }: MainLoginPanelProps) => {
     return (
         <div
@@ -109,6 +108,13 @@ export const MainLoginPanel = ({
                             }
                             onClick={onAppleClick}
                         />
+                        <UrButton
+                            className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-ur-gray-scale-400 relative h-[55px]`}
+                            variant={'solid-neutral'}
+                            text={'이메일로 로그인'}
+                            textVariant="title-xs"
+                            onClick={onEmailClick}
+                        />
                     </div>
                 </div>
             </div>
@@ -122,7 +128,7 @@ export const MainLoginPanel = ({
                     <UrText
                         text={'이메일로 회원가입하기'}
                         variant={'body-l'}
-                        className={`text-ur-gray-scale-900 underline`}
+                        className={`text-ur-gray-scale-900 cursor-pointer underline`}
                     />
                 </div>
             </div>

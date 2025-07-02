@@ -455,7 +455,10 @@ export const MypagePage = () => {
                     maxRows={24}
                     rows={1}
                     className="mt-2"
-                    onFocus={() => setSelected('ETC')}
+                    onFocus={() => {
+                        setSelected('ETC')
+                        setError('')
+                    }}
                     error={error}
                 />
             </UrModal>

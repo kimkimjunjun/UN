@@ -45,6 +45,40 @@ export const loginRequest = async (
 }
 
 /**
+ * 로그인 (basic(이메일) signin)
+ * @returns {TokenResponse} or null on error
+ */
+export const basicLoginRequest = async (
+    loginId: string,
+    password: string,
+    deviceId: string
+): Promise<TokenResponse | null> => {
+    const url = `${API_BASE_URL}/api/auth/signin/basic`
+    const body = {
+        loginId,
+        password,
+        device: { deviceId, os: 'ANDROID', type: 'PC' as const }
+    }
+
+    try {
+        const res = await axios.post<TokenResponse>(url, body, {
+            headers: { 'Content-Type': 'application/json' }
+        })
+        return res.data
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Basic SignIn API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected signin error:', error)
+        }
+        return null
+    }
+}
+
+/**
  * 회원가입 (소셜 signup)
  * @returns {TokenResponse} or null on error
  */
@@ -63,6 +97,56 @@ export const signupRequest = async (
     const body = {
         loginType,
         idToken,
+        device: { deviceId, os: 'ANDROID', type: 'PC' as const },
+        termInfo: {
+            serviceConsent: tosAgreements.isServiceTosAccepted,
+            privatePolicyConsent: tosAgreements.isPersonalInfoAccepted,
+            ageOver14: tosAgreements.isOver14,
+            serviceNotification: tosAgreements.isNotifyAccepted
+        }
+    }
+
+    try {
+        const res = await axios.post<TokenResponse>(url, body, {
+            headers: { 'Content-Type': 'application/json' }
+        })
+        return res.data
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+            console.error(
+                'Signup API error:',
+                error.response?.data || error.message
+            )
+        } else {
+            console.error('Unexpected signup error:', error)
+        }
+        return null
+    }
+}
+
+/**
+ * 회원가입 (basic(이메일) signup)
+ * @returns {TokenResponse} or null on error
+ */
+export const basicSignupRequest = async (
+    loginId: string,
+    password: string,
+    email: string,
+    nickname: string,
+    deviceId: string,
+    tosAgreements: TosAgreements = {
+        isServiceTosAccepted: true,
+        isPersonalInfoAccepted: true,
+        isOver14: true,
+        isNotifyAccepted: true
+    }
+): Promise<TokenResponse | null> => {
+    const url = `${API_BASE_URL}/api/auth/signup/basic`
+    const body = {
+        loginId,
+        password,
+        email,
+        nickname,
         device: { deviceId, os: 'ANDROID', type: 'PC' as const },
         termInfo: {
             serviceConsent: tosAgreements.isServiceTosAccepted,
