@@ -16,15 +16,15 @@ export default defineConfig(({ mode }) => {
         },
         server: {
             host: '0.0.0.0',
-            port: parseInt(env.PORT || '80'),
-            proxy: {
-                '/api': {
-                    target: 'https://dev.unretired.co.kr',
-                    changeOrigin: true,
-                    secure: false,
-                    rewrite: (path) => path.replace(/^\/api/, '')
-                }
-            }
+            port: parseInt(env.PORT || '80')
+            // proxy: {
+            //     '/api': {
+            //         target: 'https://dev.unretired.co.kr',
+            //         changeOrigin: true,
+            //         secure: false,
+            //         rewrite: (path) => path.replace(/^\/api/, '')
+            //     }
+            // }
         }
     }
 })

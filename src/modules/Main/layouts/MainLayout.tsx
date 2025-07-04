@@ -23,14 +23,14 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     const isMobile = windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
 
     const handleAlarmClick = useCallback(() => {
-        alert('Notifications noop')
-    }, [])
+        alert('Notifications noop - Logging out')
+        // TODO: Temp for dev
+        logout()
+    }, [logout])
 
     const handleProfileClick = useCallback(() => {
-        //TODO: Temp for dev
-        //logout()
         navigate('/main/mypage')
-    }, []) //logout
+    }, [navigate])
 
     const navItems: MainNavMenuItem[] = [
         {

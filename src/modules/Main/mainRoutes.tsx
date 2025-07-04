@@ -9,7 +9,6 @@ import { MypageModifyNicknamePage } from './pages/mypage/MypageModifyNicknamePag
 import { MypageMyCouponPage } from './pages/mypage/MypageMyCouponPage'
 import { PaymentHistoryPage } from './pages/mypage/PaymentHistoryPage'
 import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
-import { LecturePaymentBillingPage } from './pages/lecture/LecturePaymentBillingPage'
 import { LecturePaymentSuccessPage } from './pages/lecture/LecturePaymentSuccessPage'
 import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
 import { StoragePage } from './pages/storage/StoragePage'
