@@ -1,6 +1,4 @@
 import api from '@/lib/api.ts'
-import { CONFIG } from '@/services/config'
-import axios, { AxiosResponse } from 'axios'
 
 export type UrCategory = {
     mainCategoryId: number
@@ -98,6 +96,49 @@ export type CourseUnitVideoData = {
     cloudFrontCookies?: HLSSignedCookies
 }
 
+// CourseCategoryDisplay
+export type UrCourseCategoryDisplay = {
+    id: number
+    name: string
+}
+
+// SimpleUnit
+export type UrCourseUnit = {
+    unitId: number
+    title: string
+    isPreview: boolean
+    runningTime: number
+}
+
+// SimplePaidCourse
+export type UrPaidCourse = {
+    courseId: number
+    mainTitle: string
+    subTitle: string
+    thumbnailUrl: string
+    category: UrCourseCategoryDisplay
+    currentWatchingUnit: UrCourseUnit | null
+}
+
+// SimpleCourseLike
+export type UrLikedCourse = Omit<UrPaidCourse, 'currentWatchingUnit'>
+
+export const fetchPaidCourses = async () => {
+    const response = await api.get<{ courses: UrPaidCourse[] }>(
+        `/api/paid-courses`
+    )
+    console.log('fetchPaidCourses', response.data.courses)
+    return response.data.courses
+}
+
+export const fetchLikedCourses = async () => {
+    const response = await api.get<{ courses: UrLikedCourse[] }>(
+        `/api/course-likes`
+    )
+    console.log('course-likes', response.data.courses)
+    return response.data.courses
+}
+
 export const fetchCourses = async () => {
     const response = await api.get<CoursesResponse>(`/api/courses`)
     return response.data.courses.map((c) => {
@@ -164,13 +205,14 @@ export const unsubscribeCreator = async (creatorId: number) => {
     return response.data
 }
 
-export const likeCourse = async (courseId: number) => {
+export const postLikeCourse = async (courseId: number) => {
     const response = await api.post(`/api/courses/like/${courseId}`)
     return response.data
 }
 
-export const unlikeCourse = async (courseId: number) => {
+export const postUnlikeCourse = async (courseId: number) => {
     const response = await api.delete(`/api/courses/like/${courseId}`)
+    console.log('postUnlikeCourse response', response)
     return response.data
 }
 

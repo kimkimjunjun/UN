@@ -19,7 +19,7 @@ export const UrCourseCard = ({
 }: UrCourseCardProps) => {
     const breakpoint = useBreakpoint()
     const widthStyle = widthStyles[size]
-    const heightStyle = heightStyles[size]
+    // const heightStyle = heightStyles[size]
     const imgHeightStyle = imgHeightStyles[size]
 
     return (
@@ -27,7 +27,8 @@ export const UrCourseCard = ({
             className={twMerge(
                 'flex shrink-0 flex-col gap-[8px]',
                 'cursor-pointer transition-opacity',
-                widthStyle
+                widthStyle,
+                className
             )}
             onClick={() => {
                 onClick?.(`${course.courseId}`)

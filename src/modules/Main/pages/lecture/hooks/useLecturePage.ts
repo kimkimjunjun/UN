@@ -4,8 +4,8 @@ import {
     fetchCourseDetail,
     subscribeCreator,
     unsubscribeCreator,
-    likeCourse,
-    unlikeCourse,
+    postLikeCourse,
+    postUnlikeCourse,
     getCourseUnitVideo,
     verifyPayment,
     successPayment,
@@ -30,11 +30,11 @@ const unsubscribeCreatorApi = async (creatorId: number): Promise<void> => {
 }
 
 const likeCourseApi = async (courseId: number): Promise<void> => {
-    return likeCourse(courseId)
+    return postLikeCourse(courseId)
 }
 
 const unlikeCourseApi = async (courseId: number): Promise<void> => {
-    return unlikeCourse(courseId)
+    return postUnlikeCourse(courseId)
 }
 
 // getCourseUnitVideo API 호출 함수
