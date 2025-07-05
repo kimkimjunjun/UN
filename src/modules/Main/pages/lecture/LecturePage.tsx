@@ -5,15 +5,18 @@ import { UrChip } from '@/components/unretired/UrChip'
 import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText'
 import { UrButton } from '@/components/unretired/UrButton'
-import { MdAdd } from 'react-icons/md'
 import { IoPlayCircleOutline } from 'react-icons/io5'
-import { FaCheck } from 'react-icons/fa6'
 import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate, useParams } from 'react-router-dom'
 import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
 import { CourseUnitVideoData } from '../../services/mainService'
+// 구독버튼 관련
+// import { MdAdd } from 'react-icons/md'
+// import { UrCard } from '@/components/unretired/UrCard'
+// import { UrTextArea } from '@/components/unretired/UrTextArea'
+// import { FaCheck } from 'react-icons/fa6'
 
 export const LecturePage = () => {
     const {
@@ -53,16 +56,16 @@ export const LecturePage = () => {
     const handleUnitClick = (episodeId: number, unitId: number) => {
         setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
     }
-
-    const onSubscribe = () => {
-        if (courseDetail) {
-            if (courseDetail.isSubscribe) {
-                unsubscribeCreator(courseDetail.creator.creatorId)
-            } else {
-                subscribeCreator(courseDetail.creator.creatorId)
-            }
-        }
-    }
+    // 구독 버튼 핸들러
+    // const onSubscribe = () => {
+    //     if (courseDetail) {
+    //         if (courseDetail.isSubscribe) {
+    //             unsubscribeCreator(courseDetail.creator.creatorId)
+    //         } else {
+    //             subscribeCreator(courseDetail.creator.creatorId)
+    //         }
+    //     }
+    // }
 
     const onClickLike = () => {
         if (courseDetail) {
@@ -163,7 +166,8 @@ export const LecturePage = () => {
                                 />
                             </div>
                         </div>
-                        <UrButton
+                        {/* 커뮤니티 활성화 이후 적용될 ui */}
+                        {/* <UrButton
                             text={courseDetail?.isSubscribe ? '구독중' : '구독'}
                             variant={
                                 courseDetail?.isSubscribe
@@ -178,7 +182,7 @@ export const LecturePage = () => {
                             )}
                             leading={courseDetail?.isSubscribe ? '' : <MdAdd />}
                             onClick={onSubscribe}
-                        />
+                        /> */}
                     </div>
                     <UrText text={courseDetail.description} variant="body-l" />
                     <div className="flex flex-row items-center gap-[4px]">
@@ -244,37 +248,79 @@ export const LecturePage = () => {
                 </div>
 
                 {/* 강연 소개 섹션 */}
-                <section ref={introRef} className="flex flex-col gap-[24px]">
-                    <UrText
-                        text={`콘텐츠 소개`}
-                        variant="title-s"
-                        className="text-ur-gray-scale-900"
-                    />
-                    <div className="flex flex-col gap-[8px]">
-                        <div className="flex flex-row gap-[4px]">
-                            <FaCheck className="h-[24px] w-[24px]" />
-                            <UrText
+                <section ref={introRef} className="flex flex-col gap-[40px]">
+                    <div className="flex flex-col gap-[24px]">
+                        <UrText
+                            text={`콘텐츠 소개`}
+                            variant="title-s"
+                            className="text-ur-gray-scale-900"
+                        />
+                        <div className="flex flex-col gap-[8px]">
+                            <div className="flex flex-row gap-[4px]">
+                                {/* <FaCheck className="h-[24px] w-[24px]" /> */}
+                                {/* <UrText
                                 text="강의를 기획하게 된 이유?"
                                 variant="title-xs"
                                 className="text-ur-gray-scale-900"
-                            />
-                        </div>
-                        <UrText
-                            text={courseDetail.reason}
-                            variant="body-l"
-                            className="text-ur-gray-scale-900"
-                        />
-                    </div>
-                    <div className="flex flex-col gap-[8px]">
-                        <div className="flex flex-row gap-[4px]">
-                            <FaCheck className="h-[24px] w-[24px]" />
+                            /> */}
+                            </div>
                             <UrText
-                                text="강의가 제공해줄 수 있는 혜택"
-                                variant="title-xs"
+                                text={courseDetail.reason}
+                                variant="body-l"
                                 className="text-ur-gray-scale-900"
                             />
                         </div>
-                        <ul className="">
+                    </div>
+                    <div className="flex flex-col gap-[8px]">
+                        <div className="flex flex-col gap-[24px]">
+                            <UrText
+                                text="콘텐츠 학습목표"
+                                variant="title-s"
+                                className="text-ur-gray-scale-900"
+                            />
+                            <div className="flex w-full flex-row flex-wrap content-center items-center gap-[12px]">
+                                {courseDetail.benefit
+                                    .split('\n')
+                                    .filter((it) => it.trim() !== '')
+                                    .map((item, index) => (
+                                        <div
+                                            key={index}
+                                            className="border-ur-primary-1 box-border flex min-h-[148px] w-[228px] flex-col items-center gap-[12px] rounded-[16px] border-[2px] px-[8px] py-[16px]"
+                                        >
+                                            <UrText
+                                                variant="title-xxs"
+                                                text={`Benefit ${index + 1}`}
+                                                className="text-ur-primary-1 rounded-[4px] bg-[#edeffd] px-[16px] py-[4px]"
+                                            ></UrText>
+                                            <div className="flex w-[196px] flex-col items-center text-center break-words whitespace-normal">
+                                                {item
+                                                    .split(', ')
+                                                    .map(
+                                                        (
+                                                            paragraph,
+                                                            idx,
+                                                            arr
+                                                        ) => (
+                                                            <UrText
+                                                                key={idx}
+                                                                className="w-[196px] px-[30px] text-center break-keep whitespace-normal"
+                                                                text={
+                                                                    idx ===
+                                                                    arr.length -
+                                                                        1
+                                                                        ? paragraph
+                                                                        : `${paragraph},`
+                                                                }
+                                                            />
+                                                        )
+                                                    )}
+                                            </div>
+                                        </div>
+                                    ))}
+                            </div>
+                        </div>
+
+                        {/* <ul className="">
                             {courseDetail.benefit
                                 .split('\n')
                                 .filter((it) => it.trim() !== '')
@@ -290,7 +336,7 @@ export const LecturePage = () => {
                                         />
                                     </li>
                                 ))}
-                        </ul>
+                        </ul> */}
                     </div>
                 </section>
 
@@ -321,13 +367,16 @@ export const LecturePage = () => {
                                             />
                                             {episode.isPrologue ? (
                                                 <UrText
-                                                    text={`"${episode.units[0]?.title}"`}
+                                                    text={`"${episode.units[0]?.title.replace(/\s*-\s*/g, ' - ')}"`}
                                                     variant="title-xs"
                                                     className="text-ur-gray-scale-900"
                                                 />
                                             ) : (
                                                 <UrText
-                                                    text={episode.name}
+                                                    text={episode.name.replace(
+                                                        /\s*-\s*/g,
+                                                        ' - '
+                                                    )}
                                                     variant="title-xs"
                                                     className="text-ur-gray-scale-900"
                                                 />
@@ -426,7 +475,7 @@ export const LecturePage = () => {
                                 />
                             </div>
                         </div>
-                        <UrButton
+                        {/* <UrButton
                             text={courseDetail?.isSubscribe ? '구독중' : '구독'}
                             variant={
                                 courseDetail?.isSubscribe
@@ -441,7 +490,7 @@ export const LecturePage = () => {
                             )}
                             leading={courseDetail?.isSubscribe ? '' : <MdAdd />}
                             onClick={onSubscribe}
-                        />
+                        /> */}
                     </div>
 
                     {/* 경력 섹션 */}
@@ -454,7 +503,7 @@ export const LecturePage = () => {
                                         key={`desc-${index}`}
                                     >
                                         <UrText
-                                            text={`${index === 0 ? '🏃‍♂️ ' : index === 1 ? '👍 ' : ''}${desc.title}`}
+                                            text={`${index === 0 ? '🏃‍♂️ ' : index === 1 ? '👍 ' : ''}${desc.title === '장점' ? '나의 자랑거리' : `${desc.title}`}`}
                                             variant="title-xs"
                                             className="text-ur-gray-scale-900"
                                         />

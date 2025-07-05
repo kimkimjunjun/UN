@@ -1,7 +1,7 @@
 import { twMerge } from 'tailwind-merge'
 import { UrText, UrTextVariant } from '@/components/unretired/UrText.tsx'
 import { useCallback } from 'react'
-import { MdCheck, MdRemove } from 'react-icons/md'
+import UrIcon from './UrIcon'
 
 type UrCheckboxProps = {
     className?: string
@@ -53,13 +53,34 @@ export const UrCheckbox = ({
                 className={twMerge(
                     `flex h-[24px] w-[24px] flex-row items-center justify-center rounded-[4px] p-[2px] text-black`,
                     'transition-[colors, opacity] duration-200 ease-in-out',
-                    !disabled && 'cursor-pointer hover:opacity-90',
-                    indicatorColorStyle,
-                    indicatorStyle
+                    !disabled && 'cursor-pointer hover:opacity-90'
+                    // indicatorColorStyle,
+                    // indicatorStyle
                 )}
                 onClick={handleCheckedChange}
             >
-                {disabled ? <MdRemove /> : <MdCheck />}
+                {checked && !disabled && (
+                    <UrIcon name="checkbox_enabled_icon" />
+                )}
+                {!checked && !disabled && (
+                    <UrIcon
+                        name={
+                            variant === 'secondary'
+                                ? 'agreement_checkbox_empty_icon'
+                                : 'checkbox_empty_icon'
+                        }
+                    />
+                )}
+                {disabled && (
+                    <UrIcon
+                        name={
+                            variant === 'secondary'
+                                ? 'agreement_checkbox_empty_icon'
+                                : 'checkbox_empty_icon'
+                        }
+                        className="opacity-40"
+                    />
+                )}
             </div>
             <label>
                 <UrText

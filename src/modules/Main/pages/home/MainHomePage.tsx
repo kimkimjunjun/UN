@@ -95,7 +95,9 @@ export const MainHomePage = () => {
                             onCategorySelected={handleCategorySelected}
                         />
                     }
+                    more={true}
                 />
+
                 <div
                     className={`flex flex-row flex-wrap gap-x-[24px] gap-y-[8px]`}
                 >

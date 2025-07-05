@@ -10,6 +10,7 @@ type UrCoursesSectionProps = {
     title?: string
     filterBar?: ReactNode
     itemSize?: 'lg' | 'md' | 'sm'
+    more?: boolean
 }
 
 export const UrCoursesSection = ({
@@ -17,7 +18,8 @@ export const UrCoursesSection = ({
     courses,
     title,
     filterBar,
-    itemSize = 'lg'
+    itemSize = 'lg',
+    more
 }: UrCoursesSectionProps) => {
     return (
         <div
@@ -26,7 +28,17 @@ export const UrCoursesSection = ({
                 className
             )}
         >
-            {title && <UrText text={title} variant={'title-m'} />}
+            <div className={more ? 'flex flex-row items-center' : ''}>
+                {title && <UrText text={title} variant={'title-m'} />}
+                {more && (
+                    <UrText
+                        text={'더보기'}
+                        variant="title-xxs"
+                        className="ml-auto cursor-pointer"
+                    />
+                )}
+            </div>
+
             {filterBar && filterBar}
             {courses.length > 0 ? (
                 <UrCourseCarousel courses={courses} itemSize={itemSize} />

@@ -98,14 +98,16 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                     {/*Service TOS*/}
                     <div
                         className={`border-b-ur-gray-scale-300 flex cursor-pointer flex-row justify-between gap-[200px] border-b-[1.5px] py-[16px]`}
-                        onClick={() =>
-                            window.open(
-                                'https://amused-cell-b5b.notion.site/1a3c2c93536980b7818cfcddb0b27570?source=copy_link',
-                                '_blank'
-                            )
-                        }
                     >
-                        <div className={`flex flex-row gap-[10px]`}>
+                        <div
+                            className={`flex flex-row gap-[10px]`}
+                            onClick={() =>
+                                window.open(
+                                    'https://amused-cell-b5b.notion.site/1a3c2c93536980b7818cfcddb0b27570?source=copy_link',
+                                    '_blank'
+                                )
+                            }
+                        >
                             <UrText
                                 text={'필수'}
                                 variant={'body-m'}
@@ -133,14 +135,16 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                     {/*Personal Info*/}
                     <div
                         className={`border-b-ur-gray-scale-300 flex cursor-pointer flex-row justify-between gap-[200px] border-b-[1.5px] py-[16px]`}
-                        onClick={() =>
-                            window.open(
-                                'https://amused-cell-b5b.notion.site/1a3c2c935369806698f2ff7fd958cb44?source=copy_link',
-                                '_blank'
-                            )
-                        }
                     >
-                        <div className={`flex flex-row gap-[10px]`}>
+                        <div
+                            className={`flex flex-row gap-[10px]`}
+                            onClick={() =>
+                                window.open(
+                                    'https://amused-cell-b5b.notion.site/1a3c2c935369806698f2ff7fd958cb44?source=copy_link',
+                                    '_blank'
+                                )
+                            }
+                        >
                             <UrText
                                 text={'필수'}
                                 variant={'body-m'}
@@ -168,14 +172,16 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                     {/*Over 14*/}
                     <div
                         className={`border-b-ur-gray-scale-300 flex cursor-pointer flex-row justify-between gap-[200px] border-b-[1.5px] py-[16px]`}
-                        onClick={() =>
-                            window.open(
-                                'https://amused-cell-b5b.notion.site/14-1a3c2c93536980fb9556c8e87f786d2c?source=copy_link',
-                                '_blank'
-                            )
-                        }
                     >
-                        <div className={`flex flex-row gap-[10px]`}>
+                        <div
+                            className={`flex flex-row gap-[10px]`}
+                            onClick={() =>
+                                window.open(
+                                    'https://amused-cell-b5b.notion.site/14-1a3c2c93536980fb9556c8e87f786d2c?source=copy_link',
+                                    '_blank'
+                                )
+                            }
+                        >
                             <UrText
                                 text={'필수'}
                                 variant={'body-m'}
@@ -202,14 +208,16 @@ export const MainTosPanel = ({ className, onAccepted }: MainTosPanelProps) => {
                     </div>
                     <div
                         className={`border-b-ur-gray-scale-300 flex cursor-pointer flex-row justify-between gap-[200px] border-b-[1.5px] py-[16px]`}
-                        onClick={() =>
-                            window.open(
-                                'https://amused-cell-b5b.notion.site/1a3c2c93536980e99534ca42029697ec?source=copy_link',
-                                '_blank'
-                            )
-                        }
                     >
-                        <div className={`flex flex-row gap-[10px]`}>
+                        <div
+                            className={`flex flex-row gap-[10px]`}
+                            onClick={() =>
+                                window.open(
+                                    'https://amused-cell-b5b.notion.site/1a3c2c93536980e99534ca42029697ec?source=copy_link',
+                                    '_blank'
+                                )
+                            }
+                        >
                             <UrText
                                 text={'선택'}
                                 variant={'body-m'}

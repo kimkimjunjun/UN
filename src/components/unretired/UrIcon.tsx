@@ -25,6 +25,10 @@ export type UrSvgIconName =
     | 'prev_icon'
     | 'photo_icon'
     | 'close_icon'
+    | 'settings_icon'
+    | 'checkbox_empty_icon'
+    | 'checkbox_enabled_icon'
+    | 'agreement_checkbox_empty_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons

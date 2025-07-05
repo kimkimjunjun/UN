@@ -238,7 +238,7 @@ export const MypagePage = () => {
                                 className="bg-ur-primary text-ur-gray-scale-100 absolute right-0 bottom-0 left-0 mx-auto h-[20px] w-fit rounded-[4px] px-[4px] py-[2px]"
                             />
                         </div>
-                        <div className="flex w-full flex-row items-center">
+                        <div className="relative flex w-full flex-row items-center">
                             {(() => {
                                 const levels = [
                                     '입문',
@@ -264,6 +264,9 @@ export const MypagePage = () => {
                                             <UrText
                                                 text={level}
                                                 variant="title-xs"
+                                                className={
+                                                    'text-ur-gray-scale-500'
+                                                }
                                             />
                                         </div>
                                         {idx < levels.length - 1 && (
@@ -272,6 +275,16 @@ export const MypagePage = () => {
                                     </div>
                                 ))
                             })()}
+                            <div className="absolute -inset-4 z-1 rounded-[16px] bg-black opacity-30"></div>
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <UrText
+                                    variant={'title-xxs'}
+                                    text={
+                                        '더 나은 학습 경험을 위해 레벨업 시스템을 준비중이에요!'
+                                    }
+                                    className="text-ur-gray-scale-100 z-20"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -316,7 +329,9 @@ export const MypagePage = () => {
                 </div>
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
-                    onClick={() => {}}
+                    onClick={() => {
+                        window.open('https://pf.kakao.com/_xhFcBn')
+                    }}
                 >
                     <UrText
                         text="1:1 문의"
