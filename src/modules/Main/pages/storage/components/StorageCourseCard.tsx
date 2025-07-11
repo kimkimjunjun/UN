@@ -19,7 +19,7 @@ export const StorageCourseCard = ({
     return (
         <div
             className={twMerge(
-                'border-ur-gray-scale border-ur-gray-scale-400 flex cursor-pointer flex-row gap-[12px] rounded-[12px] border-[1px] px-[12px] py-[16px]',
+                'border-ur-gray-scale flex cursor-pointer flex-row gap-[12px] rounded-[12px] border-[1px] px-[12px] py-[16px]',
                 'hover:opacity-80',
                 'transition-opacity duration-200 ease-in-out',
                 className
