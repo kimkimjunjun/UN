@@ -1,7 +1,7 @@
-import { twMerge } from 'tailwind-merge'
 import { UrLikedCourse } from '@/modules/Main/services/mainService.ts'
-import { UrText } from '@/components/unretired/UrText.tsx'
+import { twMerge } from 'tailwind-merge'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
+import { UrText } from '@/components/unretired/UrText.tsx'
 
 type StorageCourseCardProps = {
     className?: string
@@ -20,6 +20,8 @@ export const StorageCourseCard = ({
         <div
             className={twMerge(
                 'border-ur-gray-scale border-ur-gray-scale-400 flex cursor-pointer flex-row gap-[12px] rounded-[12px] border-[1px] px-[12px] py-[16px]',
+                'hover:opacity-80',
+                'transition-opacity duration-200 ease-in-out',
                 className
             )}
             onClick={() => onCourseClick?.(course.courseId)}

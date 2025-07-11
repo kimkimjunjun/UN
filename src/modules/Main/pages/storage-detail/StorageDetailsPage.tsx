@@ -1,10 +1,11 @@
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useStorageDetailsPage } from '@/modules/Main/pages/storage-detail/hooks/useStorageDetailsPage.ts'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { UrLoadingSpinner } from '@/modules/Main/components/UrLoadingSpinner.tsx'
 import { CourseEpisodeCard } from '@/modules/Main/pages/storage-detail/components/CourseEpisodeCard.tsx'
 import { useCallback, useEffect, useState } from 'react'
+import { twMerge } from 'tailwind-merge'
 
 export const StorageDetailsPage = () => {
     const { courseId } = useParams<{ courseId: string }>()
@@ -12,6 +13,7 @@ export const StorageDetailsPage = () => {
     const [selectedEpisodeId, setSelectedEpisodeId] = useState<
         number | undefined
     >(undefined)
+    const navigate = useNavigate()
 
     useEffect(() => {
         if (!courseDetails || courseDetails.episodes.length <= 0) {
@@ -20,7 +22,10 @@ export const StorageDetailsPage = () => {
         }
         setSelectedEpisodeId(courseDetails.episodes[0].episodeId)
     }, [courseDetails])
-    console.log('courseDetails', courseDetails)
+
+    const handleBackClick = useCallback(() => {
+        navigate('/main/storage')
+    }, [navigate])
 
     const handleToggleExpanded = useCallback((episodeId: number) => {
         setSelectedEpisodeId((prev) => {
@@ -43,13 +48,24 @@ export const StorageDetailsPage = () => {
                 <div
                     className={`text-ur-gray-scale-900 flex w-full max-w-[680px] flex-col gap-[24px] px-[16px] py-[40px]`}
                 >
-                    <div className={`flex flex-row gap-[16px]`}>
-                        <UrIcon name={'MdChevronLeft'} size={24} />
-                        <UrText
-                            text={courseDetails.mainTitle}
-                            variant={'title-s'}
-                        />
-                    </div>
+                    <button
+                        className={twMerge(
+                            `w-fit cursor-pointer`,
+                            `hover:opacity-70`,
+                            `transition-opacity duration-200 ease-in-out`
+                        )}
+                        onClick={handleBackClick}
+                    >
+                        <div
+                            className={`flex flex-row items-center gap-[16px]`}
+                        >
+                            <UrIcon name={'MdChevronLeft'} size={24} />
+                            <UrText
+                                text={courseDetails.mainTitle}
+                                variant={'title-s'}
+                            />
+                        </div>
+                    </button>
                     <div
                         className={`bg-ur-blue-scale-50 flex w-full flex-row items-center gap-[16px] rounded-[8px] p-[24px]`}
                     >
