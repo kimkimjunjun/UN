@@ -52,7 +52,7 @@ export const StoragePage = () => {
                                     : 'text-ur-gray-scale-600'
                             }`}
                         >
-                            <UrText text={`찜한 콘텐츠`} variant="title-xs" />
+                            <UrText text={`찜한 콘텐츠`} variant={'title-xs'} />
                         </button>
                         <div
                             className="bg-ur-primary absolute bottom-0 h-[2px] transition-all duration-300 ease-in-out"

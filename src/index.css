@@ -74,12 +74,14 @@ body,
     --color-ur-grey-3: #242323;
     --color-ur-grey-4: #333333;
     --color-ur-blue-1: #4059f7;
+    --color-ur-blue-scale-50: #edeffd;
     --color-ur-blue-scale-100: #dae0fb;
     --color-ur-orange-1: #f6922e;
     --color-ur-white-45: rgba(248, 248, 248, 0.45);
     --color-ur-white-25: rgba(248, 248, 248, 0.25);
     --color-ur-black-40: rgba(0, 0, 0, 0.4);
     --color-ur-black-85: rgba(0, 0, 0, 0.85);
+    --color-ur-gray-scale: #dddddd;
     --color-ur-gray-scale-100: #ffffff;
     --color-ur-gray-scale-150: #fafafa;
     --color-ur-gray-scale-200: #f5f5f5;
@@ -119,7 +121,7 @@ body,
 
     .ur-text-body-l {
         line-height: 1.5;
-        font-weight: 500;
+        font-weight: 400;
         font-size: 16px;
     }
 
