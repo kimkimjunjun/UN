@@ -13,6 +13,7 @@ import { LecturePaymentSuccessPage } from './pages/lecture/LecturePaymentSuccess
 import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
 import { StoragePage } from './pages/storage/StoragePage'
 import { LectureVideoPage } from './pages/video/LectureVideoPage'
+import { StorageDetailsPage } from '@/modules/Main/pages/storage-detail/StorageDetailsPage.tsx'
 
 const NotFoundPage = () => {
     return (
@@ -124,6 +125,16 @@ export const mainRoutes = (
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <StoragePage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route
+            path={`/main/storage/:courseId`}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <StorageDetailsPage />
                     </MainProtectedRoute>
                 </MainLayout>
             }
