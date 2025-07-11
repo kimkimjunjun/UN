@@ -29,6 +29,9 @@ export type UrSvgIconName =
     | 'checkbox_empty_icon'
     | 'checkbox_enabled_icon'
     | 'agreement_checkbox_empty_icon'
+    | 'video_next_icon'
+    | 'video_prev_icon'
+    | 'down_s_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons

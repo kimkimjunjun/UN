@@ -6,20 +6,23 @@ import UrIcon from '@/components/unretired/UrIcon.tsx'
 type StorageCourseCardProps = {
     className?: string
     course: UrLikedCourse
+    onCourseClick?: (courseId: number) => void
     onRemoveClick?: (courseId: number) => void
 }
 
 export const StorageCourseCard = ({
     className,
     course,
+    onCourseClick,
     onRemoveClick
 }: StorageCourseCardProps) => {
     return (
         <div
             className={twMerge(
-                'border-ur-gray-scale border-ur-gray-scale-400 flex flex-row gap-[12px] rounded-[12px] border-[1px] px-[12px] py-[16px]',
+                'border-ur-gray-scale border-ur-gray-scale-400 flex cursor-pointer flex-row gap-[12px] rounded-[12px] border-[1px] px-[12px] py-[16px]',
                 className
             )}
+            onClick={() => onCourseClick?.(course.courseId)}
         >
             <div
                 className={`relative h-[92px] w-[92px] overflow-clip rounded-[8px]`}

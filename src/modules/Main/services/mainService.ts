@@ -40,7 +40,7 @@ type UrUnit = {
     runningTime: number
 }
 
-type UrEpisode = {
+export type UrEpisode = {
     episodeId: number
     name: string
     sequence: number

@@ -7,11 +7,13 @@ import { StorageCourseCard } from '@/modules/Main/pages/storage/components/Stora
 type StoragePaidCoursesSectionProps = {
     className?: string
     paidCourses: UrPaidCourse[] | undefined
+    onNavigateCourse?: (courseId: number) => void
 }
 
 export const StoragePaidCoursesSection = ({
     className,
-    paidCourses
+    paidCourses,
+    onNavigateCourse
 }: StoragePaidCoursesSectionProps) => {
     return (
         <div
@@ -30,6 +32,7 @@ export const StoragePaidCoursesSection = ({
                                 <StorageCourseCard
                                     key={`${course.courseId}_${index}`}
                                     course={course}
+                                    onCourseClick={onNavigateCourse}
                                 />
                             ))}
                         </div>

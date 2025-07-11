@@ -12,6 +12,7 @@ import { LecturePaymentPage } from './pages/lecture/LecturePaymentPage'
 import { LecturePaymentSuccessPage } from './pages/lecture/LecturePaymentSuccessPage'
 import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
 import { StoragePage } from './pages/storage/StoragePage'
+import { LectureVideoPage } from './pages/video/LectureVideoPage'
 
 const NotFoundPage = () => {
     return (
@@ -125,6 +126,14 @@ export const mainRoutes = (
                         <StoragePage />
                     </MainProtectedRoute>
                 </MainLayout>
+            }
+        />
+        <Route
+            path={'/main/video/:courseId'}
+            element={
+                <MainProtectedRoute>
+                    <LectureVideoPage />
+                </MainProtectedRoute>
             }
         />
         {/* 404 처리 */}

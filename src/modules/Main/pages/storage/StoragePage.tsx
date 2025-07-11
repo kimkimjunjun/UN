@@ -4,8 +4,10 @@ import { useMainStoragePage } from '@/modules/Main/pages/storage/hooks/useMainSt
 import { StoragePaidCoursesSection } from '@/modules/Main/pages/storage/sections/StoragePaidCoursesSection.tsx'
 import { StorageLikedCoursesSection } from '@/modules/Main/pages/storage/sections/StorageLikedCoursesSection.tsx'
 import { LearningProgressSection } from '@/modules/Main/pages/storage/sections/LearningProgressSection.tsx'
+import { useNavigate } from 'react-router-dom'
 
 export const StoragePage = () => {
+    const navigate = useNavigate()
     const { paidCourses, likedCourses, unlikeCourse } = useMainStoragePage()
     const [activeTab, setActiveTab] = useState<'paidCourses' | 'likedCourses'>(
         'paidCourses'
@@ -16,6 +18,13 @@ export const StoragePage = () => {
             await unlikeCourse(courseId)
         },
         [unlikeCourse]
+    )
+
+    const handleNavigateCourse = useCallback(
+        async (courseId: number) => {
+            navigate(`/main/video/${courseId}`)
+        },
+        [navigate]
     )
 
     return (
@@ -56,7 +65,10 @@ export const StoragePage = () => {
                     </div>
                 </div>
                 {activeTab === 'paidCourses' ? (
-                    <StoragePaidCoursesSection paidCourses={paidCourses} />
+                    <StoragePaidCoursesSection
+                        paidCourses={paidCourses}
+                        onNavigateCourse={handleNavigateCourse}
+                    />
                 ) : (
                     <StorageLikedCoursesSection
                         likedCourses={likedCourses}
