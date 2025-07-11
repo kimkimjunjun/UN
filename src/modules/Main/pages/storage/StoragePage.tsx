@@ -27,6 +27,13 @@ export const StoragePage = () => {
         [navigate]
     )
 
+    const handleLikedCourseClick = useCallback(
+        (courseId: number) => {
+            navigate(`/main/storage/${courseId}`)
+        },
+        [navigate]
+    )
+
     return (
         <div className="flex h-full w-full items-center justify-center">
             <div className="h-full w-full max-w-[680px] px-[16px] py-[40px]">
@@ -72,6 +79,7 @@ export const StoragePage = () => {
                 ) : (
                     <StorageLikedCoursesSection
                         likedCourses={likedCourses}
+                        onCourseClick={handleLikedCourseClick}
                         onRemoveCourse={handleRemoveCourse}
                     />
                 )}

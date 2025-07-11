@@ -7,12 +7,14 @@ import { UrLoadingSpinner } from '@/modules/Main/components/UrLoadingSpinner.tsx
 type StorageLikedCoursesSectionProps = {
     className?: string
     likedCourses: UrLikedCourse[] | undefined
+    onCourseClick?: (courseId: number) => void
     onRemoveCourse?: (courseId: number) => void
 }
 
 export const StorageLikedCoursesSection = ({
     className,
     likedCourses,
+    onCourseClick,
     onRemoveCourse
 }: StorageLikedCoursesSectionProps) => {
     return (
@@ -32,6 +34,7 @@ export const StorageLikedCoursesSection = ({
                                 <StorageCourseCard
                                     key={`${course.courseId}_${index}`}
                                     course={course}
+                                    onCourseClick={onCourseClick}
                                     onRemoveClick={onRemoveCourse}
                                 />
                             ))}
