@@ -62,9 +62,6 @@ export const UrCourseCard = ({
                 {size === 'lg' && (
                     <>
                         <div
-                            className={`absolute inset-0 z-10 bg-gradient-to-b from-transparent to-black`}
-                        />
-                        <div
                             className={
                                 'absolute start-[16px] top-[16px] z-20 flex flex-row gap-[8px]'
                             }
@@ -78,15 +75,6 @@ export const UrCourseCard = ({
                                 />
                             ))}
                         </div>
-                        <UrText
-                            className={
-                                'text-ur-white absolute right-[16px] bottom-[16px] left-[16px] z-20'
-                            }
-                            text={course.thumbnailTitle}
-                            variant={
-                                breakpoint === 'mobile' ? 'title-m' : 'title-l'
-                            }
-                        />
                     </>
                 )}
             </div>

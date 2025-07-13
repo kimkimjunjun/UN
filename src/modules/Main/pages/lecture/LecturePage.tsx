@@ -562,12 +562,21 @@ export const LecturePage = () => {
                             text={`${formatCurrency(courseDetail?.price)} 원`}
                             variant="title-s"
                         />
-                        <UrButton
-                            onClick={purchageCourse}
-                            text="구매 하기"
-                            variant="solid-primary"
-                            className="flex h-[50px] w-[240px] max-w-[240px] flex-row rounded-[12px] px-[32px] py-[12px]"
-                        />
+                        {courseDetail.isPurchased ? (
+                            <UrButton
+                                onClick={() => navigate('/main/storage')}
+                                text="보관함 가기"
+                                variant="solid-primary"
+                                className="flex h-[50px] w-[240px] max-w-[240px] flex-row rounded-[12px] px-[32px] py-[12px]"
+                            />
+                        ) : (
+                            <UrButton
+                                onClick={purchageCourse}
+                                text="구매하기"
+                                variant="solid-primary"
+                                className="flex h-[50px] w-[240px] max-w-[240px] flex-row rounded-[12px] px-[32px] py-[12px]"
+                            />
+                        )}
                     </div>
                 </div>
             </div>
