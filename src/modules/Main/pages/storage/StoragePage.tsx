@@ -29,14 +29,14 @@ export const StoragePage = () => {
 
     const handleNavigateCourse = useCallback(
         async (courseId: number) => {
-            navigate(`/main/video/${courseId}`)
+            navigate(`/main/storage/${courseId}`)
         },
         [navigate]
     )
 
     const handleLikedCourseClick = useCallback(
         (courseId: number) => {
-            navigate(`/main/storage/${courseId}`)
+            navigate(`/main/lecture/${courseId}`)
         },
         [navigate]
     )

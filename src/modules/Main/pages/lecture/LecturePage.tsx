@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
 import { UrImageCarousel } from '../../components/UrImageCarousel'
 import { UrChip } from '@/components/unretired/UrChip'
@@ -100,7 +100,7 @@ export const LecturePage = () => {
         }
 
         load()
-    }, [prologueUnitId])
+    }, [fetchUnitVideo, prologueUnitId])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
@@ -352,7 +352,9 @@ export const LecturePage = () => {
                     />
                     {courseDetail.episodes.map((episode, epIndex) => {
                         return (
-                            <div key={`episode:${episode.episodeId}`}>
+                            <div
+                                key={`episode:${episode.episodeId}_${epIndex}`}
+                            >
                                 {
                                     <div className="flex flex-col gap-[24px]">
                                         <div className="flex flex-col">
@@ -497,37 +499,33 @@ export const LecturePage = () => {
                     <div className="flex flex-col gap-[24px]">
                         {courseDetail.creator.descriptions?.map(
                             (desc, index) => (
-                                <>
-                                    <div
-                                        className="flex flex-col gap-[8px]"
-                                        key={`desc-${index}`}
-                                    >
-                                        <UrText
-                                            text={`${index === 0 ? '🏃‍♂️ ' : index === 1 ? '👍 ' : ''}${desc.title === '장점' ? '나의 자랑거리' : `${desc.title}`}`}
-                                            variant="title-xs"
-                                            className="text-ur-gray-scale-900"
-                                        />
-                                        <ul className="">
-                                            {desc.message
-                                                .split('\n')
-                                                .filter(
-                                                    (it) => it.trim() !== ''
-                                                )
-                                                .map((item, index) => (
-                                                    <li
-                                                        key={index}
-                                                        className="flex items-start"
-                                                    >
-                                                        <UrText
-                                                            text={'• ' + item}
-                                                            className="text-ur-gray-scale-900"
-                                                            variant="body-l"
-                                                        />
-                                                    </li>
-                                                ))}
-                                        </ul>
-                                    </div>
-                                </>
+                                <div
+                                    className="flex flex-col gap-[8px]"
+                                    key={`desc-${index}`}
+                                >
+                                    <UrText
+                                        text={`${index === 0 ? '🏃‍♂️ ' : index === 1 ? '👍 ' : ''}${desc.title === '장점' ? '나의 자랑거리' : `${desc.title}`}`}
+                                        variant="title-xs"
+                                        className="text-ur-gray-scale-900"
+                                    />
+                                    <ul className="">
+                                        {desc.message
+                                            .split('\n')
+                                            .filter((it) => it.trim() !== '')
+                                            .map((item, index) => (
+                                                <li
+                                                    key={index}
+                                                    className="flex items-start"
+                                                >
+                                                    <UrText
+                                                        text={'• ' + item}
+                                                        className="text-ur-gray-scale-900"
+                                                        variant="body-l"
+                                                    />
+                                                </li>
+                                            ))}
+                                    </ul>
+                                </div>
                             )
                         )}
                     </div>

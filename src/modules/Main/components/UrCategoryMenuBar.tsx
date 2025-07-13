@@ -1,7 +1,9 @@
 import { UrText } from '@/components/unretired/UrText'
 import { useMainHomePage } from '../pages/home/hooks/useMainHomePage'
-import { UrSubCategory } from '@/modules/Main/services/mainService'
+import { UrCategory, UrSubCategory } from '@/modules/Main/services/mainService'
 import { twMerge } from 'tailwind-merge'
+import { useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 // 하위 카테고리 데이터 타입 (mainCategoryId 포함 필요)
 type SubCategory = UrSubCategory & { mainCategoryId: number }
@@ -16,6 +18,14 @@ type CategoryMenuItem = {
 
 export const UrCategoryMenuBar = () => {
     const { categories } = useMainHomePage()
+    const navigate = useNavigate()
+
+    const handleClick = useCallback(
+        (category: UrCategory) => {
+            navigate(`/main/category/${category.mainCategoryId}`)
+        },
+        [navigate]
+    )
 
     if (!categories) {
         return <>카테고리를 불러오지 못했습니다.</>
@@ -29,6 +39,9 @@ export const UrCategoryMenuBar = () => {
                     <li
                         key={cat.mainCategoryId}
                         className="relative flex flex-1 cursor-pointer flex-col items-center"
+                        onClick={() => {
+                            handleClick(cat)
+                        }}
                     >
                         <div className="flex w-full items-center justify-center gap-2 font-medium text-black">
                             <div

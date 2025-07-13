@@ -14,6 +14,7 @@ import { LecturePaymentFailPage } from './pages/lecture/LecturePaymentFailPage'
 import { StoragePage } from './pages/storage/StoragePage'
 import { LectureVideoPage } from './pages/video/LectureVideoPage'
 import { StorageDetailsPage } from '@/modules/Main/pages/storage-detail/StorageDetailsPage.tsx'
+import { CategoryDetailsPage } from '@/modules/Main/pages/category-details/CategoryDetailsPage.tsx'
 
 const NotFoundPage = () => {
     return (
@@ -28,13 +29,33 @@ const NotFoundPage = () => {
 
 export const mainRoutes = (
     <>
-        <Route path={'/main/login'} element={<MainLoginPage />} />
+        <Route
+            path={'/'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <MainHomePage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
         <Route
             path={'/main'}
             element={
                 <MainLayout isFooterFixed={false}>
                     <MainProtectedRoute>
                         <MainHomePage />
+                    </MainProtectedRoute>
+                </MainLayout>
+            }
+        />
+        <Route path={'/main/login'} element={<MainLoginPage />} />
+        <Route
+            path={'/main/category/:categoryId'}
+            element={
+                <MainLayout isFooterFixed={false}>
+                    <MainProtectedRoute>
+                        <CategoryDetailsPage />
                     </MainProtectedRoute>
                 </MainLayout>
             }

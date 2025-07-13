@@ -71,6 +71,15 @@ export type UrCourseDetail = {
     tags: UrCourseTag[]
 }
 
+export type UrStorageCourseDetail = {
+    id: number
+    name: string
+    creatorId: number
+    creatorProfileImage: string
+    episodes: UrEpisode[]
+    tags: UrCourseTag[]
+}
+
 export type UrSubCategory = {
     subCategoryId: number
     name: string
@@ -198,6 +207,13 @@ export const fetchCourseCategories = async () => {
     return response.data.mainCategories
 }
 
+export const fetchCourseCategoryDetails = async (categoryId: number) => {
+    const response = await api.get(`/api/categories`, {
+        params: { categoryId }
+    })
+    return response.data
+}
+
 export const fetchCourseSubCategories = async (
     mainCategoryIds: number[]
 ): Promise<UrSubCategory[]> => {
@@ -216,6 +232,14 @@ export const fetchCourseSubCategories = async (
 
 export const fetchCourseDetail = async (courseId: number) => {
     const response = await api.get<UrCourseDetail>(`/api/courses/${courseId}`)
+    return response.data
+}
+
+export const fetchStorageCourseDetail = async (courseId: number) => {
+    const response = await api.get(
+        `/api/lecture-storage/detail/course/${courseId}`
+    )
+    console.log('STORAGE COURSE DETAIL', response.data)
     return response.data
 }
 

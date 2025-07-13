@@ -36,6 +36,14 @@ export const StorageDetailsPage = () => {
         })
     }, [])
 
+    const handleUnitSelected = useCallback(
+        (episodeId: number, unitId: number) => {
+            console.log(`Selected episode ${episodeId} and unit ${unitId}`)
+            navigate(`/main/video/${courseId}`)
+        },
+        [courseId, navigate]
+    )
+
     return (
         <div className={`flex w-full justify-center`}>
             {isLoading || !courseDetails ? (
@@ -66,31 +74,32 @@ export const StorageDetailsPage = () => {
                             />
                         </div>
                     </button>
-                    <div
-                        className={`bg-ur-blue-scale-50 flex w-full flex-row items-center gap-[16px] rounded-[8px] p-[24px]`}
-                    >
-                        <img
-                            className={`h-[36px] w-[36px]`}
-                            src={courseDetails.creator.profileUrl}
-                            alt={`creatorProfile`}
-                        />
-                        <UrText
-                            className={`whitespace-pre-wrap`}
-                            text={`잘 하고 있어요.\n오늘은 에피소드 1, 2강 들으르 차레에요!`}
-                            variant={'title-xs'}
-                        />
-                        <UrText
-                            className={`whitespace-pre-wrap text-red-600`}
-                            text={`<- 백엔드 진행 대기`}
-                            variant={'title-xs'}
-                        />
-                    </div>
+                    {/*<div*/}
+                    {/*    className={`bg-ur-blue-scale-50 flex w-full flex-row items-center gap-[16px] rounded-[8px] p-[24px]`}*/}
+                    {/*>*/}
+                    {/*    <img*/}
+                    {/*        className={`h-[36px] w-[36px]`}*/}
+                    {/*        src={courseDetails.creator.profileUrl}*/}
+                    {/*        alt={`creatorProfile`}*/}
+                    {/*    />*/}
+                    {/*    <UrText*/}
+                    {/*        className={`whitespace-pre-wrap`}*/}
+                    {/*        text={`잘 하고 있어요.\n오늘은 에피소드 1, 2강 들을 차레에요!`}*/}
+                    {/*        variant={'title-xs'}*/}
+                    {/*    />*/}
+                    {/*    <UrText*/}
+                    {/*        className={`whitespace-pre-wrap text-red-600`}*/}
+                    {/*        text={`<- 백엔드 진행 대기`}*/}
+                    {/*        variant={'title-xs'}*/}
+                    {/*    />*/}
+                    {/*</div>*/}
                     {courseDetails.episodes.map((episode) => (
                         <CourseEpisodeCard
                             key={episode.episodeId}
                             episode={episode}
                             isExpanded={selectedEpisodeId === episode.episodeId}
                             onToggleExpanded={handleToggleExpanded}
+                            onUnitSelected={handleUnitSelected}
                         />
                     ))}
                 </div>

@@ -9,17 +9,26 @@ type CourseEpisodeCardProps = {
     episode: UrEpisode
     isExpanded: boolean
     onToggleExpanded: (episodeId: number) => void
+    onUnitSelected: (episodeId: number, unitId: number) => void
 }
 
 export const CourseEpisodeCard = ({
     className,
     episode,
     isExpanded,
-    onToggleExpanded
+    onToggleExpanded,
+    onUnitSelected
 }: CourseEpisodeCardProps) => {
     const handleClick = useCallback(() => {
         onToggleExpanded(episode.episodeId)
     }, [episode.episodeId, onToggleExpanded])
+
+    const handleUnitClick = useCallback(
+        (unitId: number) => {
+            onUnitSelected(episode.episodeId, unitId)
+        },
+        [episode.episodeId, onUnitSelected]
+    )
 
     const animationSpec = 'duration-400 ease-in-out'
 
@@ -68,48 +77,60 @@ export const CourseEpisodeCard = ({
                         {episode.units.map((unit, index) => {
                             // TODO: Separate this out into a component
                             return (
-                                <div
+                                <button
                                     key={unit.unitId}
-                                    className={`flex w-full flex-row gap-[16px]`}
+                                    className={twMerge(
+                                        `cursor-pointer`,
+                                        `hover:opacity-80`,
+                                        `transition-opacity duration-200 ease-in-out`
+                                    )}
+                                    onClick={() => {
+                                        handleUnitClick(unit.unitId)
+                                    }}
                                 >
                                     <div
-                                        className={`bg-ur-gray-scale-400 relative aspect-[16/9] w-[108px] rounded-[4px]`}
+                                        key={unit.unitId}
+                                        className={`flex w-full flex-row gap-[16px]`}
                                     >
+                                        <div
+                                            className={`bg-ur-gray-scale-400 relative aspect-[16/9] w-[108px] rounded-[4px]`}
+                                        >
+                                            {/*<UrText*/}
+                                            {/*    className={*/}
+                                            {/*        'absolute top-2 left-2 text-red-600'*/}
+                                            {/*    }*/}
+                                            {/*    text={'백엔드?'}*/}
+                                            {/*/>*/}
+                                        </div>
                                         <UrText
-                                            className={
-                                                'absolute top-2 left-2 text-red-600'
-                                            }
-                                            text={'백엔드?'}
+                                            className={`flex-1`}
+                                            text={`${index + 1}. ${unit.title}`}
+                                            variant={'body-l'}
                                         />
+                                        {/*TODO: Make this component*/}
+                                        <div
+                                            className={`border-ur-primary relative flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full border-4`}
+                                        >
+                                            <UrText
+                                                text={'100'}
+                                                variant={'title-xxs'}
+                                            />
+                                            {/*<UrText*/}
+                                            {/*    className={*/}
+                                            {/*        'absolute bottom-1 text-red-600'*/}
+                                            {/*    }*/}
+                                            {/*    text={'백엔드?'}*/}
+                                            {/*/>*/}
+                                        </div>
                                     </div>
-                                    <UrText
-                                        className={`flex-1`}
-                                        text={`${index + 1}. ${unit.title}`}
-                                        variant={'body-l'}
-                                    />
-                                    {/*TODO: Make this component*/}
-                                    <div
-                                        className={`border-ur-primary relative flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full border-4`}
-                                    >
-                                        <UrText
-                                            text={'100'}
-                                            variant={'title-xxs'}
-                                        />
-                                        <UrText
-                                            className={
-                                                'absolute bottom-1 text-red-600'
-                                            }
-                                            text={'백엔드?'}
-                                        />
-                                    </div>
-                                </div>
+                                </button>
                             )
                         })}
                         <div className={`flex w-fit flex-row self-end`}>
-                            <UrText
-                                className={'text-red-600'}
-                                text={'백엔드?'}
-                            />
+                            {/*<UrText*/}
+                            {/*    className={'text-red-600'}*/}
+                            {/*    text={'백엔드?'}*/}
+                            {/*/>*/}
                             <button className={`w-fit self-end`}>
                                 <span
                                     className={`text-ur-secondary flex flex-row items-end underline underline-offset-3`}
