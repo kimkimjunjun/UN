@@ -28,12 +28,12 @@ export const LectureVideoPage = () => {
     const handleUnitClick = async (unitId: number) => {
         // 토스페이먼츠 심사 이후 반영합니다
         // 임시: 프롤로그만 재생
-        // const data = await fetchUnitVideo(unitId)
-        // setVideoData(data)
-        if (unitId === unitIdList[0]) {
-            const data = await fetchUnitVideo(unitId)
-            setVideoData(data)
-        }
+        const data = await fetchUnitVideo(unitId)
+        setVideoData(data)
+        // if (unitId === unitIdList[0]) {
+        //     const data = await fetchUnitVideo(unitId)
+        //     setVideoData(data)
+        // }
 
         setCurrentUnitId(unitId)
     }
@@ -69,14 +69,14 @@ export const LectureVideoPage = () => {
             if (!currentUnitId) return
 
             // 토스 페이먼츠 심사 후 반영합니다.
-            // const data = await fetchUnitVideo(currentUnitId)
-            // setVideoData(data)
+            const data = await fetchUnitVideo(currentUnitId)
+            setVideoData(data)
 
             // 임시: 프롤로그만 재생 - 토스 페이먼츠 심사 후 제거
-            if (currentUnitId === unitIdList[0]) {
-                const data = await fetchUnitVideo(currentUnitId)
-                setVideoData(data)
-            }
+            // if (currentUnitId === unitIdList[0]) {
+            //     const data = await fetchUnitVideo(currentUnitId)
+            //     setVideoData(data)
+            // }
 
             console.log(currentUnitId)
         }

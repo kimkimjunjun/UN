@@ -8,7 +8,14 @@ import { useNavigate } from 'react-router-dom'
 
 export const StoragePage = () => {
     const navigate = useNavigate()
-    const { paidCourses, likedCourses, unlikeCourse } = useMainStoragePage()
+    const {
+        paidCourses,
+        paidCoursesAll,
+        likedCourses,
+        unlikeCourse,
+        pinCourse,
+        unpinCourse
+    } = useMainStoragePage()
     const [activeTab, setActiveTab] = useState<'paidCourses' | 'likedCourses'>(
         'paidCourses'
     )
@@ -34,6 +41,16 @@ export const StoragePage = () => {
         [navigate]
     )
 
+    const handlePinToggle = useCallback(
+        (courseId: number, isPinned: boolean) => {
+            if (isPinned) {
+                unpinCourse(courseId)
+            } else {
+                pinCourse(courseId)
+            }
+        },
+        [pinCourse, unpinCourse]
+    )
     return (
         <div className="flex h-full w-full items-center justify-center">
             <div className="h-full w-full max-w-[680px] px-[16px] py-[40px]">
@@ -75,6 +92,7 @@ export const StoragePage = () => {
                     <StoragePaidCoursesSection
                         paidCourses={paidCourses}
                         onNavigateCourse={handleNavigateCourse}
+                        onPinToggle={handlePinToggle}
                     />
                 ) : (
                     <StorageLikedCoursesSection

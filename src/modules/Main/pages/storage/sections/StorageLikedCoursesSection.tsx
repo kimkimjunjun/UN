@@ -9,6 +9,7 @@ type StorageLikedCoursesSectionProps = {
     likedCourses: UrLikedCourse[] | undefined
     onCourseClick?: (courseId: number) => void
     onRemoveCourse?: (courseId: number) => void
+    onPinToggle?: (courseId: number, pinned: boolean) => void
 }
 
 export const StorageLikedCoursesSection = ({

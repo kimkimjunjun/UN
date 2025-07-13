@@ -8,13 +8,20 @@ type StoragePaidCoursesSectionProps = {
     className?: string
     paidCourses: UrPaidCourse[] | undefined
     onNavigateCourse?: (courseId: number) => void
+    onPinToggle?: (courseId: number, pinned: boolean) => void
 }
 
 export const StoragePaidCoursesSection = ({
     className,
     paidCourses,
-    onNavigateCourse
+    onNavigateCourse,
+    onPinToggle
 }: StoragePaidCoursesSectionProps) => {
+    const sortedCourses = [...(paidCourses ?? [])].sort((a, b) => {
+        if (a.isPinned === b.isPinned) return 0
+        return a.isPinned ? -1 : 1
+    })
+
     return (
         <div
             className={twMerge(
@@ -28,11 +35,12 @@ export const StoragePaidCoursesSection = ({
                         <div
                             className={`flex w-full flex-col gap-[24px] overflow-y-auto py-[24px]`}
                         >
-                            {paidCourses.map((course, index) => (
+                            {sortedCourses.map((course, index) => (
                                 <StorageCourseCard
                                     key={`${course.courseId}_${index}`}
                                     course={course}
                                     onCourseClick={onNavigateCourse}
+                                    onPinToggle={onPinToggle}
                                 />
                             ))}
                         </div>

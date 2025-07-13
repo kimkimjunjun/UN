@@ -2,20 +2,26 @@ import { UrLikedCourse } from '@/modules/Main/services/mainService.ts'
 import { twMerge } from 'tailwind-merge'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
 import { UrText } from '@/components/unretired/UrText.tsx'
+import { utcToKstDate } from '@/utils/timeUtils'
 
 type StorageCourseCardProps = {
     className?: string
     course: UrLikedCourse
     onCourseClick?: (courseId: number) => void
     onRemoveClick?: (courseId: number) => void
+    onPinToggle?: (courseId: number, pinned: boolean) => void
 }
 
 export const StorageCourseCard = ({
     className,
     course,
     onCourseClick,
-    onRemoveClick
+    onRemoveClick,
+    onPinToggle
 }: StorageCourseCardProps) => {
+    const formattedDate = (date: Date) => {
+        return utcToKstDate(date).format('YY. M. DD')
+    }
     return (
         <div
             className={twMerge(
@@ -34,16 +40,27 @@ export const StorageCourseCard = ({
                     alt={'courseImage'}
                     className={`mx-auto h-full object-cover`}
                 />
-                <UrIcon
-                    className={`text-ur-white absolute top-[8px] left-[8px] rounded-full outline-2 outline-offset-2 outline-red-600`}
-                    size={16}
-                    name={'MdPushPin'}
-                />
-                <UrText
-                    text={'백엔드 진행 대기'}
-                    variant={'body-s'}
-                    className={`absolute top-7 left-0 bg-black text-red-600`}
-                />
+
+                {course.isPinned && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            onPinToggle?.(course.courseId, course.isPinned)
+                        }}
+                        className="absolute top-[8px] left-[8px] h-[32px] w-[32px] cursor-pointer"
+                    >
+                        <UrIcon
+                            name={'MdPushPin'}
+                            size={20}
+                            className={twMerge(
+                                'text-ur-white transition-colors',
+                                course.isPinned
+                                    ? 'text-ur-primary'
+                                    : 'text-ur-white'
+                            )}
+                        />
+                    </button>
+                )}
             </div>
             <div className={`flex flex-1 flex-col justify-between`}>
                 <div className={`flex w-full flex-col gap-[4px]`}>
@@ -71,18 +88,23 @@ export const StorageCourseCard = ({
                         className={'text-ur-gray-scale-600'}
                     />
                 </div>
-                <span>
-                    <UrText
-                        text={`수강 기간: 25.5.17 - 26.5.17`}
-                        variant={'title-xxxs'}
-                        className={'text-ur-gray-scale-600'}
-                    />
-                    <UrText
-                        text={`<- 백엔드 진행 대기`}
-                        variant={'title-xxxs'}
-                        className={'ms-[8px] text-red-600'}
-                    />
-                </span>
+                {course.expiredAt && (
+                    <span>
+                        {course.isExpired ? (
+                            <UrText
+                                text="수강 기간 만료"
+                                variant="title-xxxs"
+                                className="text-ur-red-scale-300"
+                            />
+                        ) : (
+                            <UrText
+                                text={`수강 기간: ${formattedDate(course.createdAt)} - ${formattedDate(course.expiredAt)}`}
+                                variant="title-xxxs"
+                                className="text-ur-gray-scale-600"
+                            />
+                        )}
+                    </span>
+                )}
             </div>
         </div>
     )

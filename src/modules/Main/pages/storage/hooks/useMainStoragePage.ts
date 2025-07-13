@@ -2,7 +2,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
     fetchLikedCourses,
     fetchPaidCourses,
-    postUnlikeCourse
+    fetchPaidCoursesAll,
+    pinPaidCourse,
+    postUnlikeCourse,
+    unpinPaidCourse
 } from '@/modules/Main/services/mainService.ts'
 
 export const useMainStoragePage = () => {
@@ -11,6 +14,11 @@ export const useMainStoragePage = () => {
         queryKey: ['main', 'paidCourses'],
         queryFn: fetchPaidCourses
     })
+    const { data: paidCoursesAll } = useQuery({
+        queryKey: ['main', 'paidCoursesAll'],
+        queryFn: fetchPaidCoursesAll
+    })
+
     const { data: likedCourses } = useQuery({
         queryKey: ['main', 'likedCourses'],
         queryFn: fetchLikedCourses
@@ -30,5 +38,44 @@ export const useMainStoragePage = () => {
         await unlikeCourseMutation(courseId)
     }
 
-    return { paidCourses, likedCourses, unlikeCourse }
+    const { mutateAsync: pinCourseMutation } = useMutation({
+        mutationFn: pinPaidCourse,
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['main', 'paidCourses']
+            })
+            await queryClient.invalidateQueries({
+                queryKey: ['main', 'paidCoursesAll']
+            })
+        }
+    })
+
+    const pinCourse = async (courseId: number) => {
+        await pinCourseMutation(courseId)
+    }
+
+    const { mutateAsync: unpinCourseMutation } = useMutation({
+        mutationFn: unpinPaidCourse,
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['main', 'paidCourses']
+            })
+            await queryClient.invalidateQueries({
+                queryKey: ['main', 'paidCoursesAll']
+            })
+        }
+    })
+
+    const unpinCourse = async (courseId: number) => {
+        await unpinCourseMutation(courseId)
+    }
+
+    return {
+        paidCourses,
+        paidCoursesAll,
+        likedCourses,
+        unlikeCourse,
+        pinCourse,
+        unpinCourse
+    }
 }

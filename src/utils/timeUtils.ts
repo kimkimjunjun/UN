@@ -1,7 +1,11 @@
 import dayjs from 'dayjs'
 import duration from 'dayjs/plugin/duration'
+import utc from 'dayjs/plugin/utc'
+import timezone from 'dayjs/plugin/timezone'
 
 dayjs.extend(duration)
+dayjs.extend(utc)
+dayjs.extend(timezone)
 
 type SupportedLang = 'ko' | 'en' // 필요시 'ja' | 'zh' 등 추가 가능
 
@@ -33,4 +37,8 @@ export const secondsToTime = (seconds: number) => {
     }
 
     return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`
+}
+
+export const utcToKstDate = (utcDate: Date) => {
+    return dayjs.utc(utcDate).tz('Asia/Seoul')
 }

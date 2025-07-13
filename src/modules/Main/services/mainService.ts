@@ -118,6 +118,10 @@ export type UrPaidCourse = {
     thumbnailUrl: string
     category: UrCourseCategoryDisplay
     currentWatchingUnit: UrCourseUnit | null
+    isPinned: boolean
+    createdAt: Date
+    expiredAt: Date
+    isExpired: boolean
 }
 
 // SimpleCourseLike
@@ -131,12 +135,32 @@ export const fetchPaidCourses = async () => {
     return response.data.courses
 }
 
+export const fetchPaidCoursesAll = async () => {
+    const response = await api.get<{ courses: UrPaidCourse[] }>(
+        `/api/paid-courses/all`
+    )
+    console.log('fetchPaidCoursesAll', response.data.courses)
+    return response.data.courses
+}
+
 export const fetchLikedCourses = async () => {
     const response = await api.get<{ courses: UrLikedCourse[] }>(
         `/api/course-likes`
     )
     console.log('course-likes', response.data.courses)
     return response.data.courses
+}
+
+export const pinPaidCourse = async (courseId: number) => {
+    await api.patch('/api/paid-courses/pin', null, {
+        params: { courseId }
+    })
+}
+
+export const unpinPaidCourse = async (courseId: number) => {
+    await api.patch('/api/paid-courses/unpin', null, {
+        params: { courseId }
+    })
 }
 
 export const fetchCourses = async () => {
