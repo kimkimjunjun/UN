@@ -11,7 +11,8 @@ import { UrText } from '@/components/unretired/UrText'
 import { useLocation } from 'react-router-dom'
 
 export const MainHomePage = () => {
-    const { courses, categories } = useMainHomePage()
+    const { courses, categories, popularCourses, coursesWithBadges } =
+        useMainHomePage()
     const [showWelcomeModal, setShowWelcomeModal] = useState(false)
     const setFirstLogin = useAuthStore((state) => state.setFirstLogin)
     const location = useLocation()
@@ -30,8 +31,7 @@ export const MainHomePage = () => {
     }
 
     //TODO: Temp dev because recommended and popular are empty from server
-    const recommendedCourses = courses
-    const popularCourses = courses
+    const recommendedCourses = coursesWithBadges
 
     const [selectedCategoryId, setSelectedCategoryId] = useState<
         number | undefined
@@ -44,6 +44,7 @@ export const MainHomePage = () => {
     const filteredRecommendedCourses = useMemo(() => {
         if (!recommendedCourses) return []
         if (selectedCategoryId === undefined) return recommendedCourses
+
         return recommendedCourses.filter(
             (rc) => rc.mainCategory.mainCategoryId === selectedCategoryId
         )
@@ -83,7 +84,11 @@ export const MainHomePage = () => {
             <div
                 className={`mobile:pt-[24px] tablet:pt-[40px] m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pb-[80px]`}
             >
-                <UrCoursesSection courses={courses || []} itemSize={'lg'} />
+                <UrCoursesSection
+                    popular={popularCourses || []}
+                    courses={courses || []}
+                    itemSize={'lg'}
+                />
                 <UrCoursesSection
                     courses={filteredRecommendedCourses || []}
                     title={'추천하는 콘텐츠'}

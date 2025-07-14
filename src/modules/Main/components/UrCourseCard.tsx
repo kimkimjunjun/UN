@@ -59,21 +59,19 @@ export const UrCourseCard = ({
                     alt={course.thumbnailTitle}
                 />
 
-                {size === 'lg' && course.tags && (
+                {/* 인기 콘텐츠 배너 */}
+                {size === 'lg' && (
                     <>
                         <div
                             className={
                                 'absolute start-[16px] top-[16px] z-20 flex flex-row gap-[8px]'
                             }
                         >
-                            {course.tags.map((tag) => (
-                                <UrChip
-                                    key={tag.text}
-                                    className={twMerge('', tag.color)}
-                                    text={tag.text}
-                                    size={'sm'}
-                                />
-                            ))}
+                            <UrChip
+                                className={twMerge('', 'bg-ur-red-scale-300')}
+                                text={'인기콘텐츠'}
+                                size={'sm'}
+                            />
                         </div>
                     </>
                 )}
@@ -101,11 +99,11 @@ export const UrCourseCard = ({
                 </div>
                 {size === 'md' && course.tags && (
                     <div className={'flex flex-row gap-[8px]'}>
-                        {course.tags.map((tag) => (
+                        {course.badges?.map((badge) => (
                             <UrChip
-                                key={tag.text}
-                                className={twMerge('', tag.color)}
-                                text={tag.text}
+                                key={badge.badgeId}
+                                backgroundColor={badge.color}
+                                text={badge.name}
                                 size={'sm'}
                             />
                         ))}

@@ -11,6 +11,7 @@ type UrCoursesSectionProps = {
     filterBar?: ReactNode
     itemSize?: 'lg' | 'md' | 'sm'
     more?: boolean
+    popular?: UrCourse[]
 }
 
 export const UrCoursesSection = ({
@@ -19,6 +20,7 @@ export const UrCoursesSection = ({
     title,
     filterBar,
     itemSize = 'lg',
+    popular,
     more
 }: UrCoursesSectionProps) => {
     return (
@@ -41,7 +43,10 @@ export const UrCoursesSection = ({
 
             {filterBar && filterBar}
             {courses.length > 0 ? (
-                <UrCourseCarousel courses={courses} itemSize={itemSize} />
+                <UrCourseCarousel
+                    courses={popular ?? courses}
+                    itemSize={itemSize}
+                />
             ) : (
                 <div
                     className={`flex h-[300px] w-full flex-col items-center justify-center`}

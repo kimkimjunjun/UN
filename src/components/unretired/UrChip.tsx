@@ -12,6 +12,7 @@ type UrChipProps = {
     leading?: ReactNode
     trailing?: ReactNode
     onClick?: () => void
+    backgroundColor?: string
 }
 
 export const UrChip = ({
@@ -23,7 +24,8 @@ export const UrChip = ({
     selected = true,
     leading,
     trailing,
-    onClick
+    onClick,
+    backgroundColor
 }: UrChipProps) => {
     const solidOrOutline = variant?.split('-')[0] as 'solid' | 'outline'
     const variantStyle = disabled
@@ -50,6 +52,7 @@ export const UrChip = ({
                 !disabled && 'cursor-pointer hover:opacity-90',
                 className
             )}
+            style={{ backgroundColor: backgroundColor }}
             disabled={disabled}
             onClick={handleClick}
         >

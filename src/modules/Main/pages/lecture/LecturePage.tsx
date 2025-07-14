@@ -117,11 +117,11 @@ export const LecturePage = () => {
                 />
                 <div className="flex flex-col gap-[16px]">
                     <div className={'flex flex-row gap-[8px]'}>
-                        {courseDetail?.tags?.map((tag) => (
+                        {courseDetail?.courseBadges?.map((badge) => (
                             <UrChip
-                                key={tag.text}
-                                className={twMerge('', tag.color)}
-                                text={tag.text}
+                                key={badge.badgeId}
+                                text={badge.name}
+                                backgroundColor={badge.color}
                                 size={'sm'}
                             />
                         ))}
