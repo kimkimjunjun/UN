@@ -40,7 +40,7 @@ export const EpisodeList = ({
 
     return (
         <div className="flex w-full flex-col">
-            {courseDetail.episodes.map((episode, idx) => {
+            {courseDetail.episodes.map((episode) => {
                 const isOpen = currentEpisodeId === episode.episodeId
                 return (
                     <motion.div
@@ -63,7 +63,11 @@ export const EpisodeList = ({
                             }
                         >
                             <UrText
-                                text={`Episode ${idx + 1}. ${episode.name}`}
+                                text={
+                                    episode.isPrologue
+                                        ? `${episode.name}`
+                                        : `Episode ${episode.sequence}. ${episode.name}`
+                                }
                                 variant="title-xs"
                                 className="text-ur-gray-scale-900"
                             />

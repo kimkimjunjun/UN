@@ -59,7 +59,7 @@ export const UrCourseCard = ({
                     alt={course.thumbnailTitle}
                 />
 
-                {size === 'lg' && (
+                {size === 'lg' && course.tags && (
                     <>
                         <div
                             className={
@@ -99,7 +99,7 @@ export const UrCourseCard = ({
                         <UrText text={course.subTitle} variant={'body-l'} />
                     )}
                 </div>
-                {size === 'md' && (
+                {size === 'md' && course.tags && (
                     <div className={'flex flex-row gap-[8px]'}>
                         {course.tags.map((tag) => (
                             <UrChip

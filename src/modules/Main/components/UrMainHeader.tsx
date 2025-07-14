@@ -5,7 +5,7 @@ import { twMerge } from 'tailwind-merge'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { IoIosMenu } from 'react-icons/io'
 import { useNavigate } from 'react-router-dom'
@@ -33,12 +33,24 @@ export const UrMainHeader = ({
 
     const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
 
+    const categorySubMenuHideTimeout = useRef<NodeJS.Timeout | null>(null)
+
     const handleCategoryMouseEnter = () => {
+        if (categorySubMenuHideTimeout.current) {
+            clearTimeout(categorySubMenuHideTimeout.current)
+            categorySubMenuHideTimeout.current = null
+        }
         setIsCategoryMenuOpen(true)
     }
 
     const handleCategoryMouseLeave = () => {
-        setIsCategoryMenuOpen(false)
+        if (categorySubMenuHideTimeout.current) {
+            clearTimeout(categorySubMenuHideTimeout.current)
+            categorySubMenuHideTimeout.current = null
+        }
+        categorySubMenuHideTimeout.current = setTimeout(() => {
+            setIsCategoryMenuOpen(false)
+        }, 500)
     }
 
     return (

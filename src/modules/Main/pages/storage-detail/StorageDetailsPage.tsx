@@ -20,7 +20,7 @@ export const StorageDetailsPage = () => {
             setSelectedEpisodeId(undefined)
             return
         }
-        setSelectedEpisodeId(courseDetails.episodes[0].episodeId)
+        setSelectedEpisodeId(courseDetails.episodes[0].id)
     }, [courseDetails])
 
     const handleBackClick = useCallback(() => {
@@ -69,35 +69,16 @@ export const StorageDetailsPage = () => {
                         >
                             <UrIcon name={'MdChevronLeft'} size={24} />
                             <UrText
-                                text={courseDetails.mainTitle}
+                                text={courseDetails.name}
                                 variant={'title-s'}
                             />
                         </div>
                     </button>
-                    {/*<div*/}
-                    {/*    className={`bg-ur-blue-scale-50 flex w-full flex-row items-center gap-[16px] rounded-[8px] p-[24px]`}*/}
-                    {/*>*/}
-                    {/*    <img*/}
-                    {/*        className={`h-[36px] w-[36px]`}*/}
-                    {/*        src={courseDetails.creator.profileUrl}*/}
-                    {/*        alt={`creatorProfile`}*/}
-                    {/*    />*/}
-                    {/*    <UrText*/}
-                    {/*        className={`whitespace-pre-wrap`}*/}
-                    {/*        text={`잘 하고 있어요.\n오늘은 에피소드 1, 2강 들을 차레에요!`}*/}
-                    {/*        variant={'title-xs'}*/}
-                    {/*    />*/}
-                    {/*    <UrText*/}
-                    {/*        className={`whitespace-pre-wrap text-red-600`}*/}
-                    {/*        text={`<- 백엔드 진행 대기`}*/}
-                    {/*        variant={'title-xs'}*/}
-                    {/*    />*/}
-                    {/*</div>*/}
                     {courseDetails.episodes.map((episode) => (
                         <CourseEpisodeCard
-                            key={episode.episodeId}
+                            key={episode.id}
                             episode={episode}
-                            isExpanded={selectedEpisodeId === episode.episodeId}
+                            isExpanded={selectedEpisodeId === episode.id}
                             onToggleExpanded={handleToggleExpanded}
                             onUnitSelected={handleUnitSelected}
                         />

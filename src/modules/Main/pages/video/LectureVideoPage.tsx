@@ -82,7 +82,7 @@ export const LectureVideoPage = () => {
         }
 
         load()
-    }, [currentUnitId])
+    }, [currentUnitId, fetchUnitVideo])
 
     if (!courseDetail) {
         return <div>로딩 중...</div>
