@@ -4,8 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useLecturePage } from './hooks/useLecturePage'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { UrButton } from '@/components/unretired/UrButton'
-import { useEffect, useState } from 'react'
-import { getOrderDetail } from '../../services/mainService'
+import { useEffect } from 'react'
 
 export const LecturePaymentSuccessPage = () => {
     const navigate = useNavigate()
@@ -114,7 +113,7 @@ export const LecturePaymentSuccessPage = () => {
                                         className="text-ur-gray-scale-900"
                                     />
                                     <UrText
-                                        text={`${formatCurrency(amount)} 원`}
+                                        text={`${formatCurrency(courseDetail?.price ?? 0)} 원`}
                                         variant="body-l"
                                         className="text-ur-gray-scale-900"
                                     />
@@ -126,9 +125,9 @@ export const LecturePaymentSuccessPage = () => {
                                         className="text-ur-gray-scale-900"
                                     />
                                     <UrText
-                                        text={`- ${0} 원`}
+                                        text={`- ${formatCurrency((courseDetail?.price ?? 0) - (courseDetail?.finalPrice ?? 0))} 원`}
                                         variant="body-l"
-                                        className="text-ur-gray-scale-900"
+                                        className="text-ur-red-scale-300"
                                     />
                                 </div>
                                 <div className="bg-ur-gray-scale-300 h-[1.5px] w-full"></div>

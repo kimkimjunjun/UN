@@ -189,7 +189,7 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`${formatCurrency(courseDetail?.price) || 5000} 원`}
+                                    text={`${formatCurrency(courseDetail?.price)} 원`}
                                     variant="body-l"
                                     className="text-ur-gray-scale-900"
                                 />
@@ -201,9 +201,9 @@ export const LecturePaymentPage = () => {
                                     className="text-ur-gray-scale-900"
                                 />
                                 <UrText
-                                    text={`- ${0} 원`}
+                                    text={`- ${formatCurrency(courseDetail?.price - courseDetail?.finalPrice)} 원`}
                                     variant="body-l"
-                                    className="text-ur-gray-scale-900"
+                                    className="text-ur-red-scale-300"
                                 />
                             </div>
                             <div className="bg-ur-gray-scale-300 h-[1.5px] w-full"></div>
@@ -215,7 +215,7 @@ export const LecturePaymentPage = () => {
                                 />
 
                                 <UrText
-                                    text={`${formatCurrency(courseDetail?.price)} 원`}
+                                    text={`${formatCurrency(courseDetail?.finalPrice)} 원`}
                                     variant="title-xs"
                                     className="text-ur-red-scale-300"
                                 />
@@ -281,7 +281,7 @@ export const LecturePaymentPage = () => {
                         ref={paymentRequestButtonRef}
                         onClick={() =>
                             handlePurchageLecture(
-                                courseDetail?.price,
+                                courseDetail?.finalPrice,
                                 courseDetail?.mainTitle
                             )
                         }

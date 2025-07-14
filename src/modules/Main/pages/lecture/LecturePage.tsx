@@ -558,10 +558,26 @@ export const LecturePage = () => {
                         />
                     </div>
                     <div className="flex flex-row items-center gap-[12px]">
+                        {courseDetail.discountRateAmount > 0 && (
+                            <>
+                                <UrText
+                                    text={`${Math.round(courseDetail.discountRateAmount * 100)}%`}
+                                    variant="title-s"
+                                    className="text-ur-red-scale-300"
+                                />
+                                <UrText
+                                    text={`${formatCurrency(courseDetail.price)} 원`}
+                                    variant="title-s"
+                                    className="text-ur-gray-scale-500 line-through"
+                                />
+                            </>
+                        )}
+
                         <UrText
-                            text={`${formatCurrency(courseDetail?.price)} 원`}
+                            text={`${formatCurrency(courseDetail.finalPrice)} 원`}
                             variant="title-s"
                         />
+
                         {courseDetail.isPurchased ? (
                             <UrButton
                                 onClick={() => navigate('/main/storage')}

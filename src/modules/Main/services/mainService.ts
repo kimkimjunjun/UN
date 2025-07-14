@@ -69,6 +69,8 @@ export type UrCourseDetail = {
     totalEpisodeCount: number
     episodes: UrEpisode[]
     tags: UrCourseTag[]
+    finalPrice: number
+    discountRateAmount: number
 }
 
 export type UrStorageCourseDetail = {
