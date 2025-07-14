@@ -13,11 +13,29 @@ export type UrCourse = {
     thumbnail: string
     thumbnailTitle: string
     mainCategory: UrCategory
-    tags: UrCourseTag[] // TODO: Temp because these don't exist yet
+    tags?: UrCourseTag[] // TODO: Temp because these don't exist yet
+    badges?: UrCourseBadge[]
+    popular?: boolean
 }
 
 type CoursesResponse = {
     courses: UrCourse[]
+}
+
+export type CoursesBadgeResponse = {
+    courseId: number
+    popular: boolean
+    courseBadges: UrCourseBadge[]
+}
+
+export type UrCourseBadge = {
+    badgeId: number
+    name: string
+    color: string
+    type: string
+    discountRate: number
+    startDate: Date
+    endDate: Date
 }
 
 type UrCreatorDescription = {
@@ -210,6 +228,13 @@ export const fetchPopularCourses = async () => {
         const randomTags = generateRandomCourseTags()
         return { ...c, tags: randomTags }
     })
+}
+
+export const fetchCourseBadges = async (courseId: number) => {
+    const response = await api.get<CoursesBadgeResponse>(
+        `/api/courses/${courseId}/badges`
+    )
+    return response.data
 }
 
 type CourseCategoriesResponse = {
