@@ -33,7 +33,6 @@ export function LecturePaymentBillingPage() {
             const button = paymentRequestButtonRef.current
             const handlePaymentRequest = async () => {
                 try {
-                    console.log('dfsdfsdf')
                     await payment.requestPayment({
                         method: 'CARD', // 카드 결제
                         amount: {

@@ -1,9 +1,9 @@
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { UrLoadingSpinner } from '@/modules/Main/components/UrLoadingSpinner.tsx'
 import { useCategoryDetailsPage } from '@/modules/Main/pages/category-details/hooks/useCategoryDetailsPage.ts'
 import { UrCourseCard } from '@/modules/Main/components/UrCourseCard.tsx'
 import { useMainHomePage } from '@/modules/Main/pages/home/hooks/useMainHomePage.ts'
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
 
@@ -11,7 +11,7 @@ export const CategoryDetailsPage = () => {
     const { categoryId } = useParams<{ categoryId: string }>()
     const { categories } = useMainHomePage()
     const { courses, isLoading } = useCategoryDetailsPage(categoryId)
-    console.log('courses', courses)
+    const navigate = useNavigate()
     const categoryName = useMemo(() => {
         if (!categoryId || !categories) return ''
         return (
@@ -19,6 +19,13 @@ export const CategoryDetailsPage = () => {
                 ?.name || ''
         )
     }, [categories, categoryId])
+
+    const handleCourseClick = useCallback(
+        (courseId: string) => {
+            navigate(`/main/lecture/${courseId}`)
+        },
+        [navigate]
+    )
 
     return (
         <div
@@ -57,6 +64,7 @@ export const CategoryDetailsPage = () => {
                                     key={c.courseId}
                                     course={c}
                                     size={'md'}
+                                    onClick={handleCourseClick}
                                 />
                             ))}
                         </div>

@@ -9,7 +9,7 @@ interface MainProtectedRouteProps {
 
 export const MainProtectedRoute = ({ children }: MainProtectedRouteProps) => {
     const { isLoggedIn } = useAuthStore()
-    console.log('isLoggedIn :', isLoggedIn)
+    // console.log('isLoggedIn :', isLoggedIn)
 
     return isLoggedIn ? children : <Navigate to="/main/login" replace />
 }
