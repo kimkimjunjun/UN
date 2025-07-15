@@ -38,7 +38,7 @@ export const StorageDetailsPage = () => {
 
     const handleUnitSelected = useCallback(
         (episodeId: number, unitId: number) => {
-            navigate(`/main/video/${courseId}`)
+            navigate(`/main/video/${courseId}?unitId=${unitId}`)
         },
         [courseId, navigate]
     )

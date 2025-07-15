@@ -99,14 +99,16 @@ export const UrCourseCard = ({
                 </div>
                 {size === 'md' && course.tags && (
                     <div className={'flex flex-row gap-[8px]'}>
-                        {course.badges?.map((badge) => (
-                            <UrChip
-                                key={badge.badgeId}
-                                backgroundColor={badge.color}
-                                text={badge.name}
-                                size={'sm'}
-                            />
-                        ))}
+                        {course.badges
+                            ?.filter((badge) => badge.name !== '인기 콘텐츠')
+                            .map((badge) => (
+                                <UrChip
+                                    key={badge.badgeId}
+                                    backgroundColor={badge.color}
+                                    text={badge.name}
+                                    size={'sm'}
+                                />
+                            ))}
                     </div>
                 )}
             </div>

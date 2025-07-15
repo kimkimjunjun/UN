@@ -18,7 +18,9 @@ import {
     cancelOrder,
     OrderResponse,
     postWatchUnit,
-    UnitWatchResponse
+    UnitWatchResponse,
+    postWatchComplete,
+    WatchCompleteResponse
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 
@@ -49,6 +51,14 @@ const postWatchUnitApi = async (params: {
     prevRequestTime: number | null
 }): Promise<UnitWatchResponse> => {
     return postWatchUnit(params)
+}
+
+const postWatchCompleteApi = async ({
+    unitId
+}: {
+    unitId: number
+}): Promise<WatchCompleteResponse> => {
+    return postWatchComplete(unitId)
 }
 
 const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
@@ -290,12 +300,22 @@ export const useLecturePage = () => {
         }
     >({
         mutationFn: postWatchUnitApi,
-        onSuccess: (data) => {
-            // 디버그용
-            console.log('시청 기록 저장 성공:', data)
-        },
         onError: (err) => {
             console.error('시청 기록 저장 실패:', err)
+        }
+    })
+
+    const { mutate: postWatchComplete } = useMutation<
+        WatchCompleteResponse,
+        Error,
+        { unitId: number }
+    >({
+        mutationFn: postWatchCompleteApi,
+        onSuccess: (data) => {
+            console.log('시청 완료 기록 저장 성공', data)
+        },
+        onError: (err) => {
+            console.error('시청 완료 기록 저장 실패:', err)
         }
     })
 
@@ -319,6 +339,7 @@ export const useLecturePage = () => {
         confirmPayment,
         cancelPayment,
         postWatch,
+        postWatchComplete,
         // 로딩 상태들
         isSubscribing,
         isUnsubscribing,

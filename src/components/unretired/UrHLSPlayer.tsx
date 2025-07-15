@@ -8,6 +8,7 @@ interface UrHLSPlayerProps {
     controls?: boolean
     cloudFrontCookies?: HLSSignedCookies
     onTimeUpdate?: (currentTime: number) => void
+    onEnded?: () => void
 }
 
 const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
@@ -15,7 +16,8 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
     autoPlay = false,
     controls = true,
     cloudFrontCookies,
-    onTimeUpdate
+    onTimeUpdate,
+    onEnded
 }) => {
     const videoRef = useRef<HTMLVideoElement | null>(null)
 
@@ -69,6 +71,7 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
             autoPlay={autoPlay}
             controls={controls}
             style={{ width: '100%' }}
+            onEnded={onEnded}
         />
     )
 }

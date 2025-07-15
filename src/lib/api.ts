@@ -6,6 +6,7 @@ import axios, {
     AxiosResponse
 } from 'axios'
 import { refreshToken } from '@/services/authService'
+import { useAuthStore } from '@/store/authStore'
 
 // “_retry” 플래그를 허용하도록 RequestConfig 확장
 interface CustomRequestConfig extends AxiosRequestConfig {
@@ -86,6 +87,11 @@ api.interceptors.response.use(
             }
         }
 
+        // TODO: 만료 토큰 임시 로그아웃 수정 필요..
+        const responseData = error.response?.data as { code?: number }
+        if (error.response?.status === 400 && responseData?.code === 10003) {
+            useAuthStore.getState().logout()
+        }
         // 401이 아니거나 이미 재시도 했으면 그냥 에러 넘김
         return Promise.reject(error)
     }

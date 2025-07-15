@@ -376,6 +376,19 @@ export const postWatchUnit = async ({
     return response.data
 }
 
+export const postWatchComplete = async (
+    unitId: number
+): Promise<WatchCompleteResponse> => {
+    const response = await api.post(
+        `/api/units/complete`,
+        { unitId },
+        {
+            withCredentials: true
+        }
+    )
+    return response.data
+}
+
 export type UnitWatchResponse = {
     unitId: number
     now: number
@@ -383,6 +396,12 @@ export type UnitWatchResponse = {
     progressRatio: number
     isCompleted: boolean
     isCompletedFirst: boolean
+}
+
+export type WatchCompleteResponse = {
+    unitId: number
+    now: number
+    isCompletedFirst: number
 }
 
 export type UrOrder = {

@@ -1,6 +1,6 @@
 import UrIcon from '@/components/unretired/UrIcon'
 import { UrText } from '@/components/unretired/UrText'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useLecturePage } from '../lecture/hooks/useLecturePage'
 import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -10,7 +10,11 @@ import { twMerge } from 'tailwind-merge'
 
 export const LectureVideoPage = () => {
     const navigate = useNavigate()
-    const { courseDetail, fetchUnitVideo, postWatch } = useLecturePage()
+    const [searchParams] = useSearchParams()
+    const unitIdFromQuery = searchParams.get('unitId')
+    const unitIdNumber = unitIdFromQuery ? Number(unitIdFromQuery) : null
+    const { courseDetail, fetchUnitVideo, postWatch, postWatchComplete } =
+        useLecturePage()
     const [currentUnitId, setCurrentUnitId] = useState<number>()
     const [videoData, setVideoData] = useState<CourseUnitVideoData>()
     const prevRequestTimeRef = useRef<number | null>(null)
@@ -59,13 +63,20 @@ export const LectureVideoPage = () => {
         })
     }
 
+    const handleWatchComplete = () => {
+        if (!currentUnitId) return
+        postWatchComplete({
+            unitId: currentUnitId
+        })
+    }
+
     useEffect(() => {
         if (!courseDetail) return
 
         if (unitIdList.length > 0) {
-            setCurrentUnitId(unitIdList[0])
+            setCurrentUnitId(unitIdNumber || unitIdList[0])
         }
-    }, [unitIdList, courseDetail])
+    }, [unitIdList, courseDetail, unitIdNumber])
 
     useEffect(() => {
         if (!currentUnitId) return
@@ -114,6 +125,7 @@ export const LectureVideoPage = () => {
                         src={videoData?.data?.vodUrl || ''}
                         cloudFrontCookies={videoData?.cloudFrontCookies}
                         onTimeUpdate={handleWatchProgress}
+                        onEnded={handleWatchComplete}
                     />
                 </div>
                 {/* sub_control */}
