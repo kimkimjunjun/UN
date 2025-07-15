@@ -38,7 +38,6 @@ export const StorageDetailsPage = () => {
 
     const handleUnitSelected = useCallback(
         (episodeId: number, unitId: number) => {
-            console.log(`Selected episode ${episodeId} and unit ${unitId}`)
             navigate(`/main/video/${courseId}`)
         },
         [courseId, navigate]

@@ -174,7 +174,7 @@ export const fetchPaidCourses = async () => {
     const response = await api.get<{ courses: UrPaidCourse[] }>(
         `/api/paid-courses`
     )
-    console.log('fetchPaidCourses', response.data.courses)
+    // console.log('fetchPaidCourses', response.data.courses)
     return response.data.courses
 }
 
@@ -182,7 +182,7 @@ export const fetchPaidCoursesAll = async () => {
     const response = await api.get<{ courses: UrPaidCourse[] }>(
         `/api/paid-courses/all`
     )
-    console.log('fetchPaidCoursesAll', response.data.courses)
+    // console.log('fetchPaidCoursesAll', response.data.courses)
     return response.data.courses
 }
 
@@ -190,7 +190,7 @@ export const fetchLikedCourses = async () => {
     const response = await api.get<{ courses: UrLikedCourse[] }>(
         `/api/course-likes`
     )
-    console.log('course-likes', response.data.courses)
+    // console.log('course-likes', response.data.courses)
     return response.data.courses
 }
 
@@ -280,7 +280,7 @@ export const fetchStorageCourseDetail = async (courseId: number) => {
     const response = await api.get<UrStorageCourseDetail>(
         `/api/lecture-storage/detail/course/${courseId}`
     )
-    console.log('STORAGE COURSE DETAIL', response.data)
+    // console.log('STORAGE COURSE DETAIL', response.data)
     return response.data
 }
 
@@ -301,7 +301,7 @@ export const postLikeCourse = async (courseId: number) => {
 
 export const postUnlikeCourse = async (courseId: number) => {
     const response = await api.delete(`/api/courses/like/${courseId}`)
-    console.log('postUnlikeCourse response', response)
+    // console.log('postUnlikeCourse response', response)
     return response.data
 }
 
