@@ -7,13 +7,15 @@ interface UrHLSPlayerProps {
     autoPlay?: boolean
     controls?: boolean
     cloudFrontCookies?: HLSSignedCookies
+    onTimeUpdate?: (currentTime: number) => void
 }
 
 const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
     src,
     autoPlay = false,
     controls = true,
-    cloudFrontCookies
+    cloudFrontCookies,
+    onTimeUpdate
 }) => {
     const videoRef = useRef<HTMLVideoElement | null>(null)
 
@@ -48,6 +50,18 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
             video.src = src
         }
     }, [src])
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            const video = videoRef.current
+            if (video && onTimeUpdate) {
+                const current = Math.floor(video.currentTime)
+                onTimeUpdate(current)
+            }
+        }, 10000)
+
+        return () => clearInterval(interval)
+    }, [onTimeUpdate])
 
     return (
         <video

@@ -16,7 +16,9 @@ import {
     UrOrder,
     orderCourse,
     cancelOrder,
-    OrderResponse
+    OrderResponse,
+    postWatchUnit,
+    UnitWatchResponse
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 
@@ -37,9 +39,16 @@ const unlikeCourseApi = async (courseId: number): Promise<void> => {
     return postUnlikeCourse(courseId)
 }
 
-// getCourseUnitVideo API 호출 함수
 const fetchCourseUnitVideoApi = async (unitId: number) => {
     return getCourseUnitVideo(unitId)
+}
+
+const postWatchUnitApi = async (params: {
+    unitId: number
+    currentTime: number
+    prevRequestTime: number | null
+}): Promise<UnitWatchResponse> => {
+    return postWatchUnit(params)
 }
 
 const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
@@ -271,6 +280,25 @@ export const useLecturePage = () => {
         [queryClient]
     )
 
+    const { mutate: postWatch } = useMutation<
+        UnitWatchResponse,
+        Error,
+        {
+            unitId: number
+            currentTime: number
+            prevRequestTime: number | null
+        }
+    >({
+        mutationFn: postWatchUnitApi,
+        onSuccess: (data) => {
+            // 디버그용
+            console.log('시청 기록 저장 성공:', data)
+        },
+        onError: (err) => {
+            console.error('시청 기록 저장 실패:', err)
+        }
+    })
+
     return {
         courseId,
         courseDetail,
@@ -290,6 +318,7 @@ export const useLecturePage = () => {
         failPayment,
         confirmPayment,
         cancelPayment,
+        postWatch,
         // 로딩 상태들
         isSubscribing,
         isUnsubscribing,

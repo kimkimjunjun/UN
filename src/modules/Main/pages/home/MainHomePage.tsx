@@ -31,7 +31,7 @@ export const MainHomePage = () => {
     }
 
     //TODO: Temp dev because recommended and popular are empty from server
-    const recommendedCourses = coursesWithBadges
+    const recommendedCourses = courses
 
     const [selectedCategoryId, setSelectedCategoryId] = useState<
         number | undefined

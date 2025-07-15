@@ -3,17 +3,18 @@ import { UrText } from '@/components/unretired/UrText'
 import { useNavigate } from 'react-router-dom'
 import { useLecturePage } from '../lecture/hooks/useLecturePage'
 import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CourseUnitVideoData } from '../../services/mainService'
 import { EpisodeList } from './EpisodeList'
 import { twMerge } from 'tailwind-merge'
 
 export const LectureVideoPage = () => {
     const navigate = useNavigate()
-    const { courseDetail, fetchUnitVideo } = useLecturePage()
+    const { courseDetail, fetchUnitVideo, postWatch } = useLecturePage()
     const [currentUnitId, setCurrentUnitId] = useState<number>()
     const [videoData, setVideoData] = useState<CourseUnitVideoData>()
-    // unitId 배열
+    const prevRequestTimeRef = useRef<number | null>(null)
+
     const unitIdList: number[] = useMemo(() => {
         return courseDetail
             ? courseDetail.episodes.flatMap((episode) =>
@@ -26,14 +27,8 @@ export const LectureVideoPage = () => {
     const enableNext = currentIndex < unitIdList.length - 1
 
     const handleUnitClick = async (unitId: number) => {
-        // 토스페이먼츠 심사 이후 반영합니다
-        // 임시: 프롤로그만 재생
         const data = await fetchUnitVideo(unitId)
         setVideoData(data)
-        // if (unitId === unitIdList[0]) {
-        //     const data = await fetchUnitVideo(unitId)
-        //     setVideoData(data)
-        // }
 
         setCurrentUnitId(unitId)
     }
@@ -55,6 +50,15 @@ export const LectureVideoPage = () => {
         }
     }
 
+    const handleWatchProgress = (currentTime: number) => {
+        if (!currentUnitId) return
+        postWatch({
+            unitId: currentUnitId,
+            currentTime,
+            prevRequestTime: prevRequestTimeRef.current
+        })
+    }
+
     useEffect(() => {
         if (!courseDetail) return
 
@@ -68,11 +72,10 @@ export const LectureVideoPage = () => {
         const load = async () => {
             if (!currentUnitId) return
 
-            // 토스 페이먼츠 심사 후 반영합니다.
             const data = await fetchUnitVideo(currentUnitId)
             setVideoData(data)
 
-            // 임시: 프롤로그만 재생 - 토스 페이먼츠 심사 후 제거
+            // TODO: 프롤로그가 정책이 다름(무료) 프롤로그인 경우 로직 다시 구현현
             // if (currentUnitId === unitIdList[0]) {
             //     const data = await fetchUnitVideo(currentUnitId)
             //     setVideoData(data)
@@ -110,6 +113,7 @@ export const LectureVideoPage = () => {
                     <UrHLSPlayer
                         src={videoData?.data?.vodUrl || ''}
                         cloudFrontCookies={videoData?.cloudFrontCookies}
+                        onTimeUpdate={handleWatchProgress}
                     />
                 </div>
                 {/* sub_control */}

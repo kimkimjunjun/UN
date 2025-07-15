@@ -42,20 +42,14 @@ export const UrCoursesSection = ({
             </div>
 
             {filterBar && filterBar}
-            {courses.length > 0 ? (
+            {(popular ?? courses).length > 0 ? (
                 <UrCourseCarousel
                     courses={popular ?? courses}
                     itemSize={itemSize}
                 />
             ) : (
-                <div
-                    className={`flex h-[300px] w-full flex-col items-center justify-center`}
-                >
-                    <UrText
-                        text={
-                            '좋은 콘텐츠는 시간과 정성으로 빚어집니다. 곧 만나요 🌱'
-                        }
-                    />
+                <div className="flex h-[300px] w-full flex-col items-center justify-center">
+                    <UrText text="좋은 콘텐츠는 시간과 정성으로 빚어집니다. 곧 만나요 🌱" />
                 </div>
             )}
         </div>

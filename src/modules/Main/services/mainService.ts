@@ -353,6 +353,38 @@ export const getCourseUnitVideo = async (
     return { data, cloudFrontCookies }
 }
 
+export const postWatchUnit = async ({
+    unitId,
+    currentTime,
+    prevRequestTime
+}: {
+    unitId: number
+    currentTime: number
+    prevRequestTime: number | null
+}): Promise<UnitWatchResponse> => {
+    const response = await api.post(
+        `/api/units/watch`,
+        {
+            unitId,
+            currentTime,
+            prevRequestTime
+        },
+        {
+            withCredentials: true
+        }
+    )
+    return response.data
+}
+
+export type UnitWatchResponse = {
+    unitId: number
+    now: number
+    prevProgessRatio: number
+    progressRatio: number
+    isCompleted: boolean
+    isCompletedFirst: boolean
+}
+
 export type UrOrder = {
     courseId: number
     couponCode?: string | null
