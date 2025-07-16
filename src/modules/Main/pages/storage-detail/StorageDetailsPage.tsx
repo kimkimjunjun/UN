@@ -80,6 +80,7 @@ export const StorageDetailsPage = () => {
                             isExpanded={selectedEpisodeId === episode.id}
                             onToggleExpanded={handleToggleExpanded}
                             onUnitSelected={handleUnitSelected}
+                            thumbnail={courseDetails.thumbnail}
                         />
                     ))}
                 </div>

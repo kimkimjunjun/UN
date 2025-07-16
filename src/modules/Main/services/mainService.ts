@@ -112,6 +112,7 @@ export type UrStorageCourseDetail = {
     creatorId: number
     creatorProfileImage: string
     episodes: UrStorageCourseEpisode[]
+    thumbnail: string
 }
 
 export type UrSubCategory = {
@@ -386,6 +387,11 @@ export const postWatchComplete = async (
             withCredentials: true
         }
     )
+    return response.data
+}
+
+export const getPreviesStatus = async () => {
+    const response = await api.get(`/api/coupons/unit/previes/status`)
     return response.data
 }
 

@@ -66,7 +66,11 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                     {/* Body */}
                     <div className="text-ur-gray-scale-900 flex flex-col items-center justify-center gap-[8px]">
                         <Dialog.Title className="flex items-center justify-center">
-                            <UrText text={title} variant="title-s" />
+                            <UrText
+                                text={title}
+                                variant="title-s"
+                                className="whitespace-pre-line"
+                            />
                         </Dialog.Title>
                         <div>{children}</div>
                     </div>

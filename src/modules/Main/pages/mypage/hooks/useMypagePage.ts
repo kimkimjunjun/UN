@@ -30,8 +30,8 @@ export const useMypagePage = () => {
     const handleLogout = async () => {
         try {
             await logout()
-        } catch {
-            alert('로그아웃에 실패했습니다.')
+        } catch (error) {
+            console.error(error)
         }
     }
     const handleDeleteAccount = async (reason: string, detail: string) => {

@@ -23,6 +23,7 @@ export const LecturePage = () => {
         courseDetail,
         subscribeCreator,
         unsubscribeCreator,
+        checkPreviewAvailable,
         likeCourse,
         unlikeCourse,
         fetchUnitVideo
@@ -35,6 +36,8 @@ export const LecturePage = () => {
     const instructorRef = useRef(null)
     const [selectedCard, setSelectedCard] = useState<string>('')
     const [prologueVideoData, setPrologueVideoData] =
+        useState<CourseUnitVideoData>()
+    const [previewVideoData, setPreviewVideoData] =
         useState<CourseUnitVideoData>()
 
     const handleTabClick = (
@@ -53,7 +56,14 @@ export const LecturePage = () => {
         }
     }
 
-    const handleUnitClick = (episodeId: number, unitId: number) => {
+    const handleUnitClick = async (episodeId: number, unitId: number) => {
+        // TODO: 서버 수정 필요
+        // const isAvailable = await checkPreviewAvailable()
+        // const isAvailable = false
+        // if (!isAvailable) return
+
+        // const video = await fetchUnitVideo(unitId)
+        // setPreviewVideoData(video)
         setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
     }
     // 구독 버튼 핸들러
@@ -396,46 +406,74 @@ export const LecturePage = () => {
                                                     }
                                                 />
                                             ) : (
+                                                // 유닛 리스트
                                                 <>
                                                     {episode.units.map(
-                                                        (unit, index) => (
-                                                            <div
-                                                                key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
-                                                                className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
-                                                                    selectedCard ===
-                                                                    `episode:${episode.episodeId}/unit:${unit.unitId}`
-                                                                        ? 'bg-ur-primary-2 text-white'
-                                                                        : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
-                                                                }`}
-                                                                onClick={() =>
-                                                                    handleUnitClick(
-                                                                        episode.episodeId,
-                                                                        unit.unitId
-                                                                    )
-                                                                }
-                                                            >
-                                                                <UrText
-                                                                    text={`${index + 1}. ${unit.title}`}
-                                                                    variant="body-l"
-                                                                />
-                                                                <div className="flex flex-row items-center gap-[12px]">
-                                                                    <UrText
-                                                                        text={`${secondsToTime(unit.runningTime)}`}
-                                                                    />
-                                                                    <div className="flex flex-col items-center justify-center">
-                                                                        <IoPlayCircleOutline className="h-[24px] w-[24px]" />
-                                                                        {unit.isPreview ? (
+                                                        (unit, index) => {
+                                                            const isSelected =
+                                                                selectedCard ===
+                                                                `episode:${episode.episodeId}/unit:${unit.unitId}`
+
+                                                            return (
+                                                                <div
+                                                                    key={`episode:${episode.episodeId}/unit:${unit.unitId}`}
+                                                                    className="flex flex-col gap-[8px]"
+                                                                >
+                                                                    <div
+                                                                        className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
+                                                                            isSelected
+                                                                                ? 'bg-ur-primary-2 text-white'
+                                                                                : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
+                                                                        }`}
+                                                                        onClick={() =>
+                                                                            handleUnitClick(
+                                                                                episode.episodeId,
+                                                                                unit.unitId
+                                                                            )
+                                                                        }
+                                                                    >
+                                                                        <UrText
+                                                                            text={`${index + 1}. ${unit.title}`}
+                                                                            variant="body-l"
+                                                                        />
+                                                                        <div className="flex flex-row items-center gap-[12px]">
                                                                             <UrText
-                                                                                text="미리보기"
-                                                                                variant="body-m"
+                                                                                text={`${secondsToTime(unit.runningTime)}`}
                                                                             />
-                                                                        ) : (
-                                                                            ''
-                                                                        )}
+                                                                            <div className="flex flex-col items-center justify-center">
+                                                                                <IoPlayCircleOutline className="h-[24px] w-[24px]" />
+                                                                                {unit.isPreview ? (
+                                                                                    <UrText
+                                                                                        text="미리보기"
+                                                                                        variant="body-m"
+                                                                                    />
+                                                                                ) : (
+                                                                                    ''
+                                                                                )}
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
+                                                                    {/* 이벤트 쿠폰 사용 */}
+                                                                    {isSelected &&
+                                                                        previewVideoData
+                                                                            ?.data
+                                                                            ?.vodUrl && (
+                                                                            <div className="mt-[8px]">
+                                                                                <UrHLSPlayer
+                                                                                    src={
+                                                                                        previewVideoData
+                                                                                            .data
+                                                                                            .vodUrl
+                                                                                    }
+                                                                                    cloudFrontCookies={
+                                                                                        previewVideoData.cloudFrontCookies
+                                                                                    }
+                                                                                />
+                                                                            </div>
+                                                                        )}
                                                                 </div>
-                                                            </div>
-                                                        )
+                                                            )
+                                                        }
                                                     )}
                                                 </>
                                             )}

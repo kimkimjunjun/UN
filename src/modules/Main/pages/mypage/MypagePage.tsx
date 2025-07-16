@@ -37,9 +37,14 @@ export const MypagePage = () => {
     const goToMyCoupon = () => {
         navigate('/main/mypage/mycoupon')
     }
-    const onLogout = () => {
-        logoutApi()
-        logout()
+    const onLogout = async () => {
+        try {
+            await logoutApi()
+            logout()
+            navigate('/main', { replace: true })
+        } catch (error) {
+            console.error('로그아웃 실패:', error)
+        }
     }
     const onClickCancel = () => {
         setShowLogoutModal(false)

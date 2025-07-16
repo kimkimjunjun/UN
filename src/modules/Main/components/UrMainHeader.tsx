@@ -10,6 +10,8 @@ import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { IoIosMenu } from 'react-icons/io'
 import { useNavigate } from 'react-router-dom'
 import { UrCategoryMenuBar } from '@/modules/Main/components/UrCategoryMenuBar.tsx'
+import { UrButton } from '@/components/unretired/UrButton'
+import { useAuthStore } from '@/store/authStore'
 
 type UrMainHeaderProps = {
     className?: string
@@ -27,6 +29,7 @@ export const UrMainHeader = ({
     const navigate = useNavigate()
     const breakpoint = useBreakpoint()
     const { width: windowWidth } = useWindowDimensions()
+    const { isLoggedIn } = useAuthStore()
     const navItemsToShow = useMemo(() => {
         return navItems.filter((item) => item.id !== 'home')
     }, [navItems])
@@ -116,14 +119,23 @@ export const UrMainHeader = ({
                 )}
                 {breakpoint === 'web' && (
                     <div className={`flex flex-row items-center gap-[18px]`}>
-                        <MdNotifications
+                        {/* <MdNotifications
                             className={'text-ur-gray-scale-600 size-[24px]'}
                             onClick={onAlarmClick}
-                        />
-                        <MdAccountCircle
-                            className={'text-ur-gray-scale-600 size-[24px]'}
-                            onClick={onProfileClick}
-                        />
+                        /> */}
+                        {isLoggedIn ? (
+                            <MdAccountCircle
+                                className={'text-ur-gray-scale-600 size-[24px]'}
+                                onClick={onProfileClick}
+                            />
+                        ) : (
+                            <UrButton
+                                onClick={() => navigate('/main/login')}
+                                text="로그인"
+                                variant="solid-secondary"
+                                className="bg-ur-secondary flex rounded-[12px] px-[24px] py-[10px]"
+                            />
+                        )}
                     </div>
                 )}
             </div>

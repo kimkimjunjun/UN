@@ -12,13 +12,15 @@ type UrMessageBannerProps = {
     image?: ReactNode
     mainText: string
     subText: string
+    formLink: string
 }
 
 export const UrMessageBanner = ({
     className,
     image,
     mainText,
-    subText
+    subText,
+    formLink
 }: UrMessageBannerProps) => {
     const windowDimensions = useWindowDimensions()
     const mainTextVariant =
@@ -41,10 +43,11 @@ export const UrMessageBanner = ({
     return (
         <div
             className={twMerge(
-                `bg-ur-gray-scale-200 flex flex-row items-center gap-[16px] rounded-[12px] px-[16px] py-[12px]`,
+                `bg-ur-gray-scale-200 flex cursor-pointer flex-row items-center gap-[16px] rounded-[12px] px-[16px] py-[12px]`,
                 cardStyle,
                 className
             )}
+            onClick={() => window.open(formLink, '_blank')}
         >
             {image && image}
             <div className={`flex flex-col gap-[8px]`}>
