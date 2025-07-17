@@ -168,6 +168,11 @@ export type UrPaidCourse = {
     isExpired: boolean
 }
 
+export type UrProfileImage = {
+    imageId: string
+    extension: string
+}
+
 // SimpleCourseLike
 export type UrLikedCourse = Omit<UrPaidCourse, 'currentWatchingUnit'>
 
@@ -325,6 +330,16 @@ export const deleteAccount = async (reason: string, detail: string) => {
 
 export const modifyNickname = async (nickname: string) => {
     const response = await api.put(`/api/members/nickname`, { nickname })
+    return response.data
+}
+
+export const modifyProfile = async ({ imageId, extension }: UrProfileImage) => {
+    const response = await api.put(`/api/members/profile`, {
+        image: {
+            imageId,
+            extension
+        }
+    })
     return response.data
 }
 

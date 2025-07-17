@@ -1,7 +1,7 @@
 import Logo from '/public/imgs/logo/logo_symbol3.png'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
-import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
+// import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
 
 type UrHeaderProps = {
     onClickAlarm: () => void
@@ -9,7 +9,8 @@ type UrHeaderProps = {
 }
 
 export const UrHeader = ({ onClickAlarm, onClickProfile }: UrHeaderProps) => {
-    const isDark = useDarkModeMedia()
+    // const isDark = useDarkModeMedia()
+    const isDark = false
     return (
         <div
             className={`bg-ur-white text-ur-black dark:bg-ur-black dark:text-ur-white flex w-full flex-row justify-between p-[24px]`}

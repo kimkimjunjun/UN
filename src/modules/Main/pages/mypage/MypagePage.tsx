@@ -6,7 +6,8 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrButton } from '@/components/unretired/UrButton'
 import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
 import { UrMessageBanner } from '../../components/UrMessageBanner'
-import MypageBanner1Image from '@/assets/images/mypage_banner_1.svg'
+// import MypageBanner1Image from '@/assets/images/mypage_banner_1.svg'
+import Banner1Image from '@/assets/images/main/banner_1.svg'
 import MypageBanner2Image from '@/assets/images/mypage_banner_2.svg'
 import { useAuthStore } from '@/store/authStore'
 import { useNavigate } from 'react-router-dom'
@@ -14,6 +15,8 @@ import { UrTooltip } from '@/components/unretired/UrTooltip'
 import UrModal from '@/components/unretired/UrModal'
 import { UrTextArea } from '@/components/unretired/UrTextArea'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
+import { CONFIG } from '@/services/config'
+import KakaoInviteProfile from '@assets/images/kakao_invite_profile.png'
 
 export const MypagePage = () => {
     const navigate = useNavigate()
@@ -75,6 +78,34 @@ export const MypagePage = () => {
         setShowDeleteDoneModal(true)
     }
 
+    const sendKakaoInvite = () => {
+        if (!window.Kakao.isInitialized()) {
+            window.Kakao.init(CONFIG.KAKAO_JS_KEY) // 안전하게 체크
+        }
+
+        window.Kakao.Link.sendDefault({
+            objectType: 'feed',
+            content: {
+                title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
+                description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
+                imageUrl: KakaoInviteProfile,
+                link: {
+                    mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
+                    webUrl: 'https://unretired.kr/invite?ref=friend'
+                }
+            },
+            buttons: [
+                {
+                    title: '지금 참여하기',
+                    link: {
+                        mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
+                        webUrl: 'https://unretired.kr/invite?ref=friend'
+                    }
+                }
+            ]
+        })
+    }
+
     useEffect(() => {
         console.log('myProfile :', myProfile)
     }, [myProfile])
@@ -103,9 +134,10 @@ export const MypagePage = () => {
                         <div className="flex flex-row items-center justify-start gap-[4px]">
                             <img
                                 src={
-                                    myProfile?.profileImageUrl
-                                        ? myProfile.profileImageUrl
-                                        : `https://dummyimage.com/300.png/000/fff&text=${myProfile.nickname[0]}`
+                                    myProfile?.profileImageUrl ===
+                                    'https://cdn.unretired.co.kr/'
+                                        ? IntroLearnerEmoji
+                                        : myProfile.profileImageUrl
                                 }
                                 className={twMerge(
                                     'h-[60px] w-[60px] items-center rounded-[100px]'
@@ -228,6 +260,7 @@ export const MypagePage = () => {
                             textVariant="title-xs"
                             leading={<UrIcon name="plus_icon" size={16} />}
                             className="text-ur-gray-scale-100 bg-ur-primary flex flex-row gap-[4px] px-[16px] py-[8px]"
+                            onClick={sendKakaoInvite}
                         />
                     </div>
                     <div className="flex flex-row items-center justify-between gap-[32px]">
@@ -299,6 +332,20 @@ export const MypagePage = () => {
                     className={'flex-1'}
                     image={
                         <img
+                            src={Banner1Image}
+                            alt={'banner1'}
+                            className={`aspect-auto h-full`}
+                        />
+                    }
+                    mainText={'보고 싶은 콘텐츠가 있으신가요?'}
+                    subText={'여러분의 제안으로 새로운 콘텐츠가 만들어집니다.'}
+                    formLink="https://forms.gle/WMZ2Uabdb8qpPTiu8"
+                />
+                {/* 배너 변경 요청 */}
+                {/* <UrMessageBanner
+                    className={'flex-1'}
+                    image={
+                        <img
                             src={MypageBanner1Image}
                             alt={'mypagebanner1'}
                             className={`aspect-auto h-full`}
@@ -306,7 +353,7 @@ export const MypagePage = () => {
                     }
                     mainText={'얼리버드 오픈 절찬 이벤트중!'}
                     subText={'5 / 31 - 6 / 6 단 7일간 진행'}
-                />
+                /> */}
                 <UrMessageBanner
                     className={'flex-1'}
                     image={
@@ -318,6 +365,7 @@ export const MypagePage = () => {
                     }
                     mainText={'지식 순환 플랫폼 Un:Retired'}
                     subText={'50세 이상의 베테랑과 전문가'}
+                    formLink="https://forms.gle/JTXjkWAykA2GjNJM8"
                 />
             </div>
             <div className="flex w-full flex-col">
@@ -411,6 +459,7 @@ export const MypagePage = () => {
                 onOpenChange={setShowOpenModal}
                 title="이용 중 불편한 점이 있으셨나요?"
                 headerSpacing={'mb-0'}
+                contentClassName="w-full"
                 description={
                     <UrText
                         variant="body-l"

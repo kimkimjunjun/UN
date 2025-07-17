@@ -89,7 +89,10 @@ api.interceptors.response.use(
 
         // TODO: 만료 토큰 임시 로그아웃 수정 필요..
         const responseData = error.response?.data as { code?: number }
-        if (error.response?.status === 400 && responseData?.code === 10003) {
+        if (
+            error.response?.status === 400 &&
+            (responseData?.code === 10003 || responseData?.code === 10005)
+        ) {
             useAuthStore.getState().logout()
         }
         // 401이 아니거나 이미 재시도 했으면 그냥 에러 넘김

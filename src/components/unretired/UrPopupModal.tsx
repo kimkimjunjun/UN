@@ -44,7 +44,7 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                 <Dialog.Overlay className="bg-ur-black-40 fixed inset-0" />
                 <Dialog.Content
                     className={twMerge(
-                        'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 flex h-fit w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-[16px] rounded-[12px] focus:outline-none',
+                        'bg-ur-gray-scale-100 fixed top-1/2 left-1/2 flex h-fit w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-[16px] rounded-[12px] focus:outline-none',
                         widthSize ?? 'w-[420px]',
                         padding ?? 'px-[40px] py-[35px]'
                     )}
@@ -54,10 +54,10 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                         <div className="flex items-center justify-end">
                             <Dialog.Close asChild>
                                 <button
-                                    className="rounded-[16px] hover:bg-gray-100 focus:outline-none dark:hover:bg-gray-700"
+                                    className="rounded-[16px] hover:bg-gray-100 focus:outline-none"
                                     onClick={onCancel}
                                 >
-                                    <X className="h-[16px] w-[16px] text-black dark:text-white" />
+                                    <X className="h-[16px] w-[16px] text-black" />
                                 </button>
                             </Dialog.Close>
                         </div>

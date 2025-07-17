@@ -18,6 +18,21 @@ interface Window {
                 fail: (err: unknown) => void
             }) => void
         }
+        Link: {
+            sendDefault: (options: {
+                objectType: string
+                content: {
+                    title: string
+                    description: string
+                    imageUrl: string
+                    link: { mobileWebUrl: string; webUrl: string }
+                }
+                buttons: {
+                    title: string
+                    link: { mobileWebUrl: string; webUrl: string }
+                }[]
+            }) => void
+        }
     }
     google: {
         accounts: {

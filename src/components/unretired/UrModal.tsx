@@ -18,6 +18,7 @@ export interface UrModalProps {
     /** Optional footer (e.g., action buttons) */
     footer?: ReactNode
     headerSpacing?: string
+    contentClassName?: string
 }
 
 const UrModal: React.FC<UrModalProps> = ({
@@ -27,18 +28,25 @@ const UrModal: React.FC<UrModalProps> = ({
     description,
     children,
     footer,
-    headerSpacing
+    headerSpacing,
+    contentClassName
 }) => {
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
                 <Dialog.Overlay className="bg-ur-black-40 fixed inset-0 z-[9998]" />
 
-                <Dialog.Content className="bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 z-[9999] flex max-h-[90vh] w-full max-w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] px-[40px] py-[32px] focus:outline-none">
+                <Dialog.Content
+                    className={twMerge(
+                        'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 z-[9999] flex max-h-[90vh] w-full max-w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] focus:outline-none',
+                        contentClassName
+                    )}
+                >
+                    {/* 닫기 버튼 */}
                     <div
                         className={twMerge(
                             headerSpacing ?? 'mb-[24px]',
-                            'flex items-center justify-end'
+                            'flex items-center justify-end px-[40px] pt-[32px]'
                         )}
                     >
                         <Dialog.Close asChild>
@@ -48,10 +56,11 @@ const UrModal: React.FC<UrModalProps> = ({
                         </Dialog.Close>
                     </div>
 
-                    <div className="mb-[40px] overflow-auto">
-                        <div className="mb-[40px] flex flex-col gap-[4px]">
+                    {/* 제목 / 설명 */}
+                    {(title || description) && (
+                        <div className="px-[40px]">
                             {title && (
-                                <Dialog.Title className="text-ur-grey-3 dark:text-ur-gray-scale-100">
+                                <Dialog.Title>
                                     <UrText text={title} variant="title-l" />
                                 </Dialog.Title>
                             )}
@@ -61,14 +70,16 @@ const UrModal: React.FC<UrModalProps> = ({
                                 </Dialog.Description>
                             )}
                         </div>
+                    )}
 
+                    {/* 콘텐츠 */}
+                    <div className="flex-1 overflow-auto px-[40px] py-[24px]">
                         {children}
                     </div>
 
+                    {/* 하단 버튼 */}
                     {footer && (
-                        <div className="flex justify-end space-x-2">
-                            {footer}
-                        </div>
+                        <div className="px-[40px] pb-[32px]">{footer}</div>
                     )}
                 </Dialog.Content>
             </Dialog.Portal>

@@ -3,18 +3,22 @@ import { UrText } from '@/components/unretired/UrText'
 import { useMypagePage } from './hooks/useMypagePage'
 import { twMerge } from 'tailwind-merge'
 import { UrTextField } from '@/components/unretired/UrTextField'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { UrButton } from '@/components/unretired/UrButton'
 import { useNavigate } from 'react-router-dom'
 import { AxiosError } from 'axios'
+import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
 
 export const MypageModifyNicknamePage = () => {
     const navigate = useNavigate()
-    const { myProfile, modifyNickname } = useMypagePage()
+    const { myProfile, modifyNickname, modifyProfile } = useMypagePage()
     const [nickname, setNickname] = useState<string>(myProfile?.nickname || '')
     const [nicknameError, setNicknameError] = useState('')
+    const fileInputRef = useRef<HTMLInputElement>(null)
 
-    const handleChangeProfileImage = () => {}
+    const handleClickUploadButton = () => {
+        fileInputRef.current?.click()
+    }
 
     const goBack = () => {
         navigate('/main/mypage')
@@ -37,6 +41,10 @@ export const MypageModifyNicknamePage = () => {
         }
     }
 
+    if (!myProfile) {
+        return <div>로딩 중...</div>
+    }
+
     return (
         <div className="mx-auto flex h-[620px] min-h-[620px] w-full max-w-[680px] flex-col gap-[24px] pb-[40px]">
             <div className="flex h-[56px] flex-row items-center gap-[8px] py-[12px] pr-[48px] pl-[16px]">
@@ -55,18 +63,26 @@ export const MypageModifyNicknamePage = () => {
                 <div className="relative mx-auto h-[80px] w-[80px]">
                     <img
                         src={
-                            myProfile?.profileImageUrl
-                                ? myProfile.profileImageUrl
-                                : `https://dummyimage.com/300.png/000/fff&text=${myProfile?.nickname[0]}`
+                            myProfile?.profileImageUrl ===
+                            'https://cdn.unretired.co.kr/img/example-image-id.jpg'
+                                ? IntroLearnerEmoji
+                                : myProfile.profileImageUrl
                         }
                         className={twMerge(
                             'absolute top-0 left-0 h-[80px] w-[80px] items-center rounded-[100px]'
                         )}
                         alt="사용자 프로필 이미지"
                     />
+                    {/* <input
+                        type="file"
+                        accept="image/*"
+                        ref={fileInputRef}
+                        className="hidden"
+                        onChange={handleFileChange}
+                    /> */}
                     <div
                         className="bg-ur-grey-2 absolute right-0 bottom-0 flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-[100px] border-[1px] border-white"
-                        onClick={handleChangeProfileImage}
+                        onClick={handleClickUploadButton}
                     >
                         <UrIcon name="photo_icon" />
                     </div>
