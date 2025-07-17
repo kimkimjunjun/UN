@@ -61,7 +61,7 @@ export const UrMainHeader = ({
             )}
         >
             <div
-                className={`mobile:px-[16px] m-auto flex max-w-[1440px] flex-row items-center justify-between`}
+                className={`mobile:px-[16px] mobile:py-[16px] m-auto flex max-w-[1440px] flex-row items-center justify-between`}
             >
                 <div className={`flex flex-row items-center gap-[80px]`}>
                     <img
@@ -109,23 +109,23 @@ export const UrMainHeader = ({
                         </div>
                     )}
                 </div>
-                {breakpoint !== 'web' && (
+                {/* {breakpoint !== 'web' && (
                     <>
                         <IoIosMenu size={24} />
                     </>
-                )}
-                {breakpoint === 'web' && (
-                    <div className={`flex flex-row items-center gap-[18px]`}>
-                        <MdNotifications
-                            className={'text-ur-gray-scale-600 size-[24px]'}
-                            onClick={onAlarmClick}
-                        />
-                        <MdAccountCircle
-                            className={'text-ur-gray-scale-600 size-[24px]'}
-                            onClick={onProfileClick}
-                        />
-                    </div>
-                )}
+                )} */}
+                {/* {breakpoint === 'web' && ( */}
+                <div className={`flex flex-row items-center gap-[18px]`}>
+                    <MdNotifications
+                        className={'text-ur-gray-scale-600 size-[24px]'}
+                        onClick={onAlarmClick}
+                    />
+                    <MdAccountCircle
+                        className={'text-ur-gray-scale-600 size-[24px]'}
+                        onClick={onProfileClick}
+                    />
+                </div>
+                {/* )} */}
             </div>
         </div>
     )

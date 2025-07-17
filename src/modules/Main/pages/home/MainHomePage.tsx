@@ -9,11 +9,14 @@ import UrPopupModal from '@/components/unretired/UrPopupModal.tsx'
 import { useAuthStore } from '@/store/authStore.ts'
 import { UrText } from '@/components/unretired/UrText'
 import { useLocation } from 'react-router-dom'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const MainHomePage = () => {
     const { courses, categories, popularCourses, coursesWithBadges } =
         useMainHomePage()
     const [showWelcomeModal, setShowWelcomeModal] = useState(false)
+    const breakpoint = useBreakpoint()
+
     const setFirstLogin = useAuthStore((state) => state.setFirstLogin)
     const location = useLocation()
 
@@ -92,7 +95,11 @@ export const MainHomePage = () => {
                 <UrCoursesSection
                     courses={filteredRecommendedCourses || []}
                     title={'추천하는 콘텐츠'}
-                    itemSize={'md'}
+                    itemSize={
+                        breakpoint === 'mobile' || breakpoint === 'tablet'
+                            ? 'sm'
+                            : 'md'
+                    }
                     filterBar={
                         <UrCourseCategoriesFilterBar
                             categories={filteredCategories || []}
