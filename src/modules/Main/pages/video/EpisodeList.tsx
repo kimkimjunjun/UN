@@ -8,7 +8,7 @@ import { ChapterList } from './ChapterList'
 
 type EpisodeListProps = {
     courseDetail: UrCourseDetail
-    onUnitClick: (unitId: number) => void
+    onUnitClick?: (unitId: number) => void
     currentUnitId?: number
 }
 
@@ -48,19 +48,25 @@ export const EpisodeList = ({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className={
-                            'border-ur-gray-scale-300 overflow-hidden border-b'
-                        }
+                        className={twMerge(
+                            'border-ur-gray-scale-300 overflow-hidden border-b-[1px] py-[16px]',
+                            isOpen ? 'bg-ur-gray-scale-150' : 'inherit'
+                        )}
                         key={episode.episodeId}
                     >
-                        <div
+                        <motion.div
                             className={twMerge(
-                                'flex min-h-[96px] cursor-pointer items-center justify-between gap-4 p-4',
-                                isOpen && 'bg-ur-gray-scale-300 min-h-0'
+                                'flex cursor-pointer justify-between gap-4 px-[16px]'
                             )}
                             onClick={() =>
                                 handleEpisodeToggle(episode.episodeId)
                             }
+                            animate={{
+                                paddingTop: isOpen ? '0px' : '16px',
+                                paddingBottom: '16px'
+                            }}
+                            transition={{ duration: 0.2, ease: 'easeInOut' }}
+                            // className="overflow-hidden"
                         >
                             <UrText
                                 text={
@@ -73,12 +79,13 @@ export const EpisodeList = ({
                             />
 
                             <motion.div
-                                animate={{ rotate: isOpen ? 180 : 0 }}
-                                transition={{ duration: 0.3 }}
+                                className={'h-fit origin-center'}
+                                animate={{ rotate: isOpen ? -180 : 0 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <UrIcon name="down_s_icon" size={24} />
                             </motion.div>
-                        </div>
+                        </motion.div>
 
                         {/* 챕터 리스트 */}
                         <motion.div
@@ -87,16 +94,14 @@ export const EpisodeList = ({
                                 height: isOpen ? 'auto' : 0,
                                 opacity: isOpen ? 1 : 0
                             }}
-                            transition={{ duration: 0.3, ease: 'easeInOut' }}
+                            transition={{ duration: 0.2, ease: 'easeInOut' }}
                             className="overflow-hidden"
                         >
-                            {isOpen && (
-                                <ChapterList
-                                    episode={episode}
-                                    onUnitClick={onUnitClick}
-                                    currentUnitId={currentUnitId}
-                                />
-                            )}
+                            <ChapterList
+                                episode={episode}
+                                onUnitClick={onUnitClick}
+                                currentUnitId={currentUnitId}
+                            />
                         </motion.div>
                     </motion.div>
                 )
