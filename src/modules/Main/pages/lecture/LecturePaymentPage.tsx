@@ -11,9 +11,11 @@ import { TossPaymentsSDK } from '@tosspayments/tosspayments-sdk'
 import { getTossPaymentsInstance } from '@/utils/tossPayments'
 import { generateUUID } from '@/utils/uuidUtils'
 import UrModal from '@/components/unretired/UrModal'
+import { useBreakpoint } from '@/hooks/useBreakpoint.ts'
 
 export const LecturePaymentPage = () => {
     const { courseId } = useParams()
+    const breakpoint = useBreakpoint()
     const {
         courseDetail,
         orderCourse,
@@ -30,7 +32,7 @@ export const LecturePaymentPage = () => {
         null
     )
 
-    const handlePurchageLecture = async (
+    const handlePurchaseLecture = async (
         amount: number,
         contentsName: string
     ) => {
@@ -46,7 +48,7 @@ export const LecturePaymentPage = () => {
                 ])
                 orderId = result.orderId
 
-                await preparePayment(orderId)
+                preparePayment(orderId)
 
                 await verifyPayment({ orderId, amount })
 
@@ -109,34 +111,45 @@ export const LecturePaymentPage = () => {
                         variant="title-xs"
                         className="text-ur-gray-scale-900"
                     />
-                    <div className="flex flex-row gap-[12px]">
-                        <img
-                            src={courseDetail?.courseImageUrl}
-                            alt="강좌 대표 이미지"
-                            className="h-[100px] w-[160px] rounded-[8px] object-cover"
-                        />
-                        <div className="flex flex-col justify-start gap-[4px]">
-                            <UrText
-                                text={courseDetail?.mainTitle}
-                                variant="body-l"
-                                className="text-ur-gray-scale-900"
+                    <div className={`flex flex-col gap-[16px]`}>
+                        <div className="flex flex-row gap-[12px]">
+                            <img
+                                src={courseDetail?.courseImageUrl}
+                                alt="강좌 대표 이미지"
+                                className="h-[100px] w-[160px] rounded-[8px] object-cover"
                             />
-                            <UrText
-                                text={`에피소드 ${courseDetail?.totalEpisodeCount}개, 강의 ${courseDetail?.episodes.reduce(
-                                    (total, episode) => {
-                                        return total + episode.units.length
-                                    },
-                                    0
-                                )}개`}
-                                variant="body-m"
-                                className="text-ur-gray-scale-600"
-                            />
+                            <div className="flex flex-col justify-start gap-[4px]">
+                                <UrText
+                                    text={courseDetail?.mainTitle}
+                                    variant="body-l"
+                                    className="text-ur-gray-scale-900"
+                                />
+                                <UrText
+                                    text={`에피소드 ${courseDetail?.totalEpisodeCount}개, 강의 ${courseDetail?.episodes.reduce(
+                                        (total, episode) => {
+                                            return total + episode.units.length
+                                        },
+                                        0
+                                    )}개`}
+                                    variant="body-m"
+                                    className="text-ur-gray-scale-600"
+                                />
+                                {breakpoint !== 'mobile' && (
+                                    <UrText
+                                        text={`* 해당 콘텐츠는 결제일로부터 3개월 간 수강 가능합니다.`}
+                                        variant="body-m"
+                                        className="text-ur-gray-scale-600"
+                                    />
+                                )}
+                            </div>
+                        </div>
+                        {breakpoint === 'mobile' && (
                             <UrText
                                 text={`* 해당 콘텐츠는 결제일로부터 3개월 간 수강 가능합니다.`}
                                 variant="body-m"
                                 className="text-ur-gray-scale-600"
                             />
-                        </div>
+                        )}
                     </div>
                     <div className="flex flex-row justify-between">
                         <UrText
@@ -306,7 +319,7 @@ export const LecturePaymentPage = () => {
                         id="payment-request-button"
                         ref={paymentRequestButtonRef}
                         onClick={() =>
-                            handlePurchageLecture(
+                            handlePurchaseLecture(
                                 courseDetail?.finalPrice,
                                 courseDetail?.mainTitle
                             )
