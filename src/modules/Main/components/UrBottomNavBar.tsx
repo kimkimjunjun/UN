@@ -21,6 +21,7 @@ export const UrBottomNavBar = ({
             {navItems.map((item) => {
                 return (
                     <div
+                        key={item.id}
                         className={`flex h-[60px] flex-col items-center justify-center`}
                         onClick={(e) => {
                             e.preventDefault()

@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+    deleteAccount,
     getMyProfileInfo,
     logout,
-    deleteAccount,
     modifyNickname,
     modifyProfile,
     UrProfileImage
@@ -70,6 +70,6 @@ export const useMypagePage = () => {
         modifyNickname,
         modifyProfile,
         logout: handleLogout,
-        delteAccount: handleDeleteAccount
+        deleteAccount: handleDeleteAccount
     }
 }

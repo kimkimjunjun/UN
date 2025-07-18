@@ -1,11 +1,14 @@
 import UrIcon from '@/components/unretired/UrIcon'
 import { UrText } from '@/components/unretired/UrText'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useLecturePage } from '../lecture/hooks/useLecturePage'
+import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage.ts'
 import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CourseUnitVideoData, UrCourseDetail } from '../../services/mainService'
-import { EpisodeList } from './EpisodeList'
+import {
+    CourseUnitVideoData,
+    UrCourseDetail
+} from '@/modules/Main/services/mainService.ts'
+import { EpisodeList } from '@/modules/Main/pages/video/EpisodeList.tsx'
 import { twMerge } from 'tailwind-merge'
 import { useBreakpoint } from '@/hooks/useBreakpoint.ts'
 
@@ -139,80 +142,6 @@ export const LectureVideoPage = () => {
                 />
             )}
         </>
-        // <div className={twMerge('flex h-full w-full flex-row')}>
-        //     {/* left side */}
-        //     <div className="bg-ur-gray-scale-150 flex w-full flex-[3] flex-col bg-green-200 px-[16px]">
-        //         {/* header */}
-        //         <div
-        //             className="flex w-fit cursor-pointer flex-row items-center gap-[8px] px-[9px] py-[28px]"
-        //             onClick={() => navigate(-1)}
-        //         >
-        //             <UrIcon name="prev_icon" size={24} />
-        //             <UrText text={courseDetail.mainTitle} variant="body-l" />
-        //         </div>
-        //         {/* video */}
-        //         <div className="flex flex-col content-end items-center justify-center gap-2.5 bg-red-200">
-        //             <UrHlsPlayer
-        //                 src={videoData?.data?.vodUrl || ''}
-        //                 cloudFrontCookies={videoData?.cloudFrontCookies}
-        //                 onTimeUpdate={handleWatchProgress}
-        //                 onEnded={handleWatchComplete}
-        //             />
-        //         </div>
-        //         {/* sub_control */}
-        //         <div className="flex h-[68px] w-full items-start justify-evenly">
-        //             <div
-        //                 className={twMerge(
-        //                     'flex w-fit flex-row content-center items-center justify-center gap-2.5 p-4',
-        //                     enablePrev
-        //                         ? 'cursor-pointer'
-        //                         : 'cursor-default opacity-50'
-        //                 )}
-        //                 onClick={onPrevClick}
-        //             >
-        //                 <UrIcon name="video_prev_icon" size={36} />
-        //                 <UrText
-        //                     text="이전 강의"
-        //                     className="text-ur-gray-scale-600"
-        //                     variant="title-xs"
-        //                 />
-        //             </div>
-        //             <div
-        //                 className={twMerge(
-        //                     'flex w-fit flex-row content-center items-center justify-center gap-2.5 p-4',
-        //                     enableNext
-        //                         ? 'cursor-pointer'
-        //                         : 'cursor-default opacity-50'
-        //                 )}
-        //                 onClick={onNextClick}
-        //             >
-        //                 <UrText
-        //                     text="다음 강의"
-        //                     className="text-ur-gray-scale-600"
-        //                     variant="title-xs"
-        //                 />
-        //                 <UrIcon name="video_next_icon" size={36} />
-        //             </div>
-        //         </div>
-        //     </div>
-        //     {/* right side */}
-        //     <div className="flex h-full w-full max-w-[640px] flex-[2] flex-col items-start">
-        //         {/* tab */}
-        //         <div className="border-b-ur-gray-scale-200 flex h-[80px] w-full items-center justify-center border-b">
-        //             <UrText
-        //                 text="회차정보"
-        //                 variant="title-xs"
-        //                 className="text-ur-gray-scale-900"
-        //             />
-        //         </div>
-        //         {/* episode */}
-        //         <EpisodeList
-        //             courseDetail={courseDetail}
-        //             onUnitClick={handleUnitClick}
-        //             currentUnitId={currentUnitId}
-        //         />
-        //     </div>
-        // </div>
     )
 }
 
@@ -256,7 +185,7 @@ const LectureVideoPageWeb = ({
                     <UrText text={courseDetail.mainTitle} variant="body-l" />
                 </div>
                 {/* video */}
-                <div className="flex flex-col content-end items-center justify-center gap-2.5 bg-red-200">
+                <div className="bg-ur-gray-scale-400 aspect-video w-full">
                     <UrHlsPlayer
                         src={videoData?.data?.vodUrl || ''}
                         cloudFrontCookies={videoData?.cloudFrontCookies}
