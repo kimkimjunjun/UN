@@ -16,7 +16,6 @@ export const MainProtectedRoute = ({ children }: MainProtectedRouteProps) => {
         if (!isLoggedIn) {
             setShowModal(true)
         }
-        console.log(isLoggedIn)
     }, [isLoggedIn])
 
     const handleConfirm = () => {
