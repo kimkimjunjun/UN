@@ -39,6 +39,7 @@ export const useAuthStore = create<AuthState>()(
                 })
             },
             logout: () => {
+                localStorage.removeItem('accessToken')
                 localStorage.removeItem('urMainAccessToken')
                 localStorage.removeItem('urMainRefreshToken')
                 set({

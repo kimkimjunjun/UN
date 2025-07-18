@@ -11,6 +11,7 @@ type CourseEpisodeCardProps = {
     isExpanded: boolean
     onToggleExpanded: (episodeId: number) => void
     onUnitSelected: (episodeId: number, unitId: number) => void
+    thumbnail: string
 }
 
 export const CourseEpisodeCard = ({
@@ -18,7 +19,8 @@ export const CourseEpisodeCard = ({
     episode,
     isExpanded,
     onToggleExpanded,
-    onUnitSelected
+    onUnitSelected,
+    thumbnail
 }: CourseEpisodeCardProps) => {
     const handleClick = useCallback(() => {
         onToggleExpanded(episode.id)
@@ -99,7 +101,13 @@ export const CourseEpisodeCard = ({
                                     >
                                         <div
                                             className={`bg-ur-gray-scale-400 relative aspect-[16/9] w-[108px] rounded-[4px]`}
-                                        />
+                                        >
+                                            <img
+                                                src={thumbnail}
+                                                alt={'courseImage'}
+                                                className={`mx-auto h-full object-cover`}
+                                            />
+                                        </div>
                                         <UrText
                                             className={`flex-1 text-start`}
                                             text={`${index + 1}. ${unit.name}`}

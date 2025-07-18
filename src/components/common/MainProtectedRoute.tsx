@@ -1,8 +1,7 @@
-// 로그인된 유저만 접근 가능하게 처리
-// TODO: 만료된 토큰 isLoggedIn false 처리 로직 추가
 import { useAuthStore } from '@/store/authStore.ts'
-import { ReactNode } from 'react'
-import { Navigate } from 'react-router-dom'
+import { ReactNode, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import UrPopupModal from '../unretired/UrPopupModal'
 
 interface MainProtectedRouteProps {
     children: ReactNode
@@ -10,7 +9,36 @@ interface MainProtectedRouteProps {
 
 export const MainProtectedRoute = ({ children }: MainProtectedRouteProps) => {
     const { isLoggedIn } = useAuthStore()
-    // console.log('isLoggedIn :', isLoggedIn)
+    const [showModal, setShowModal] = useState(false)
+    const navigate = useNavigate()
 
-    return isLoggedIn ? children : <Navigate to="/main/login" replace />
+    useEffect(() => {
+        if (!isLoggedIn) {
+            setShowModal(true)
+        }
+        console.log(isLoggedIn)
+    }, [isLoggedIn])
+
+    const handleConfirm = () => {
+        setShowModal(false)
+        navigate('/main/login', { replace: true })
+    }
+
+    if (!isLoggedIn && showModal) {
+        return (
+            <UrPopupModal
+                open={showModal}
+                onOpenChange={setShowModal}
+                title="로그인 후에 이용해 주세요."
+                confirmText="확인"
+                onConfirm={handleConfirm}
+                widthSize="w-[316px]"
+                padding="p-[32px]"
+            >
+                <></>
+            </UrPopupModal>
+        )
+    }
+
+    return <>{children}</>
 }

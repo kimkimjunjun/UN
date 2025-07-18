@@ -53,17 +53,18 @@ export const MainHomePage = () => {
         )
     }, [recommendedCourses, selectedCategoryId])
 
-    const filteredCategories = useMemo(() => {
-        if (!categories || !recommendedCourses) return []
+    // 사용하지 않는 카테고리는 보이지 않게 처리(토스 심사)
+    // const filteredCategories = useMemo(() => {
+    //     if (!categories || !recommendedCourses) return []
 
-        return categories.filter((category) =>
-            recommendedCourses.some(
-                (course) =>
-                    course.mainCategory.mainCategoryId ===
-                    category.mainCategoryId
-            )
-        )
-    }, [recommendedCourses, categories])
+    //     return categories.filter((category) =>
+    //         recommendedCourses.some(
+    //             (course) =>
+    //                 course.mainCategory.mainCategoryId ===
+    //                 category.mainCategoryId
+    //         )
+    //     )
+    // }, [recommendedCourses, categories])
 
     return (
         <div className="h-full w-full">
@@ -102,7 +103,7 @@ export const MainHomePage = () => {
                     }
                     filterBar={
                         <UrCourseCategoriesFilterBar
-                            categories={filteredCategories || []}
+                            categories={categories || []}
                             selectedCategoryId={selectedCategoryId}
                             onCategorySelected={handleCategorySelected}
                         />
@@ -126,6 +127,7 @@ export const MainHomePage = () => {
                         subText={
                             '여러분의 제안으로 새로운 콘텐츠가 만들어집니다.'
                         }
+                        formLink="https://forms.gle/WMZ2Uabdb8qpPTiu8"
                     />
                     <UrMessageBanner
                         className={'flex-1'}
@@ -138,6 +140,7 @@ export const MainHomePage = () => {
                         }
                         mainText={'Un:Retired 강사모집!'}
                         subText={'50세 이상의 베테랑과 전문가 지식 순환 플렛폼'}
+                        formLink="https://forms.gle/JTXjkWAykA2GjNJM8"
                     />
                 </div>
                 <UrCoursesSection

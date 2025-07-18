@@ -112,6 +112,7 @@ export type UrStorageCourseDetail = {
     creatorId: number
     creatorProfileImage: string
     episodes: UrStorageCourseEpisode[]
+    thumbnail: string
 }
 
 export type UrSubCategory = {
@@ -165,6 +166,11 @@ export type UrPaidCourse = {
     createdAt: Date
     expiredAt: Date
     isExpired: boolean
+}
+
+export type UrProfileImage = {
+    imageId: string
+    extension: string
 }
 
 // SimpleCourseLike
@@ -327,6 +333,16 @@ export const modifyNickname = async (nickname: string) => {
     return response.data
 }
 
+export const modifyProfile = async ({ imageId, extension }: UrProfileImage) => {
+    const response = await api.put(`/api/members/profile`, {
+        image: {
+            imageId,
+            extension
+        }
+    })
+    return response.data
+}
+
 export const registerPreferCategories = async (subCategoryIds: number[]) => {
     const response = await api.post(`/api/members/preference`, {
         subCategories: subCategoryIds
@@ -386,6 +402,11 @@ export const postWatchComplete = async (
             withCredentials: true
         }
     )
+    return response.data
+}
+
+export const getPreviesStatus = async () => {
+    const response = await api.get(`/api/coupons/unit/previes/status`)
     return response.data
 }
 

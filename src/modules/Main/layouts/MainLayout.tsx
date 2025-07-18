@@ -1,4 +1,4 @@
-import { ReactNode, useCallback } from 'react'
+import { ReactNode, useCallback, useState } from 'react'
 import { UrMainHeader } from '@/modules/Main/components/UrMainHeader.tsx'
 import { UrMainFooter } from '@/modules/Main/components/UrMainFooter.tsx'
 import { useAuthStore } from '@/store/authStore.ts'
@@ -10,6 +10,8 @@ import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
 import { UrBottomNavBar } from '@/modules/Main/components/UrBottomNavBar.tsx'
 import { useNavigate } from 'react-router-dom'
+import UrPopupModal from '@/components/unretired/UrPopupModal'
+import { UrText } from '@/components/unretired/UrText'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -18,6 +20,7 @@ interface MainLayoutProps {
 
 export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     const navigate = useNavigate()
+    const [showWipModal, setShowWipModal] = useState(false)
     const logout = useAuthStore((state) => state.logout)
     const windowDimensions = useWindowDimensions()
     const isMobile = windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
@@ -31,6 +34,10 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     const handleProfileClick = useCallback(() => {
         navigate('/main/mypage')
     }, [navigate])
+
+    const handleWipClick = () => {
+        setShowWipModal(true)
+    }
 
     const navItems: MainNavMenuItem[] = [
         {
@@ -51,13 +58,17 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
             id: 'calendar',
             displayText: '캘린더',
             iconUrl: CalendarIcon,
-            onClick: () => {}
+            onClick: () => {
+                handleWipClick()
+            }
         },
         {
             id: 'community',
             displayText: '커뮤니티',
             iconUrl: CommunityIcon,
-            onClick: () => {}
+            onClick: () => {
+                handleWipClick()
+            }
         }
     ]
 
@@ -69,6 +80,15 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
                 onProfileClick={handleProfileClick}
             />
             <div className={`flex w-full flex-1`}>{children}</div>
+            <UrPopupModal
+                open={showWipModal}
+                onOpenChange={setShowWipModal}
+                title={`페이지 준비 중입니다☺️\n준비되면 알림으로 알려드릴게요!`}
+                confirmText="확인"
+                onConfirm={() => setShowWipModal(false)}
+            >
+                <></>
+            </UrPopupModal>
 
             <UrMainFooter isFooterFixed={isFooterFixed} />
             {isMobile && <UrBottomNavBar navItems={navItems} />}

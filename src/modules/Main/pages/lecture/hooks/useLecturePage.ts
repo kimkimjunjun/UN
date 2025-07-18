@@ -20,7 +20,8 @@ import {
     postWatchUnit,
     UnitWatchResponse,
     postWatchComplete,
-    WatchCompleteResponse
+    WatchCompleteResponse,
+    getPreviesStatus
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 
@@ -59,6 +60,11 @@ const postWatchCompleteApi = async ({
     unitId: number
 }): Promise<WatchCompleteResponse> => {
     return postWatchComplete(unitId)
+}
+
+const checkPreviewAvailableApi = async (): Promise<boolean> => {
+    const res = await getPreviesStatus()
+    return res?.coupon?.unit?.isPreviewAvailable ?? false
 }
 
 const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
@@ -319,6 +325,15 @@ export const useLecturePage = () => {
         }
     })
 
+    const checkPreviewAvailable = useCallback(async (): Promise<boolean> => {
+        try {
+            return await checkPreviewAvailableApi()
+        } catch (err) {
+            console.error('미리보기 상태 확인 실패:', err)
+            return false
+        }
+    }, [])
+
     return {
         courseId,
         courseDetail,
@@ -340,6 +355,7 @@ export const useLecturePage = () => {
         cancelPayment,
         postWatch,
         postWatchComplete,
+        checkPreviewAvailable,
         // 로딩 상태들
         isSubscribing,
         isUnsubscribing,

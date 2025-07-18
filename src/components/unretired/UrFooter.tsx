@@ -2,14 +2,15 @@ import { twMerge } from 'tailwind-merge'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import LogoWhite from '@assets/images/logo_side_white.svg'
 import LogoBlack from '@assets/images/logo_side_black.svg'
-import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
+// import { useDarkModeMedia } from '@/utils/useDarkModeMedia'
 
 type UrFooterProps = {
     className?: string
 }
 
 export const UrFooter = ({ className }: UrFooterProps) => {
-    const isDark = useDarkModeMedia()
+    // const isDark = useDarkModeMedia()
+    const isDark = false
     return (
         <div
             className={twMerge(

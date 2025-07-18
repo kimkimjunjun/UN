@@ -10,6 +10,7 @@ import { useParams } from 'react-router-dom'
 import { TossPaymentsSDK } from '@tosspayments/tosspayments-sdk'
 import { getTossPaymentsInstance } from '@/utils/tossPayments'
 import { generateUUID } from '@/utils/uuidUtils'
+import UrModal from '@/components/unretired/UrModal'
 
 export const LecturePaymentPage = () => {
     const { courseId } = useParams()
@@ -21,20 +22,14 @@ export const LecturePaymentPage = () => {
         verifyPayment
     } = useLecturePage()
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
+    // TODO: 쿠폰 사용 시 변경 필요
+    const [isNoCouponModalOpen, setIsNoCouponModalOpen] = useState(false)
+    // const [isCouponModalOpen, setIsCouponModalOpen] = useState(false)
     const paymentRequestButtonRef = useRef<HTMLButtonElement>(null)
     const [tossPayments, setTossPayments] = useState<TossPaymentsSDK | null>(
         null
     )
 
-    /* 1. 구매하기 버튼 핸들러 ---------------------- */
-    /* TODO ------------------------------------
-        1. 결제창 호출 [클라->토스]
-        2. 결제창 띄우기
-        3. 결제 수단 인증
-        4. SuccessURL 이동 [토스->클라]
-        5. 승인 API 요청 [서버->토스]
-        6. 승인 결과 응답 [토스->서버]
-        7. 결제 결과 응답 [클라->사용자]        */
     const handlePurchageLecture = async (
         amount: number,
         contentsName: string
@@ -86,6 +81,10 @@ export const LecturePaymentPage = () => {
                 await cancelOrder({ paymentProvider: 'TOSSPAYMENTS', orderId })
             }
         }
+    }
+
+    const handleCouponClick = () => {
+        setIsNoCouponModalOpen(true)
     }
 
     useEffect(() => {
@@ -173,7 +172,34 @@ export const LecturePaymentPage = () => {
                                     ? 'text-ur-gray-scale-900'
                                     : 'text-ur-gray-scale-550'
                             )}
+                            onClick={handleCouponClick}
                         />
+                        <UrModal
+                            open={isNoCouponModalOpen}
+                            onOpenChange={setIsNoCouponModalOpen}
+                            title="보유 쿠폰"
+                            headerSpacing={'mb-0'}
+                            contentClassName="w-[400px] h-[476px] flex flex-col"
+                            footer={
+                                <UrButton
+                                    text="쿠폰 적용하기"
+                                    onClick={() =>
+                                        setIsNoCouponModalOpen(false)
+                                    }
+                                    className="bg-ur-gray-scale-500 h-[50px] w-full cursor-default rounded-[12px] text-white"
+                                />
+                            }
+                            children={
+                                <div className="flex h-full w-full flex-col items-center justify-center gap-[8px]">
+                                    <UrIcon name="no_coupon_icon" size={80} />
+                                    <UrText
+                                        text="보유하신 쿠폰이 없습니다."
+                                        variant="body-l"
+                                        className="text-ur-gray-scale-500"
+                                    />
+                                </div>
+                            }
+                        ></UrModal>
                     </div>
                     <div className="flex flex-col gap-[16px]">
                         <UrText

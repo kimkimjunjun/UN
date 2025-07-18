@@ -108,17 +108,19 @@ export const MainLoginPanel = ({
                             }
                             onClick={onAppleClick}
                         />
-                        <UrButton
+                        {/* 토스 심사 */}
+                        {/* <UrButton
                             className={`text-ur-gray-scale-900 active:bg-ur-gray-scale-300 bg-ur-gray-scale-400 relative h-[55px]`}
                             variant={'solid-neutral'}
                             text={'이메일로 로그인'}
                             textVariant="title-xs"
                             onClick={onEmailClick}
-                        />
+                        /> */}
                     </div>
                 </div>
             </div>
-            <div className={`flex flex-col items-center gap-[8px]`}>
+            {/* 토스 심사 */}
+            {/* <div className={`flex flex-col items-center gap-[8px]`}>
                 <UrText
                     text={'아직 Un:Retired의 회원이 아니라면?'}
                     variant={'body-l'}
@@ -131,7 +133,7 @@ export const MainLoginPanel = ({
                         className={`text-ur-gray-scale-900 cursor-pointer underline`}
                     />
                 </div>
-            </div>
+            </div> */}
         </div>
     )
 }

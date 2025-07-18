@@ -43,9 +43,7 @@ export const mainRoutes = (
             path={'/main'}
             element={
                 <MainLayout isFooterFixed={false}>
-                    <MainProtectedRoute>
-                        <MainHomePage />
-                    </MainProtectedRoute>
+                    <MainHomePage />
                 </MainLayout>
             }
         />
@@ -54,9 +52,7 @@ export const mainRoutes = (
             path={'/main/category/:categoryId'}
             element={
                 <MainLayout isFooterFixed={false}>
-                    <MainProtectedRoute>
-                        <CategoryDetailsPage />
-                    </MainProtectedRoute>
+                    <CategoryDetailsPage />
                 </MainLayout>
             }
         />
@@ -64,9 +60,7 @@ export const mainRoutes = (
             path={'/main/lecture/:courseId'}
             element={
                 <MainLayout isFooterFixed={false}>
-                    <MainProtectedRoute>
-                        <LecturePage />
-                    </MainProtectedRoute>
+                    <LecturePage />
                 </MainLayout>
             }
         />

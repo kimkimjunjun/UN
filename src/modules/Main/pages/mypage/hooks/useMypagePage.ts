@@ -3,11 +3,20 @@ import {
     getMyProfileInfo,
     logout,
     deleteAccount,
-    modifyNickname
+    modifyNickname,
+    modifyProfile,
+    UrProfileImage
 } from '@/modules/Main/services/mainService.ts'
 
 const modifyNicknameApi = async (nickname: string): Promise<void> => {
     return modifyNickname(nickname)
+}
+
+const modifyProfileApi = async ({
+    imageId,
+    extension
+}: UrProfileImage): Promise<void> => {
+    return modifyProfile({ imageId, extension })
 }
 
 export const useMypagePage = () => {
@@ -27,11 +36,24 @@ export const useMypagePage = () => {
         }
     })
 
+    const { mutateAsync: modifyProfile } = useMutation<
+        void,
+        Error,
+        UrProfileImage
+    >({
+        mutationFn: modifyProfileApi,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: ['urMain', 'members', 'me']
+            })
+        }
+    })
+
     const handleLogout = async () => {
         try {
             await logout()
-        } catch {
-            alert('로그아웃에 실패했습니다.')
+        } catch (error) {
+            console.error(error)
         }
     }
     const handleDeleteAccount = async (reason: string, detail: string) => {
@@ -46,6 +68,7 @@ export const useMypagePage = () => {
     return {
         myProfile,
         modifyNickname,
+        modifyProfile,
         logout: handleLogout,
         delteAccount: handleDeleteAccount
     }

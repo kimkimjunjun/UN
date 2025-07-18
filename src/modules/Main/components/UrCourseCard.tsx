@@ -117,7 +117,7 @@ export const UrCourseCard = ({
 }
 
 const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
-    lg: 'mobile:w-[328px] tablet:w-[420px] web:w-[640px]',
+    lg: 'w-[328px] tablet:w-[420px] web:w-[640px]',
     md: 'w-[334px]',
     sm: 'w-[240px]'
 }
@@ -127,7 +127,7 @@ const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
     sm: 'h-[140px]'
 }
 const imgHeightStyles: Record<'lg' | 'md' | 'sm', string> = {
-    lg: 'mobile:h-[194.75px] tablet:h-[250px] web:h-[380px]',
+    lg: 'h-[194.75px] tablet:h-[250px] web:h-[380px]',
     md: 'h-[200px]',
     sm: 'h-[140px]'
 }

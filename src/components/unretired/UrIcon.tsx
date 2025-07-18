@@ -32,6 +32,7 @@ export type UrSvgIconName =
     | 'video_next_icon'
     | 'video_prev_icon'
     | 'down_s_icon'
+    | 'no_coupon_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons
