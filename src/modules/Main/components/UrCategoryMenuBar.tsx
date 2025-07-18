@@ -1,22 +1,15 @@
 import { UrText } from '@/components/unretired/UrText'
 import { useMainHomePage } from '../pages/home/hooks/useMainHomePage'
-import { UrCategory, UrSubCategory } from '@/modules/Main/services/mainService'
+import { UrCategory } from '@/modules/Main/services/mainService'
 import { twMerge } from 'tailwind-merge'
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-// 하위 카테고리 데이터 타입 (mainCategoryId 포함 필요)
-type SubCategory = UrSubCategory & { mainCategoryId: number }
-
-// 카테고리 메뉴 데이터 타입
-type CategoryMenuItem = {
-    mainCategoryId: number
-    name: string
-    imageUrl: string
-    subCategories: SubCategory[]
+type UrCategoryMenuBarProps = {
+    className?: string
 }
 
-export const UrCategoryMenuBar = () => {
+export const UrCategoryMenuBar = ({ className }: UrCategoryMenuBarProps) => {
     const { categories } = useMainHomePage()
     const navigate = useNavigate()
 
@@ -33,8 +26,13 @@ export const UrCategoryMenuBar = () => {
 
     return (
         // 임시 스타일 추가: 배경색과 테두리로 메뉴 영역 시각화
-        <div className="bg-ur-gray-scale-100 relative right-0 left-0 z-10 flex w-full justify-center shadow-[0px_4px_10px_rgba(0,0,0,0.05)]">
-            <ul className="flex w-[1460px] flex-row justify-between p-[24px]">
+        <div
+            className={twMerge(
+                'bg-ur-gray-scale-100 relative right-0 left-0 z-10 flex w-full justify-center shadow-[0px_4px_10px_rgba(0,0,0,0.05)]',
+                className
+            )}
+        >
+            <ul className="flex w-[1460px] flex-row justify-between">
                 {categories.map((cat) => (
                     <li
                         key={cat.mainCategoryId}

@@ -24,7 +24,7 @@ export const MypagePage = () => {
     const {
         myProfile,
         logout: logoutApi,
-        delteAccount: handleDeleteAccount
+        deleteAccount: handleDeleteAccount
     } = useMypagePage()
     const [showOpenModal, setShowOpenModal] = useState(false)
     const [selected, setSelected] =

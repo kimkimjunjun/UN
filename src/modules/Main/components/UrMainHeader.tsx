@@ -1,6 +1,6 @@
 import Logo from '@/assets/images/main/main_logo_with_text_horiz.png'
 import { UrText } from '@/components/unretired/UrText.tsx'
-import { MdAccountCircle, MdNotifications } from 'react-icons/md'
+import { MdAccountCircle } from 'react-icons/md'
 import { twMerge } from 'tailwind-merge'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
@@ -23,7 +23,6 @@ type UrMainHeaderProps = {
 export const UrMainHeader = ({
     className,
     navItems,
-    onAlarmClick,
     onProfileClick
 }: UrMainHeaderProps) => {
     const navigate = useNavigate()
@@ -59,12 +58,15 @@ export const UrMainHeader = ({
     return (
         <div
             className={twMerge(
-                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 relative sticky top-0 z-100 box-border w-full border-b-[1px] px-[10px]`,
+                `border-b-ur-gray-scale-300 bg-ur-gray-scale-100 sticky top-0 z-100 box-border w-full border-b-[1px] px-[10px]`,
                 className
             )}
         >
             <div
-                className={`mobile:px-[16px] m-auto flex max-w-[1440px] flex-row items-center justify-between`}
+                className={twMerge(
+                    `m-auto flex max-w-[1440px] flex-row items-center justify-between px-[16px] py-[16px]`,
+                    `web:py-[28px]`
+                )}
             >
                 <div className={`flex flex-row items-center gap-[80px]`}>
                     <img
@@ -80,7 +82,7 @@ export const UrMainHeader = ({
                             {navItemsToShow.map((item) => (
                                 <button
                                     key={item.id}
-                                    className={`cursor-pointer py-[25px] transition-opacity hover:opacity-60`}
+                                    className={`cursor-pointer transition-opacity hover:opacity-60`}
                                     onClick={(e) => {
                                         e.preventDefault()
                                         e.stopPropagation()
@@ -94,7 +96,6 @@ export const UrMainHeader = ({
                                 </button>
                             ))}
                             <div
-                                className="py-[25px]"
                                 onMouseEnter={handleCategoryMouseEnter}
                                 onMouseLeave={handleCategoryMouseLeave}
                             >
@@ -104,8 +105,10 @@ export const UrMainHeader = ({
                                     className="cursor-pointer"
                                 />
                                 {isCategoryMenuOpen && (
-                                    <div className="absolute top-[calc(100%+1px)] right-0 left-0 z-50 px-[10px]">
-                                        <UrCategoryMenuBar />
+                                    <div className="border-t-ur-gray-scale-300 absolute top-[100%] right-0 left-0 z-50 border-t-[1px]">
+                                        <UrCategoryMenuBar
+                                            className={`px-[10px] py-[24px]`}
+                                        />
                                     </div>
                                 )}
                             </div>
