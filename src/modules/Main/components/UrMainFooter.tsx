@@ -14,16 +14,14 @@ export const UrMainFooter = ({
     return (
         <div
             className={twMerge(
-                'text-ur-gray-scale-600 border-ur-gray-scale-300 mx-auto flex h-[284px] w-full flex-col items-center border-t-[2px] bg-white py-[40px]',
+                'text-ur-gray-scale-600 border-ur-gray-scale-300 flex w-full flex-col items-center border-t-[2px] bg-white py-[40px]',
                 isFooterFixed ? 'fixed bottom-0' : '',
                 className
             )}
         >
-            <div
-                className={`flex h-[64px] w-full max-w-[1440px] flex-row px-[16px]`}
-            >
+            <div className={`flex w-full max-w-[1440px] flex-row px-[16px]`}>
                 <div
-                    className={`flex w-full flex-row items-center justify-between py-[24px]`}
+                    className={`flex w-full flex-row flex-wrap items-center justify-between gap-y-[24px] py-[24px]`}
                 >
                     <img
                         className={`h-[24px] w-[144.25px]`}
@@ -52,10 +50,12 @@ export const UrMainFooter = ({
                 </div>
             </div>
             <div
-                className={`text-ur-gray-scale-600 flex w-full max-w-[1440px] flex-col gap-[8px] px-[16px] py-[12px]`}
+                className={`text-ur-gray-scale-600 flex w-full max-w-[1440px] flex-col px-[16px] py-[12px]`}
             >
                 <div className={`flex flex-col gap-[8px]`}>
-                    <div className={`flex flex-row gap-[16px]`}>
+                    <div
+                        className={`flex flex-row flex-wrap gap-x-[16px] gap-y-[8px]`}
+                    >
                         <UrText variant={'body-m'} text={`Un:Retired`} />
                         <UrText variant={'body-m'} text={`대표 정인후`} />
                         <UrText
@@ -63,7 +63,9 @@ export const UrMainFooter = ({
                             text={`서울특별시 광진구 능동로 39길 32`}
                         />
                     </div>
-                    <div className={`flex flex-row gap-[16px]`}>
+                    <div
+                        className={`flex flex-row flex-wrap gap-x-[16px] gap-y-[8px]`}
+                    >
                         <UrText
                             variant={'body-m'}
                             text={`대표전화 : 0507-0252-3349`}
@@ -73,7 +75,9 @@ export const UrMainFooter = ({
                             text={`이메일 : support@unretired.co.kr`}
                         />
                     </div>
-                    <div className={`flex flex-row gap-[16px]`}>
+                    <div
+                        className={`flex flex-row flex-wrap gap-x-[16px] gap-y-[8px]`}
+                    >
                         <UrText
                             variant={'body-m'}
                             text={`사업자등록번호 : 614-21-62514`}
@@ -83,7 +87,9 @@ export const UrMainFooter = ({
                             text={`통신판매업신고 : 2025-서울광진-0979`}
                         />
                     </div>
-                    <div className={`flex flex-row gap-[16px]`}>
+                    <div
+                        className={`flex flex-row flex-wrap gap-x-[16px] gap-y-[8px]`}
+                    >
                         <UrText
                             variant={'body-m'}
                             text={`©Un:Retired All rights reserved.`}
