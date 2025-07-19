@@ -577,7 +577,7 @@ export const LecturePage = () => {
                     <div className="tablet:hidden bg-ur-red-scale-300 text-ur-white w-full items-center px-[16px] py-[12px]">
                         <div className="flex flex-row items-center justify-between gap-[12px]">
                             <span>총 결제 금액</span>
-                            <div>
+                            <div className="flex flex-row items-center gap-[12px]">
                                 {courseDetail.discountRateAmount > 0 && (
                                     <>
                                         <UrText
@@ -596,7 +596,6 @@ export const LecturePage = () => {
                                 <UrText
                                     text={`${formatCurrency(courseDetail.finalPrice)} 원`}
                                     variant="title-s"
-                                    className=""
                                 />
                             </div>
                         </div>
