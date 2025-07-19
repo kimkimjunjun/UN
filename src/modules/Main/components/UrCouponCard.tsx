@@ -15,7 +15,7 @@ export const UrCouponCard = ({ coupon }: { coupon: Coupon }) => (
                 className="text-ur-gray-scale-900"
             />
         </div>
-        <div className="bg-ur-gray-scale-400 text-ur-gray-scale-100 px-[24px] py-[16px]">
+        <div className="bg-ur-primary text-ur-gray-scale-100 rounded-b-[8px] px-[24px] py-[16px]">
             <UrText
                 text={`이용기간 ${coupon.expireAt} 만료`}
                 variant="body-m"

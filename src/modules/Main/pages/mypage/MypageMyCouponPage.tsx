@@ -34,7 +34,7 @@ export const MypageMyCouponPage = () => {
                     className="text-ur-gray-scale-900 mx-auto flex w-full flex-1 items-center justify-center"
                 />
             </div>
-            <div className="flex w-full flex-col gap-4" id="coupon">
+            <div className="flex w-full flex-col gap-4 p-4" id="coupon">
                 {dummyCoupons.length === 0 ? (
                     <div className="text-ur-gray-scale-400 py-8 text-center">
                         보유한 쿠폰이 없습니다.

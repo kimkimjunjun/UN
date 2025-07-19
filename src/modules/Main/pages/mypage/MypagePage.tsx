@@ -17,10 +17,12 @@ import { UrTextArea } from '@/components/unretired/UrTextArea'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
 import { CONFIG } from '@/services/config'
 import KakaoInviteProfile from '@assets/images/kakao_invite_profile.png'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const MypagePage = () => {
     const navigate = useNavigate()
     const logout = useAuthStore((state) => state.logout)
+    const breakpoint = useBreakpoint()
     const {
         myProfile,
         logout: logoutApi,
@@ -117,13 +119,20 @@ export const MypagePage = () => {
     return (
         <div
             className={twMerge(
-                'mx-auto flex w-full max-w-[1440px] flex-col gap-[80px] px-[16px] pt-[40px] pb-[120px]'
+                'tablet:gap-[80px] mx-auto flex w-full max-w-[1440px] flex-col gap-[16px] px-[16px] pt-[40px] pb-[120px]'
             )}
         >
-            <div className={twMerge('flex w-full flex-row gap-[24px]')}>
+            <div
+                className={twMerge(
+                    'flex w-full',
+                    breakpoint === 'web'
+                        ? 'flex-row gap-[24px]'
+                        : 'flex-col gap-[16px]'
+                )}
+            >
                 <div
                     className={twMerge(
-                        'bg-ur-gray-scale-150 flex h-full w-full flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
+                        'bg-ur-gray-scale-150 flex flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
                     )}
                 >
                     <div
@@ -131,45 +140,52 @@ export const MypagePage = () => {
                             'flex w-full flex-row justify-between'
                         )}
                     >
-                        <div className="flex flex-row items-center justify-start gap-[4px]">
+                        <div className="flex w-full flex-row items-start justify-start gap-[16px]">
                             <img
                                 src={
-                                    myProfile?.profileImageUrl ===
-                                    'https://cdn.unretired.co.kr/'
-                                        ? IntroLearnerEmoji
-                                        : myProfile.profileImageUrl
+                                    myProfile?.profileImageUrl
+                                        ? myProfile?.profileImageUrl
+                                        : `https://dummyimage.com/300.png/000/fff&text=${myProfile?.nickname[0]}`
                                 }
                                 className={twMerge(
-                                    'h-[60px] w-[60px] items-center rounded-[100px]'
+                                    'aspect-square min-h-[40px] w-full max-w-[60px] self-center rounded-full'
                                 )}
                                 alt="사용자 프로필 이미지"
                             />
                             <div
                                 className={twMerge(
-                                    'mr-[12px] flex w-full flex-1 flex-col gap-[4px]'
+                                    'tablet:gap-[4px] flex w-full flex-1 flex-col gap-0'
                                 )}
                             >
                                 <UrText
                                     text={myProfile?.nickname}
-                                    variant="title-m"
+                                    variant={
+                                        breakpoint === 'mobile'
+                                            ? 'title-s'
+                                            : 'title-m'
+                                    }
                                     className={twMerge(
                                         'text-ur-gray-scale-900'
                                     )}
                                 />
                                 <UrText
                                     text={myProfile?.email}
-                                    variant="body-l"
+                                    variant={
+                                        breakpoint === 'mobile'
+                                            ? 'body-m'
+                                            : 'body-l'
+                                    }
                                     className={twMerge(
                                         'text-ur-gray-scale-600'
                                     )}
                                 />
                             </div>
+                            <UrIcon
+                                name="edit_icon"
+                                size={24}
+                                onClick={editProfile}
+                            />
                         </div>
-                        <UrIcon
-                            name="edit_icon"
-                            size={24}
-                            onClick={editProfile}
-                        />
                     </div>
                     <div className="bg-ur-blue-scale-100 flex w-full flex-row items-center justify-between rounded-[12px] p-[16px]">
                         <UrText
@@ -187,26 +203,38 @@ export const MypagePage = () => {
                 </div>
                 <div
                     className={twMerge(
-                        'bg-ur-gray-scale-150 flex h-full w-full flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
+                        'bg-ur-gray-scale-150 flex h-full flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
                     )}
                 >
-                    <div className="flex flex-row items-center justify-between">
-                        <div className="flex flex-row items-center gap-[12px]">
+                    <div className="flex flex-row items-center justify-between gap-[8px]">
+                        <div className="flex w-fit flex-row flex-wrap items-center gap-x-[12px] gap-y-[8px]">
                             <UrText
                                 text="나의 학습 등급"
-                                variant="title-m"
-                                className="text-ur-gray-scale-900 leading-[0px]"
+                                variant={
+                                    breakpoint === 'mobile'
+                                        ? 'title-xs'
+                                        : 'title-m'
+                                }
+                                className="text-ur-gray-scale-900"
                             />
-                            <div className="flex flex-row items-center justify-center gap-[4px]">
-                                <div className="flex flex-row items-center gap-[8px]">
+                            <div className="flex flex-row items-start justify-center gap-[4px]">
+                                <div className="flex flex-row items-start gap-[8px]">
                                     <UrText
                                         text={`${10}`}
-                                        variant="title-s"
+                                        variant={
+                                            breakpoint === 'mobile'
+                                                ? 'title-xxs'
+                                                : 'title-s'
+                                        }
                                         className="text-ur-secondary"
                                     />
                                     <UrText
                                         text={` ${'/ 1000 EXP'}`}
-                                        variant="title-s"
+                                        variant={
+                                            breakpoint === 'mobile'
+                                                ? 'title-xxs'
+                                                : 'title-s'
+                                        }
                                         className="text-ur-gray-scale-500"
                                     />
                                 </div>
@@ -259,16 +287,14 @@ export const MypagePage = () => {
                             text="친구 초대"
                             textVariant="title-xs"
                             leading={<UrIcon name="plus_icon" size={16} />}
-                            className="text-ur-gray-scale-100 bg-ur-primary flex flex-row gap-[4px] px-[16px] py-[8px]"
-                            onClick={sendKakaoInvite}
+                            className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
                         />
                     </div>
-                    <div className="flex flex-row items-center justify-between gap-[32px]">
-                        <div className="relative h-[92px] w-[80px]">
+                    <div className="mobile:gap-[16px] tablet:gap-[32px] flex flex-row items-center justify-between gap-[8px]">
+                        <div className="relative max-h-[92px] min-h-[69px] w-full max-w-[80px] min-w-[60px]">
                             <img
                                 src={IntroLearnerEmoji}
                                 alt="사용자 레벨 이미지"
-                                className="absolute top-0 left-0 h-[80px] w-[80px]"
                             />
                             <UrText
                                 text="입문자"
@@ -276,7 +302,7 @@ export const MypagePage = () => {
                                 className="bg-ur-primary text-ur-gray-scale-100 absolute right-0 bottom-0 left-0 mx-auto h-[20px] w-fit rounded-[4px] px-[4px] py-[2px]"
                             />
                         </div>
-                        <div className="relative flex w-full flex-row items-center">
+                        <div className="relative flex w-full flex-row items-center justify-between gap-[4px]">
                             {(() => {
                                 const levels = [
                                     '입문',
@@ -289,38 +315,34 @@ export const MypagePage = () => {
                                 return levels.map((level, idx) => (
                                     <div
                                         key={level}
-                                        className="flex w-full flex-row items-center"
-                                    >
-                                        <div
-                                            className={
-                                                'flex h-[60px] w-[60px] items-center justify-center rounded-full border-2 font-semibold ' +
-                                                (idx === currentLevel
-                                                    ? 'bg-ur-primary border-ur-primary text-ur-gray-scale-100'
-                                                    : 'border-ur-gray-scale-400 text-ur-gray-scale-600 bg-ur-gray-scale-100 border-[1.5px]')
-                                            }
-                                        >
-                                            <UrText
-                                                text={level}
-                                                variant="title-xs"
-                                                className={
-                                                    'text-ur-gray-scale-500'
-                                                }
-                                            />
-                                        </div>
-                                        {idx < levels.length - 1 && (
-                                            <div className="bg-ur-gray-scale-400 h-[1.5px] w-[62px]" />
+                                        className={twMerge(
+                                            'z-[2] flex aspect-square max-h-[60px] min-h-[40px] w-full max-w-[60px] min-w-[40px] items-center justify-center rounded-full border-2 font-semibold',
+                                            idx === currentLevel
+                                                ? 'bg-ur-primary border-ur-primary text-ur-gray-scale-100'
+                                                : 'border-ur-gray-scale-500 text-ur-gray-scale-600 bg-ur-gray-scale-100 border-[1.5px]'
                                         )}
+                                    >
+                                        <UrText
+                                            text={level}
+                                            variant={
+                                                breakpoint === 'mobile'
+                                                    ? 'title-xxxs'
+                                                    : 'title-xs'
+                                            }
+                                            className={'text-ur-gray-scale-500'}
+                                        />
                                     </div>
                                 ))
                             })()}
-                            <div className="absolute -inset-4 z-1 rounded-[16px] bg-black opacity-30"></div>
+                            <div className="bg-ur-gray-scale-500 absolute top-[50%] right-[8%] bottom-0 left-[8%] z-[1] h-[1.5px]"></div>
+                            <div className="absolute -inset-[8px] z-[3] rounded-[16px] bg-black opacity-30"></div>
                             <div className="absolute inset-0 flex items-center justify-center">
                                 <UrText
                                     variant={'title-xxs'}
                                     text={
                                         '더 나은 학습 경험을 위해 레벨업 시스템을 준비중이에요!'
                                     }
-                                    className="text-ur-gray-scale-100 z-20"
+                                    className="text-ur-gray-scale-100 z-20 text-center"
                                 />
                             </div>
                         </div>
