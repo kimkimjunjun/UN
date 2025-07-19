@@ -29,7 +29,7 @@ export const CategoryDetailsPage = () => {
 
     return (
         <div
-            className={`flex w-full max-w-[1440px] flex-col gap-[16px] px-[16px] py-[40px]`}
+            className={`mx-auto flex w-full max-w-[1440px] flex-col gap-[16px] px-[16px] py-[40px]`}
         >
             <div className={`flex w-full flex-row gap-[4px]`}>
                 <UrText
