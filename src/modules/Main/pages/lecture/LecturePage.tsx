@@ -207,7 +207,7 @@ export const LecturePage = () => {
                 </div>
 
                 {/* 탭 네비게이션 */}
-                <div className="sticky top-0 z-20 mx-4 bg-white">
+                <div className="sticky top-0 z-100 bg-white">
                     <div className="relative flex justify-between">
                         <button
                             onClick={() => handleTabClick('intro', introRef)}
@@ -573,7 +573,7 @@ export const LecturePage = () => {
                     </div>
                 </section>
                 {/* 구매하기 버튼 */}
-                <div className="sticky bottom-15 z-30 flex flex-col">
+                <div className="sticky bottom-15 z-100 flex flex-col">
                     <div className="tablet:hidden bg-ur-red-scale-300 text-ur-white w-full items-center px-[16px] py-[12px]">
                         <div className="flex flex-row items-center justify-between gap-[12px]">
                             <span>총 결제 금액</span>
