@@ -47,7 +47,7 @@ export const LecturePaymentSuccessPage = () => {
 
     return (
         <div className="bg-ur-gray-scale-150 h-full w-full py-[24px]">
-            <div className="mx-auto flex h-full w-fit flex-col gap-[24px] px-[16px]">
+            <div className="mx-auto flex h-full flex-col items-center gap-[24px] px-[16px]">
                 <div className="bg-ur-gray-scale-100 flex w-full max-w-[680px] flex-1 flex-col items-center justify-center rounded-[12px] p-[16px]">
                     <img
                         src={PaySuccessImg}
@@ -57,7 +57,7 @@ export const LecturePaymentSuccessPage = () => {
 
                     <UrText
                         text="결제가 완료 되었습니다."
-                        className="h-[30px] w-[536px] justify-center text-center"
+                        className="h-[30px] justify-center text-center"
                         variant="title-s"
                     />
                 </div>
@@ -67,7 +67,7 @@ export const LecturePaymentSuccessPage = () => {
                         <div className="flex flex-col gap-[16px]">
                             <UrText
                                 text="결제 콘텐츠"
-                                className="text-ur-gray-scale-900 h-[24px] w-[536px]"
+                                className="text-ur-gray-scale-900 h-[24px]"
                                 variant="title-xs"
                             />
                             <div className="flex h-fit w-full flex-row gap-[12px]">
@@ -146,13 +146,13 @@ export const LecturePaymentSuccessPage = () => {
                             </div>
                         </div>
                     </div>
-                    <UrButton
-                        text="내 보관함으로 이동"
-                        textVariant="title-xs"
-                        className="text-ur-gray-scale-100"
-                        onClick={() => navigate('/main/storage')}
-                    />
                 </>
+                <UrButton
+                    text="내 보관함으로 이동"
+                    textVariant="title-xs"
+                    className="text-ur-gray-scale-100 w-full max-w-[680px]"
+                    onClick={() => navigate('/main/storage')}
+                />
             </div>
         </div>
     )
