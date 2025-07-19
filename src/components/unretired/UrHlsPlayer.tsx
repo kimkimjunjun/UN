@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import Hls from 'hls.js'
 import { HLSSignedCookies } from '@/modules/Main/services/mainService'
 
-interface UrHLSPlayerProps {
+interface UrHlsPlayerProps {
     src: string
     autoPlay?: boolean
     controls?: boolean
@@ -11,7 +11,7 @@ interface UrHLSPlayerProps {
     onEnded?: () => void
 }
 
-const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
+const UrHlsPlayer: React.FC<UrHlsPlayerProps> = ({
     src,
     autoPlay = false,
     controls = true,
@@ -70,10 +70,10 @@ const UrHLSPlayer: React.FC<UrHLSPlayerProps> = ({
             ref={videoRef}
             autoPlay={autoPlay}
             controls={controls}
-            style={{ width: '100%' }}
+            style={{ width: '100%', height: '100%' }}
             onEnded={onEnded}
         />
     )
 }
 
-export default UrHLSPlayer
+export default UrHlsPlayer

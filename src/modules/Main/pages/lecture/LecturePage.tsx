@@ -10,7 +10,7 @@ import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate, useParams } from 'react-router-dom'
-import UrHLSPlayer from '@/components/unretired/UrHLSPlayer'
+import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import { CourseUnitVideoData } from '../../services/mainService'
 // 구독버튼 관련
 // import { MdAdd } from 'react-icons/md'
@@ -400,7 +400,7 @@ export const LecturePage = () => {
                                         </div>
                                         <div className="flex flex-col gap-[16px]">
                                             {episode.isPrologue ? (
-                                                <UrHLSPlayer
+                                                <UrHlsPlayer
                                                     src={
                                                         prologueVideoData?.data
                                                             ?.vodUrl || ''
@@ -463,7 +463,7 @@ export const LecturePage = () => {
                                                                             ?.data
                                                                             ?.vodUrl && (
                                                                             <div className="mt-[8px]">
-                                                                                <UrHLSPlayer
+                                                                                <UrHlsPlayer
                                                                                     src={
                                                                                         previewVideoData
                                                                                             .data

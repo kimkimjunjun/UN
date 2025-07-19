@@ -11,7 +11,6 @@ import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config
 import { UrBottomNavBar } from '@/modules/Main/components/UrBottomNavBar.tsx'
 import { useNavigate } from 'react-router-dom'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
-import { UrText } from '@/components/unretired/UrText'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -73,7 +72,7 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     ]
 
     return (
-        <div className={`flex h-screen w-screen flex-col`}>
+        <div className={`flex flex-col`}>
             <UrMainHeader
                 navItems={navItems}
                 onAlarmClick={handleAlarmClick}
