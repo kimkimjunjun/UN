@@ -72,7 +72,7 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
     ]
 
     return (
-        <div className={`flex flex-col`}>
+        <div className={`flex h-full flex-col`}>
             <UrMainHeader
                 navItems={navItems}
                 onAlarmClick={handleAlarmClick}
