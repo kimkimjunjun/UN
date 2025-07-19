@@ -6,8 +6,6 @@ import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
 import { useMemo, useRef, useState } from 'react'
-import { useBreakpoint } from '@/hooks/useBreakpoint'
-import { IoIosMenu } from 'react-icons/io'
 import { useNavigate } from 'react-router-dom'
 import { UrCategoryMenuBar } from '@/modules/Main/components/UrCategoryMenuBar.tsx'
 import { UrButton } from '@/components/unretired/UrButton'
@@ -26,7 +24,6 @@ export const UrMainHeader = ({
     onProfileClick
 }: UrMainHeaderProps) => {
     const navigate = useNavigate()
-    const breakpoint = useBreakpoint()
     const { width: windowWidth } = useWindowDimensions()
     const { isLoggedIn } = useAuthStore()
     const navItemsToShow = useMemo(() => {
