@@ -10,9 +10,13 @@ type UrImageCarouselProps = {
 
 export const UrImageCarousel = ({
     className,
-    images
+    images,
+    itemSize
 }: UrImageCarouselProps) => {
     const [emblaRef, emblaApi] = useEmblaCarousel()
+    const widthStyle = widthStyles[itemSize]
+    // const heightStyle = heightStyles[size]
+    const imgHeightStyle = imgHeightStyles[itemSize]
 
     const handlePrevClick = useCallback(() => {
         emblaApi?.scrollPrev()
@@ -21,15 +25,20 @@ export const UrImageCarousel = ({
     const handleNextClick = useCallback(() => {
         emblaApi?.scrollNext()
     }, [emblaApi])
+
     return (
         <div className={twMerge('', className)}>
             <section ref={emblaRef} className={`embla relative`}>
-                <div className="flex flex-row gap-[24px]">
+                <div className="flex flex-row gap-[16px]">
                     {images.map((image, index) => (
                         <img
                             key={index}
                             src={image}
-                            className={`h-[360px] w-[466px] rounded-[12px]`}
+                            className={twMerge(
+                                `rounded-[12px]`,
+                                widthStyle,
+                                imgHeightStyle
+                            )}
                         />
                     ))}
                 </div>
@@ -63,4 +72,20 @@ export const UrImageCarousel = ({
             </section>
         </div>
     )
+}
+
+const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'w-[320px] tablet:w-[465px] web:w-[640px]',
+    md: 'w-[334px]',
+    sm: 'w-[240px]'
+}
+const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'h-[442px]',
+    md: 'h-[200px]',
+    sm: 'h-[140px]'
+}
+const imgHeightStyles: Record<'lg' | 'md' | 'sm', string> = {
+    lg: 'h-[220px] tablet:h-[320px] web:h-[380px]',
+    md: 'h-[200px]',
+    sm: 'h-[140px]'
 }

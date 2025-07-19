@@ -115,32 +115,32 @@ export const UrMainHeader = ({
                         </div>
                     )}
                 </div>
-                {breakpoint !== 'web' && (
+                {/* {breakpoint !== 'web' && (
                     <>
                         <IoIosMenu size={24} />
                     </>
-                )}
-                {breakpoint === 'web' && (
-                    <div className={`flex flex-row items-center gap-[18px]`}>
-                        {/* <MdNotifications
+                )} */}
+                {/* {breakpoint === 'web' && ( */}
+                <div className={`flex flex-row items-center gap-[18px]`}>
+                    {/* <MdNotifications
+                        className={'text-ur-gray-scale-600 size-[24px]'}
+                        onClick={onAlarmClick}
+                    /> */}
+                    {isLoggedIn ? (
+                        <MdAccountCircle
                             className={'text-ur-gray-scale-600 size-[24px]'}
-                            onClick={onAlarmClick}
-                        /> */}
-                        {isLoggedIn ? (
-                            <MdAccountCircle
-                                className={'text-ur-gray-scale-600 size-[24px]'}
-                                onClick={onProfileClick}
-                            />
-                        ) : (
-                            <UrButton
-                                onClick={() => navigate('/main/login')}
-                                text="로그인"
-                                variant="solid-secondary"
-                                className="bg-ur-secondary flex rounded-[12px] px-[24px] py-[10px]"
-                            />
-                        )}
-                    </div>
-                )}
+                            onClick={onProfileClick}
+                        />
+                    ) : (
+                        <UrButton
+                            onClick={() => navigate('/main/login')}
+                            text="로그인"
+                            variant="solid-secondary"
+                            className="bg-ur-secondary flex rounded-[12px] px-[24px] py-[10px]"
+                        />
+                    )}
+                </div>
+                {/* )} */}
             </div>
         </div>
     )

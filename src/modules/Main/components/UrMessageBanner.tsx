@@ -3,6 +3,7 @@ import { ReactNode } from 'react'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import {
+    MAIN_MIN_SCREEN_WIDTH,
     MAIN_MOBILE_LAYOUT_BREAKPOINT,
     MAIN_TABLET_LAYOUT_BREAKPOINT
 } from '@/modules/Main/config/main.config.ts'
@@ -24,11 +25,13 @@ export const UrMessageBanner = ({
 }: UrMessageBannerProps) => {
     const windowDimensions = useWindowDimensions()
     const mainTextVariant =
-        windowDimensions.width < MAIN_MOBILE_LAYOUT_BREAKPOINT
-            ? 'title-xs'
-            : windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
-              ? 'title-s'
-              : 'title-m'
+        windowDimensions.width <= MAIN_MIN_SCREEN_WIDTH
+            ? 'title-xxs'
+            : windowDimensions.width < MAIN_MOBILE_LAYOUT_BREAKPOINT
+              ? 'title-xs'
+              : windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
+                ? 'title-s'
+                : 'title-m'
 
     const subTextVariant =
         windowDimensions.width < MAIN_MOBILE_LAYOUT_BREAKPOINT
@@ -37,9 +40,11 @@ export const UrMessageBanner = ({
               ? 'body-m'
               : 'body-l'
     const cardStyle =
-        windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
-            ? `min-w-[350px] h-[120px]`
-            : `min-w-[350px] h-[160px]`
+        windowDimensions.width <= MAIN_MOBILE_LAYOUT_BREAKPOINT
+            ? `min-w-[328px] h-[120px]`
+            : windowDimensions.width < MAIN_TABLET_LAYOUT_BREAKPOINT
+              ? `min-w-[394px] h-[120px]`
+              : `min-w-[394px] h-[160px]`
     return (
         <div
             className={twMerge(
