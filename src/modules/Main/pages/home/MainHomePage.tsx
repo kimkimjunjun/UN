@@ -1,5 +1,5 @@
 import { useMainHomePage } from '@/modules/Main/pages/home/hooks/useMainHomePage.ts'
-import { useCallback, useMemo, useState, useEffect } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { UrCoursesSection } from '@/modules/Main/pages/home/sections/UrCoursesSection.tsx'
 import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
 import Banner1Image from '@/assets/images/main/banner_1.svg'

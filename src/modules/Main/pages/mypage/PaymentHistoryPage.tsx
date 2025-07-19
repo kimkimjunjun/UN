@@ -64,7 +64,7 @@ export const PaymentHistoryPage = () => {
     return (
         <div
             className={twMerge(
-                'flex w-full max-w-[1440px] flex-col gap-[80px] px-[16px] pt-[40px] pb-[120px]'
+                'mx-auto flex w-full max-w-[1440px] flex-col gap-[80px] px-[16px] pt-[40px] pb-[120px]'
             )}
         >
             <div
