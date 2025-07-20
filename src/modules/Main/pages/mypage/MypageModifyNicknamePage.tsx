@@ -43,16 +43,16 @@ export const MypageModifyNicknamePage = () => {
     }
 
     // 백엔드 수정 필요
-    // const handleProfileImgChange = async (
-    //     event: React.ChangeEvent<HTMLInputElement>
-    // ) => {
-    //     const file = event.target.files?.[0]
-    //     if (!file) return
+    const handleProfileImgChange = async (
+        event: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = event.target.files?.[0]
+        if (!file) return
 
-    //     const uploaded = await uploadProfileImage(file)
+        const uploaded = await uploadProfileImage(file)
 
-    //     await modifyProfile(uploaded)
-    // }
+        await modifyProfile(uploaded)
+    }
 
     useEffect(() => {
         if (myProfile?.nickname) {
@@ -92,13 +92,13 @@ export const MypageModifyNicknamePage = () => {
                         )}
                         alt="사용자 프로필 이미지"
                     />
-                    {/* <input
+                    <input
                         type="file"
                         accept="image/*"
                         ref={fileInputRef}
                         className="hidden"
                         onChange={handleProfileImgChange}
-                    /> */}
+                    />
                     <div
                         className="bg-ur-grey-2 absolute right-0 bottom-0 flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-[100px] border-[1px] border-white"
                         onClick={handleClickUploadButton}

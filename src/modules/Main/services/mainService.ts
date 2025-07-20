@@ -352,12 +352,11 @@ export const modifyProfile = async ({ imageId, extension }: UrProfileImage) => {
     return response.data
 }
 
-// 백엔드 Request 값 불분명, 필요 시 사용 개발 완료 시 삭제합니다
 export const uploadProfileImage = async (
     file: File
 ): Promise<UrProfileImage> => {
     const formData = new FormData()
-    formData.append('file', file)
+    formData.append('image', file)
 
     const response = await api.post('/api/resources/image', formData, {
         headers: {
@@ -368,30 +367,6 @@ export const uploadProfileImage = async (
 
     return response.data
 }
-
-// export const uploadProfileImage = async (
-//     file: File
-// ): Promise<{ imageId: string; extension: string }> => {
-//     const base64 = await fileToBase64(file)
-
-//     const response = await api.post('/api/resources/image', {
-//         image: base64
-//     })
-
-//     return response.data
-// }
-// 디버깅 용, 개발 완료 후 삭제합니다
-// const fileToBase64 = (file: File): Promise<string> =>
-//     new Promise((resolve, reject) => {
-//         const reader = new FileReader()
-//         reader.readAsDataURL(file)
-//         reader.onload = () => {
-//             const base64 = reader.result as string
-//             console.log('✅ Base64 URL:', base64)
-//             resolve(base64)
-//         }
-//         reader.onerror = reject
-//     })
 
 export const registerPreferCategories = async (subCategoryIds: number[]) => {
     const response = await api.post(`/api/members/preference`, {
