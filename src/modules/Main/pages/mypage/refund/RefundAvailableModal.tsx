@@ -108,7 +108,7 @@ export const RefundAvailableModal = ({
                                         size={20}
                                     />
                                     <UrText
-                                        text={`콘첸츠 구매일 7일 ${refundAvailableStatus.isWithinRefundPeriod ? '미만' : '초과'}`}
+                                        text={`콘텐츠 구매일 7일 ${refundAvailableStatus.isWithinRefundPeriod ? '미만' : '초과'}`}
                                         variant={'body-l'}
                                     />
                                 </div>

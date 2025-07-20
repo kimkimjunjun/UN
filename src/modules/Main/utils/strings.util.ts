@@ -29,7 +29,7 @@ export const PaymentStatusDisplayNameMap: Record<string, string> = {
 
 export const RefundStatusDisplayNameMap: Record<string, string> = {
     NOT_REFUNDABLE: '환불 불가',
-    REFUNDABLE: '환불 가능',
+    REFUNDABLE: '환불 요청',
     REQUESTED: '환불 요청됨',
     REFUNDED: '환불 완료',
     REJECTED: '환불 반려'
