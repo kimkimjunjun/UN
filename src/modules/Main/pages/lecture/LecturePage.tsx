@@ -9,7 +9,7 @@ import { IoPlayCircleOutline } from 'react-icons/io5'
 import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import { CourseUnitVideoData } from '../../services/mainService'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
@@ -28,7 +28,8 @@ export const LecturePage = () => {
         postPreviewUse,
         likeCourse,
         unlikeCourse,
-        fetchUnitVideo
+        fetchUnitVideo,
+        isCourseError
     } = useLecturePage()
     const { courseId } = useParams()
     const navigate = useNavigate()
@@ -137,7 +138,7 @@ export const LecturePage = () => {
 
         load()
     }, [fetchUnitVideo, prologueUnitId])
-
+    if (isCourseError) return <Navigate to="/main/*" replace />
     if (!courseDetail) {
         return <div>로딩 중...</div>
     }

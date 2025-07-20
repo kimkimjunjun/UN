@@ -89,6 +89,7 @@ export type UrCourseDetail = {
     tags: UrCourseTag[]
     finalPrice: number
     discountRateAmount: number
+    code?: number
 }
 
 export type UrStorageCourseUnit = {

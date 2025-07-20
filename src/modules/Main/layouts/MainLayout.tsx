@@ -43,7 +43,9 @@ export const MainLayout = ({ children, isFooterFixed }: MainLayoutProps) => {
             id: 'home',
             displayText: '홈',
             iconUrl: HomeIcon,
-            onClick: () => {}
+            onClick: () => {
+                navigate('/')
+            }
         },
         {
             id: 'archive',

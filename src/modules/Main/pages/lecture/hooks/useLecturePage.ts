@@ -127,9 +127,17 @@ export const useLecturePage = () => {
     const { courseId } = useParams<{ courseId: string }>()
     const queryClient = useQueryClient()
 
-    const { data: courseDetail, isLoading: isCourseLoading } = useQuery({
+    const {
+        data: courseDetail,
+        isLoading: isCourseLoading,
+        isError: isCourseError
+    } = useQuery({
         queryKey: ['urMain', 'lecture', courseId],
-        queryFn: () => fetchCourseDetail(Number(courseId)),
+        queryFn: async () => {
+            const res = await fetchCourseDetail(Number(courseId))
+            if (res.code === 601) throw new Error('NOT_FOUND')
+            return res
+        },
         enabled: !!courseId,
         gcTime: 1000 * 60 * 30, // 30분 동안 캐시 유지
         staleTime: 1000 * 60 * 5, // 5분 동안 데이터를 신선한 상태로 유지
@@ -380,6 +388,7 @@ export const useLecturePage = () => {
         isFailingPayment,
         isConfirmingPayment,
         isCancelingPayment,
-        isUsingPreviewCoupon
+        isUsingPreviewCoupon,
+        isCourseError
     }
 }
