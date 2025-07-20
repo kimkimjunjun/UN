@@ -12,6 +12,7 @@ import { formatCurrency } from '@/utils/currencyUtils'
 import { useNavigate, useParams } from 'react-router-dom'
 import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import { CourseUnitVideoData } from '../../services/mainService'
+import UrPopupModal from '@/components/unretired/UrPopupModal'
 // 구독버튼 관련
 // import { MdAdd } from 'react-icons/md'
 // import { UrCard } from '@/components/unretired/UrCard'
@@ -24,6 +25,7 @@ export const LecturePage = () => {
         subscribeCreator,
         unsubscribeCreator,
         checkPreviewAvailable,
+        postPreviewUse,
         likeCourse,
         unlikeCourse,
         fetchUnitVideo
@@ -37,8 +39,14 @@ export const LecturePage = () => {
     const [selectedCard, setSelectedCard] = useState<string>('')
     const [prologueVideoData, setPrologueVideoData] =
         useState<CourseUnitVideoData>()
+    // 이벤트쿠폰
     const [previewVideoData, setPreviewVideoData] =
         useState<CourseUnitVideoData>()
+    const [isCouponModalOpen, setCouponModalOpen] = useState(false)
+    const [pendingUnit, setPendingUnit] = useState<{
+        episodeId: number
+        unitId: number
+    } | null>(null)
 
     const handleTabClick = (
         tabId: 'intro' | 'curriculum' | 'instructor',
@@ -57,14 +65,32 @@ export const LecturePage = () => {
     }
 
     const handleUnitClick = async (episodeId: number, unitId: number) => {
-        // TODO: 서버 수정 필요
-        // const isAvailable = await checkPreviewAvailable()
-        // const isAvailable = false
-        // if (!isAvailable) return
+        const isAvailable = await checkPreviewAvailable()
+        if (!isAvailable) return
 
-        // const video = await fetchUnitVideo(unitId)
-        // setPreviewVideoData(video)
-        setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
+        setPendingUnit({ episodeId, unitId })
+        setCouponModalOpen(true)
+    }
+    const handleConfirmUseCoupon = async () => {
+        if (!pendingUnit) return
+        const { episodeId, unitId } = pendingUnit
+
+        try {
+            await postPreviewUse(unitId)
+            const video = await fetchUnitVideo(unitId)
+            setPreviewVideoData(video)
+            setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
+        } catch (e) {
+            console.error(e)
+        } finally {
+            setCouponModalOpen(false)
+            setPendingUnit(null)
+        }
+    }
+
+    const handleCancelUseCoupon = () => {
+        setCouponModalOpen(false)
+        setPendingUnit(null)
     }
     // 구독 버튼 핸들러
     // const onSubscribe = () => {
@@ -475,6 +501,27 @@ export const LecturePage = () => {
                                                                                 />
                                                                             </div>
                                                                         )}
+                                                                    <UrPopupModal
+                                                                        open={
+                                                                            isCouponModalOpen
+                                                                        }
+                                                                        onOpenChange={
+                                                                            setCouponModalOpen
+                                                                        }
+                                                                        title="1회 무료 수강 쿠폰을 사용하시겠습니까?"
+                                                                        confirmText="예"
+                                                                        cancelText="아니요"
+                                                                        onConfirm={
+                                                                            handleConfirmUseCoupon
+                                                                        }
+                                                                        onCancel={
+                                                                            handleCancelUseCoupon
+                                                                        }
+                                                                        widthSize="w-[316px]"
+                                                                        padding="p-[32px]"
+                                                                    >
+                                                                        <></>
+                                                                    </UrPopupModal>
                                                                 </div>
                                                             )
                                                         }

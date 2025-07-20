@@ -4,6 +4,7 @@ import { UrTooltip } from '@/components/unretired/UrTooltip.tsx'
 import UrIcon from '@/components/unretired/UrIcon'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
 import { useBreakpoint } from '@/hooks/useBreakpoint.ts'
+import { CONFIG } from '@/services/config'
 
 type UrLessonProgressSectionProps = {
     className?: string
@@ -21,6 +22,34 @@ export const UrLessonProgressSection = ({
     emojiBackgroundColor
 }: UrLessonProgressSectionProps) => {
     const breakpoint = useBreakpoint()
+    const sendKakaoInvite = () => {
+        if (!window.Kakao.isInitialized()) {
+            window.Kakao.init(CONFIG.KAKAO_JS_KEY) // 안전하게 체크
+        }
+
+        window.Kakao.Link.sendDefault({
+            objectType: 'feed',
+            content: {
+                title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
+                description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
+                imageUrl:
+                    'https://unretired.co.kr/imgs/logo/kakao_invite_profile.png',
+                link: {
+                    mobileWebUrl: 'https://www.unretired.co.kr/main/',
+                    webUrl: 'https://www.unretired.co.kr/main/'
+                }
+            },
+            buttons: [
+                {
+                    title: '지금 참여하기',
+                    link: {
+                        mobileWebUrl: 'https://www.unretired.co.kr/main/',
+                        webUrl: 'https://www.unretired.co.kr/main/'
+                    }
+                }
+            ]
+        })
+    }
     return (
         <div
             className={twMerge(
@@ -107,6 +136,7 @@ export const UrLessonProgressSection = ({
                     text="친구 초대"
                     textVariant="title-xs"
                     leading={<UrIcon name="plus_icon" size={16} />}
+                    onClick={sendKakaoInvite}
                     className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
                 />
             </div>

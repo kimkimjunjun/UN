@@ -173,6 +173,14 @@ export type UrProfileImage = {
     extension: string
 }
 
+export type MyProfile = {
+    memberId: number
+    nickname: string
+    email: string
+    profileImageUrl: string
+    isRegisteredPreference: boolean
+}
+
 // SimpleCourseLike
 export type UrLikedCourse = Omit<UrPaidCourse, 'currentWatchingUnit'>
 
@@ -311,7 +319,7 @@ export const postUnlikeCourse = async (courseId: number) => {
     return response.data
 }
 
-export const getMyProfileInfo = async () => {
+export const getMyProfileInfo = async (): Promise<MyProfile> => {
     const response = await api.get(`/api/members/me`)
     return response.data
 }
@@ -405,8 +413,15 @@ export const postWatchComplete = async (
     return response.data
 }
 
-export const getPreviesStatus = async () => {
-    const response = await api.get(`/api/coupons/unit/previes/status`)
+export const getPreviewStatus = async () => {
+    const response = await api.get(`/api/coupons/unit/preview/status`)
+    return response.data
+}
+
+export const postPreviewUse = async (unitId: number) => {
+    const response = await api.post(`/api/coupons/unit/preview/${unitId}/use`, {
+        unitId
+    })
     return response.data
 }
 

@@ -74,37 +74,7 @@ export const MypagePage = () => {
         setShowDeleteDoneModal(true)
     }
 
-    const sendKakaoInvite = () => {
-        if (!window.Kakao.isInitialized()) {
-            window.Kakao.init(CONFIG.KAKAO_JS_KEY) // 안전하게 체크
-        }
-
-        window.Kakao.Link.sendDefault({
-            objectType: 'feed',
-            content: {
-                title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
-                description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
-                imageUrl: KakaoInviteProfile,
-                link: {
-                    mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
-                    webUrl: 'https://unretired.kr/invite?ref=friend'
-                }
-            },
-            buttons: [
-                {
-                    title: '지금 참여하기',
-                    link: {
-                        mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
-                        webUrl: 'https://unretired.kr/invite?ref=friend'
-                    }
-                }
-            ]
-        })
-    }
-
-    useEffect(() => {
-        // console.log('myProfile :', myProfile)
-    }, [myProfile])
+    useEffect(() => {}, [myProfile])
 
     if (!myProfile) {
         return (

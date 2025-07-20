@@ -87,11 +87,14 @@ api.interceptors.response.use(
             }
         }
 
+        const logoutCodes = [10001, 10002, 10003, 10004, 10005, 10006]
+
         // TODO: 만료 토큰 임시 로그아웃 수정 필요..
         const responseData = error.response?.data as { code?: number }
         if (
             error.response?.status === 400 &&
-            (responseData?.code === 10003 || responseData?.code === 10005)
+            responseData?.code &&
+            logoutCodes.includes(responseData.code)
         ) {
             useAuthStore.getState().logout()
         }

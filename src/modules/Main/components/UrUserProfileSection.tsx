@@ -5,6 +5,7 @@ import { twMerge } from 'tailwind-merge'
 import { useBreakpoint } from '@/hooks/useBreakpoint.ts'
 import { useNavigate } from 'react-router-dom'
 import { useMypagePage } from '@/modules/Main/pages/mypage/hooks/useMypagePage.ts'
+import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
 
 type UrUserProfileSectionProps = {
     className?: string
@@ -33,9 +34,10 @@ export const UrUserProfileSection = ({
                 <div className="flex w-full flex-row items-start justify-start gap-[16px]">
                     <img
                         src={
-                            myProfile?.profileImageUrl
-                                ? myProfile?.profileImageUrl
-                                : `https://dummyimage.com/300.png/000/fff&text=${myProfile?.nickname[0]}`
+                            myProfile?.profileImageUrl ===
+                            'https://cdn.unretired.co.kr/'
+                                ? IntroLearnerEmoji
+                                : myProfile?.profileImageUrl
                         }
                         className={twMerge(
                             'aspect-square min-h-[40px] w-full max-w-[60px] self-center rounded-full'

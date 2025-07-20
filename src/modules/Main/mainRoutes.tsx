@@ -33,9 +33,7 @@ export const mainRoutes = (
             path={'/'}
             element={
                 <MainLayout isFooterFixed={false}>
-                    <MainProtectedRoute>
-                        <MainHomePage />
-                    </MainProtectedRoute>
+                    <MainHomePage />
                 </MainLayout>
             }
         />
