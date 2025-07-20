@@ -6,6 +6,7 @@ import {
     modifyNickname,
     modifyProfile,
     MyProfile,
+    uploadProfileImage,
     UrProfileImage
 } from '@/modules/Main/services/mainService.ts'
 import { useAuthStore } from '@/store/authStore'
@@ -20,6 +21,10 @@ const modifyProfileApi = async ({
     extension
 }: UrProfileImage): Promise<void> => {
     return modifyProfile({ imageId, extension })
+}
+
+const uploadProfileImageApi = async (file: File): Promise<UrProfileImage> => {
+    return uploadProfileImage(file)
 }
 
 export const useMypagePage = () => {
@@ -66,6 +71,14 @@ export const useMypagePage = () => {
         }
     })
 
+    const { mutateAsync: uploadImage } = useMutation<
+        UrProfileImage,
+        Error,
+        File
+    >({
+        mutationFn: uploadProfileImageApi
+    })
+
     const handleLogout = async () => {
         try {
             await logout()
@@ -86,6 +99,7 @@ export const useMypagePage = () => {
         myProfile,
         modifyNickname,
         modifyProfile,
+        uploadImage,
         logout: handleLogout,
         deleteAccount: handleDeleteAccount
     }

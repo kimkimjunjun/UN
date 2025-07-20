@@ -32,7 +32,7 @@ export const MainLoginPanel = ({
                 <img src={Logo} alt={'Logo'} className="mx-auto h-[80px]" />
                 <div className={`flex flex-col items-center gap-[4px]`}>
                     <UrText
-                        text={'숙련자의 노하우, 지금 당신의 것으로!'}
+                        text={'세상의 모든 노하우가 모이는 곳!'}
                         variant={'title-m'}
                         className={`text-ur-gray-scale-900 flex h-[36px] w-[396px] items-center justify-center`}
                     />

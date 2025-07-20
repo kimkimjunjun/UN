@@ -33,7 +33,7 @@ export const UrLessonProgressSection = ({
                 title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
                 description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
                 imageUrl:
-                    'https://unretired.co.kr/imgs/logo/kakao_invite_profile.png',
+                    'https://k.kakaocdn.net/dn/nVIVJ/bl4O1KEIUmd/QjXhc4ATCMTg4hijZBQ7OK/kakaolink40_original.png',
                 link: {
                     mobileWebUrl: 'https://www.unretired.co.kr/main/',
                     webUrl: 'https://www.unretired.co.kr/main/'
@@ -50,6 +50,25 @@ export const UrLessonProgressSection = ({
             ]
         })
     }
+    // 카카오 이미지 업로드 시 사용: 100일 간 유효합니다.
+    // const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    //     const files = e.target.files
+    //     if (!files || files.length === 0) return
+
+    //     const fileList = Array.from(files)
+
+    //     try {
+    //         const res = await window.Kakao.Share.uploadImage({ file: fileList })
+    //         const imageUrl = res.infos.original.url
+
+    //         console.log('카카오 업로드 성공 이미지 URL:', imageUrl)
+
+    //         sendKakaoInvite(imageUrl)
+    //     } catch (error) {
+    //         console.error('카카오 이미지 업로드 실패:', error)
+    //     }
+    // }
+
     return (
         <div
             className={twMerge(
@@ -139,6 +158,13 @@ export const UrLessonProgressSection = ({
                     onClick={sendKakaoInvite}
                     className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
                 />
+                {/* 카카오 파일 이미지 업로드 시 사용 */}
+                {/* <input
+                    type="file"
+                    accept="image/*"
+                    id="upload-image"
+                    onChange={handleFileChange}
+                /> */}
             </div>
             <div className="mobile:gap-[16px] tablet:gap-[32px] flex flex-row items-center justify-between gap-[8px]">
                 <div

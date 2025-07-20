@@ -66,11 +66,14 @@ export const UrTextField = ({
     }, [])
 
     const handleChange = useCallback(
+        // (e: React.ChangeEvent<HTMLInputElement>) => {
+        //     if (maxLength && e.target.value.length > maxLength) return
+        //     onChange(e.target.value)
+        // },
         (e: React.ChangeEvent<HTMLInputElement>) => {
-            if (maxLength && e.target.value.length > maxLength) return
-            onChange(e.target.value)
+            onChange(e.target.value) // 서버에서 닉네임이 12자 이상으로 옴
         },
-        [onChange, maxLength]
+        [onChange]
     )
 
     const isPassword = type === 'password'
@@ -117,6 +120,7 @@ export const UrTextField = ({
                             : ''
                     )}
                     onFocus={onFocus}
+                    maxLength={maxLength}
                 />
                 {isPassword ? (
                     <button

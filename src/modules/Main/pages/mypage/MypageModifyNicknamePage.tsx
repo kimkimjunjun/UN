@@ -8,6 +8,7 @@ import { UrButton } from '@/components/unretired/UrButton'
 import { useNavigate } from 'react-router-dom'
 import { AxiosError } from 'axios'
 import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
+import { uploadProfileImage } from '../../services/mainService'
 
 export const MypageModifyNicknamePage = () => {
     const navigate = useNavigate()
@@ -40,6 +41,24 @@ export const MypageModifyNicknamePage = () => {
             }
         }
     }
+
+    // 백엔드 수정 필요
+    // const handleProfileImgChange = async (
+    //     event: React.ChangeEvent<HTMLInputElement>
+    // ) => {
+    //     const file = event.target.files?.[0]
+    //     if (!file) return
+
+    //     const uploaded = await uploadProfileImage(file)
+
+    //     await modifyProfile(uploaded)
+    // }
+
+    useEffect(() => {
+        if (myProfile?.nickname) {
+            setNickname(myProfile.nickname)
+        }
+    }, [myProfile?.nickname])
 
     if (!myProfile) {
         return <div>로딩 중...</div>
@@ -78,7 +97,7 @@ export const MypageModifyNicknamePage = () => {
                         accept="image/*"
                         ref={fileInputRef}
                         className="hidden"
-                        onChange={handleFileChange}
+                        onChange={handleProfileImgChange}
                     /> */}
                     <div
                         className="bg-ur-grey-2 absolute right-0 bottom-0 flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-[100px] border-[1px] border-white"
