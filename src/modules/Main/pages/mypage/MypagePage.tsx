@@ -6,18 +6,18 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrButton } from '@/components/unretired/UrButton'
 import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
 import { UrMessageBanner } from '../../components/UrMessageBanner'
-// import MypageBanner1Image from '@/assets/images/mypage_banner_1.svg'
 import Banner1Image from '@/assets/images/main/banner_1.svg'
 import MypageBanner2Image from '@/assets/images/mypage_banner_2.svg'
 import { useAuthStore } from '@/store/authStore'
 import { useNavigate } from 'react-router-dom'
-import { UrTooltip } from '@/components/unretired/UrTooltip'
 import UrModal from '@/components/unretired/UrModal'
 import { UrTextArea } from '@/components/unretired/UrTextArea'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
 import { CONFIG } from '@/services/config'
 import KakaoInviteProfile from '@assets/images/kakao_invite_profile.png'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
+import { UrUserProfileSection } from '@/modules/Main/components/UrUserProfileSection.tsx'
+import { UrLessonProgressSection } from '@/modules/Main/components/UrLessonProgressSection.tsx'
 
 export const MypagePage = () => {
     const navigate = useNavigate()
@@ -36,12 +36,6 @@ export const MypagePage = () => {
     const [showDeleteDoneModal, setShowDeleteDoneModal] = useState(false)
     const [showLogoutModal, setShowLogoutModal] = useState(false)
 
-    const editProfile = () => {
-        navigate('/main/mypage/modify/nickname')
-    }
-    const goToMyCoupon = () => {
-        navigate('/main/mypage/mycoupon')
-    }
     const onLogout = async () => {
         try {
             await logoutApi()
@@ -80,41 +74,14 @@ export const MypagePage = () => {
         setShowDeleteDoneModal(true)
     }
 
-    const sendKakaoInvite = () => {
-        if (!window.Kakao.isInitialized()) {
-            window.Kakao.init(CONFIG.KAKAO_JS_KEY) // 안전하게 체크
-        }
-
-        window.Kakao.Link.sendDefault({
-            objectType: 'feed',
-            content: {
-                title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
-                description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
-                imageUrl:
-                    'https://unretired.co.kr/imgs/logo/kakao_invite_profile.png',
-                link: {
-                    mobileWebUrl: 'https://www.unretired.co.kr/main/',
-                    webUrl: 'https://www.unretired.co.kr/main/'
-                }
-            },
-            buttons: [
-                {
-                    title: '지금 참여하기',
-                    link: {
-                        mobileWebUrl: 'https://www.unretired.co.kr/main/',
-                        webUrl: 'https://www.unretired.co.kr/main/'
-                    }
-                }
-            ]
-        })
-    }
-
-    useEffect(() => {
-        console.log('myProfile :', myProfile)
-    }, [myProfile])
+    useEffect(() => {}, [myProfile])
 
     if (!myProfile) {
-        return <div>로딩 중...</div>
+        return (
+            <div className={`flex w-full flex-row items-center justify-center`}>
+                로딩 중...
+            </div>
+        )
     }
 
     return (
@@ -131,226 +98,13 @@ export const MypagePage = () => {
                         : 'flex-col gap-[16px]'
                 )}
             >
-                <div
-                    className={twMerge(
-                        'bg-ur-gray-scale-150 flex flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
-                    )}
-                >
-                    <div
-                        className={twMerge(
-                            'flex w-full flex-row justify-between'
-                        )}
-                    >
-                        <div className="flex w-full flex-row items-start justify-start gap-[16px]">
-                            <img
-                                src={
-                                    myProfile?.profileImageUrl ===
-                                    'https://cdn.unretired.co.kr/'
-                                        ? IntroLearnerEmoji
-                                        : myProfile.profileImageUrl
-                                }
-                                className={twMerge(
-                                    'aspect-square min-h-[40px] w-full max-w-[60px] self-center rounded-full'
-                                )}
-                                alt="사용자 프로필 이미지"
-                            />
-                            <div
-                                className={twMerge(
-                                    'tablet:gap-[4px] flex w-full flex-1 flex-col gap-0'
-                                )}
-                            >
-                                <UrText
-                                    text={myProfile?.nickname}
-                                    variant={
-                                        breakpoint === 'mobile'
-                                            ? 'title-s'
-                                            : 'title-m'
-                                    }
-                                    className={twMerge(
-                                        'text-ur-gray-scale-900'
-                                    )}
-                                />
-                                <UrText
-                                    text={myProfile?.email}
-                                    variant={
-                                        breakpoint === 'mobile'
-                                            ? 'body-m'
-                                            : 'body-l'
-                                    }
-                                    className={twMerge(
-                                        'text-ur-gray-scale-600'
-                                    )}
-                                />
-                            </div>
-                            <UrIcon
-                                name="edit_icon"
-                                size={24}
-                                onClick={editProfile}
-                            />
-                        </div>
-                    </div>
-                    <div className="bg-ur-blue-scale-100 flex w-full flex-row items-center justify-between rounded-[12px] p-[16px]">
-                        <UrText
-                            text="내 쿠폰"
-                            variant="title-s"
-                            className="text-ur-primary"
-                        />
-                        <UrButton
-                            text={`쿠폰 ${1}`}
-                            onClick={goToMyCoupon}
-                            textVariant="body-m"
-                            className="text-ur-gray-scale-100 rounded-[100px] px-[16px] py-[8px]"
-                        />
-                    </div>
-                </div>
-                <div
-                    className={twMerge(
-                        'bg-ur-gray-scale-150 flex h-full flex-1 flex-col justify-between gap-[24px] rounded-[12px] px-[16px] py-[20px]'
-                    )}
-                >
-                    <div className="flex flex-row items-center justify-between gap-[8px]">
-                        <div className="flex w-fit flex-row flex-wrap items-center gap-x-[12px] gap-y-[8px]">
-                            <UrText
-                                text="나의 학습 등급"
-                                variant={
-                                    breakpoint === 'mobile'
-                                        ? 'title-xs'
-                                        : 'title-m'
-                                }
-                                className="text-ur-gray-scale-900"
-                            />
-                            <div className="flex flex-row items-start justify-center gap-[4px]">
-                                <div className="flex flex-row items-start gap-[8px]">
-                                    <UrText
-                                        text={`${10}`}
-                                        variant={
-                                            breakpoint === 'mobile'
-                                                ? 'title-xxs'
-                                                : 'title-s'
-                                        }
-                                        className="text-ur-secondary"
-                                    />
-                                    <UrText
-                                        text={` ${'/ 1000 EXP'}`}
-                                        variant={
-                                            breakpoint === 'mobile'
-                                                ? 'title-xxs'
-                                                : 'title-s'
-                                        }
-                                        className="text-ur-gray-scale-500"
-                                    />
-                                </div>
-                                {/* Info icon with tooltip */}
-                                <UrTooltip
-                                    content={
-                                        <div className="flex flex-col gap-[12px]">
-                                            <div className="flex flex-col gap-[8px]">
-                                                <UrText
-                                                    text="학습등급이란?"
-                                                    variant="title-xs"
-                                                    className="text-ur-gray-scale-900 h-[24px] w-[228px]"
-                                                />
-                                                <UrText
-                                                    text="학습 등급은 내가 획득한 EXP 점수에 따라 결정되는 나의 학습 단계예요."
-                                                    variant="body-m"
-                                                    className="text-ur-gray-scale-600 whitespace-pre-wrap"
-                                                />
-                                            </div>
-                                            <div className="flex flex-col">
-                                                <UrText
-                                                    text="입문자 (0~99 EXP)"
-                                                    variant="body-m"
-                                                />
-                                                <UrText
-                                                    text="초급자 (100~249 EXP)"
-                                                    variant="body-m"
-                                                />
-                                                <UrText
-                                                    text="중급자 (250~499 EXP)"
-                                                    variant="body-m"
-                                                />
-                                                <UrText
-                                                    text="고수 (500~999 EXP)"
-                                                    variant="body-m"
-                                                />
-                                                <UrText
-                                                    text="전문가 (1000 EXP 이상)"
-                                                    variant="body-m"
-                                                />
-                                            </div>
-                                        </div>
-                                    }
-                                >
-                                    <UrIcon name="info_icon" size={24} />
-                                </UrTooltip>
-                            </div>
-                        </div>
-                        <UrButton
-                            text="친구 초대"
-                            textVariant="title-xs"
-                            leading={<UrIcon name="plus_icon" size={16} />}
-                            className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
-                            onClick={sendKakaoInvite}
-                        />
-                    </div>
-                    <div className="mobile:gap-[16px] tablet:gap-[32px] flex flex-row items-center justify-between gap-[8px]">
-                        <div className="relative max-h-[92px] min-h-[69px] w-full max-w-[80px] min-w-[60px]">
-                            <img
-                                src={IntroLearnerEmoji}
-                                alt="사용자 레벨 이미지"
-                            />
-                            <UrText
-                                text="입문자"
-                                variant="title-xxxs"
-                                className="bg-ur-primary text-ur-gray-scale-100 absolute right-0 bottom-0 left-0 mx-auto h-[20px] w-fit rounded-[4px] px-[4px] py-[2px]"
-                            />
-                        </div>
-                        <div className="relative flex w-full flex-row items-center justify-between gap-[4px]">
-                            {(() => {
-                                const levels = [
-                                    '입문',
-                                    '초급',
-                                    '중급',
-                                    '고수',
-                                    '전문가'
-                                ]
-                                const currentLevel = 0
-                                return levels.map((level, idx) => (
-                                    <div
-                                        key={level}
-                                        className={twMerge(
-                                            'z-[2] flex aspect-square max-h-[60px] min-h-[40px] w-full max-w-[60px] min-w-[40px] items-center justify-center rounded-full border-2 font-semibold',
-                                            idx === currentLevel
-                                                ? 'bg-ur-primary border-ur-primary text-ur-gray-scale-100'
-                                                : 'border-ur-gray-scale-500 text-ur-gray-scale-600 bg-ur-gray-scale-100 border-[1.5px]'
-                                        )}
-                                    >
-                                        <UrText
-                                            text={level}
-                                            variant={
-                                                breakpoint === 'mobile'
-                                                    ? 'title-xxxs'
-                                                    : 'title-xs'
-                                            }
-                                            className={'text-ur-gray-scale-500'}
-                                        />
-                                    </div>
-                                ))
-                            })()}
-                            <div className="bg-ur-gray-scale-500 absolute top-[50%] right-[8%] bottom-0 left-[8%] z-[1] h-[1.5px]"></div>
-                            <div className="absolute -inset-[8px] z-[3] rounded-[16px] bg-black opacity-30"></div>
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <UrText
-                                    variant={'title-xxs'}
-                                    text={
-                                        '더 나은 학습 경험을 위해 레벨업 시스템을 준비중이에요!'
-                                    }
-                                    className="text-ur-gray-scale-100 z-20 text-center"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <UrUserProfileSection />
+                <UrLessonProgressSection
+                    levelEmojiImageSrc={IntroLearnerEmoji}
+                    emojiLabelText={'입문자'}
+                    emojiLabelColor={'bg-ur-primary'}
+                    emojiBackgroundColor={'bg-ur-primary/40'}
+                />
             </div>
             <div className={`flex flex-row flex-wrap gap-x-[24px] gap-y-[8px]`}>
                 <UrMessageBanner
@@ -366,19 +120,6 @@ export const MypagePage = () => {
                     subText={'여러분의 제안으로 새로운 콘텐츠가 만들어집니다.'}
                     formLink="https://forms.gle/WMZ2Uabdb8qpPTiu8"
                 />
-                {/* 배너 변경 요청 */}
-                {/* <UrMessageBanner
-                    className={'flex-1'}
-                    image={
-                        <img
-                            src={MypageBanner1Image}
-                            alt={'mypagebanner1'}
-                            className={`aspect-auto h-full`}
-                        />
-                    }
-                    mainText={'얼리버드 오픈 절찬 이벤트중!'}
-                    subText={'5 / 31 - 6 / 6 단 7일간 진행'}
-                /> */}
                 <UrMessageBanner
                     className={'flex-1'}
                     image={
@@ -434,17 +175,6 @@ export const MypagePage = () => {
                     />
                     <UrIcon name="next_icon" />
                 </div>
-                {/* <div
-                    className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
-                    onClick={() => {}}
-                >
-                    <UrText
-                        text="교재주문"
-                        variant="title-s"
-                        className="text-ur-gray-scale-900"
-                    />
-                    <UrIcon name="next_icon" />
-                </div> */}
                 <div
                     className="border-t-ur-gray-scale-200 flex w-full cursor-pointer flex-row items-center justify-between border-t-[1px] p-[16px]"
                     onClick={() => setShowLogoutModal(true)}
