@@ -27,7 +27,7 @@ export const MainProtectedRoute = ({ children }: MainProtectedRouteProps) => {
         return (
             <UrPopupModal
                 open={showModal}
-                onOpenChange={setShowModal}
+                onOpenChange={() => {}} // Don't hide modal on interact outside or esc
                 title="로그인 후에 이용해 주세요."
                 confirmText="확인"
                 onConfirm={handleConfirm}

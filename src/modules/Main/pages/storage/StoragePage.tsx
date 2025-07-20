@@ -3,19 +3,14 @@ import { useCallback, useState } from 'react'
 import { useMainStoragePage } from '@/modules/Main/pages/storage/hooks/useMainStoragePage.ts'
 import { StoragePaidCoursesSection } from '@/modules/Main/pages/storage/sections/StoragePaidCoursesSection.tsx'
 import { StorageLikedCoursesSection } from '@/modules/Main/pages/storage/sections/StorageLikedCoursesSection.tsx'
-import { LearningProgressSection } from '@/modules/Main/pages/storage/sections/LearningProgressSection.tsx'
 import { useNavigate } from 'react-router-dom'
+import ExpertLearnerEmoji from '@/assets/images/main/level-emojis/expert_learner_emoji.png'
+import { UrLessonProgressSection } from '@/modules/Main/components/UrLessonProgressSection.tsx'
 
 export const StoragePage = () => {
     const navigate = useNavigate()
-    const {
-        paidCourses,
-        paidCoursesAll,
-        likedCourses,
-        unlikeCourse,
-        pinCourse,
-        unpinCourse
-    } = useMainStoragePage()
+    const { paidCourses, likedCourses, unlikeCourse, pinCourse, unpinCourse } =
+        useMainStoragePage()
     const [activeTab, setActiveTab] = useState<'paidCourses' | 'likedCourses'>(
         'paidCourses'
     )
@@ -54,7 +49,13 @@ export const StoragePage = () => {
     return (
         <div className="flex h-full w-full items-center justify-center">
             <div className="h-full w-full max-w-[680px] px-[16px] py-[40px]">
-                <LearningProgressSection />
+                <UrLessonProgressSection
+                    className={`h-fit`}
+                    levelEmojiImageSrc={ExpertLearnerEmoji}
+                    emojiLabelText={'전문가'}
+                    emojiLabelColor={'bg-ur-orange-scale-500'}
+                    emojiBackgroundColor={'bg-ur-orange-scale-300/40'}
+                />
                 {/*Tab Bar*/}
                 <div className="flex w-full">
                     <div className="relative flex w-full justify-between">

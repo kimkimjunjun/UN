@@ -21,6 +21,7 @@ type UrTextFieldProps = {
     trailing?: React.ReactNode
     size?: UrTextFieldSize
     radius?: UrTextFieldRadius
+    onFocus?: () => void
 }
 
 type UrTextFieldSize = 'sm' | 'md' | 'lg'
@@ -55,7 +56,8 @@ export const UrTextField = ({
     leading,
     trailing,
     size = 'md',
-    radius = 'md'
+    radius = 'md',
+    onFocus
 }: UrTextFieldProps) => {
     const [showPassword, setShowPassword] = useState(false)
 
@@ -81,14 +83,14 @@ export const UrTextField = ({
                     text={label}
                     variant={labelVariant}
                     className={twMerge(
-                        'text-ur-gray-scale-900 dark:text-ur-white mb-[8px]',
+                        'text-ur-gray-scale-900 mb-[8px]',
                         labelStyle
                     )}
                 />
             )}
             <div
                 className={twMerge(
-                    'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 flex items-center border transition-colors',
+                    'bg-ur-gray-scale-100 flex items-center border transition-colors',
                     sizeStyles[size],
                     radiusStyles[radius],
                     disabled
@@ -107,13 +109,14 @@ export const UrTextField = ({
                     disabled={disabled}
                     placeholder={placeholder}
                     className={twMerge(
-                        'placeholder:text-ur-gray-scale-500 dark:placeholder:text-ur-gray-scale-400 placeholder:text-body-l flex-1 bg-transparent outline-none',
+                        'placeholder:text-ur-gray-scale-500 placeholder:text-body-l flex-1 bg-transparent outline-none',
                         placeholderStyle
                             ? placeholderStyle
                                   .split(' ')
                                   .map((clsName) => `placeholder:${clsName}`)
                             : ''
                     )}
+                    onFocus={onFocus}
                 />
                 {isPassword ? (
                     <button

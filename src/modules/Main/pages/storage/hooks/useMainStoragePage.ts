@@ -30,7 +30,6 @@ export const useMainStoragePage = () => {
             await queryClient.invalidateQueries({
                 queryKey: ['main', 'likedCourses']
             })
-            console.log('unliked course and refreshed query')
         }
     })
 

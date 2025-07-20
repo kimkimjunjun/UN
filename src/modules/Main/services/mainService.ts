@@ -518,6 +518,90 @@ export const cancelPayment = async (
     return response.data
 }
 
+export type PaymentHistoryEntity = {
+    paymentId: number
+    orderName: string
+    amount: number
+    isRefunded: boolean
+    paymentStatus: string
+    refundStatus: string
+    approvedAt: string
+}
+
+type PaymentHistoryResponse = {
+    totalPages: number
+    totalElements: number
+    first: boolean
+    last: boolean
+    pageable: {
+        paged: boolean
+        pageNumber: number
+        pageSize: number
+        offset: number
+        sort: {
+            sorted: boolean
+            empty: boolean
+            unsorted: boolean
+        }
+        unpaged: boolean
+    }
+    size: number
+    content: PaymentHistoryEntity[]
+    number: number
+    sort: {
+        sorted: boolean
+        empty: boolean
+        unsorted: boolean
+    }
+    numberOfElements: number
+    empty: boolean
+}
+
+export const fetchPaymentHistory = async () => {
+    const response = await api.get<PaymentHistoryResponse>(`/api/payments`)
+    const toReturn: PaymentHistoryEntity[] = []
+    response.data.content.forEach((item) => {
+        if (!item.paymentId || !item.orderName || !item.amount) {
+            console.warn('Found invalid payment history entity', item)
+            return
+        }
+        toReturn.push(item)
+    })
+    return toReturn
+}
+
+export type RefundAvailableStatus = {
+    isProgressRateUnderRefundLimit: boolean
+    isWithinRefundPeriod: boolean
+    isRefundable: boolean
+}
+export const fetchRefundAvailable = async (paymentId: number) => {
+    const response = await api.get<RefundAvailableStatus>(
+        `/api/refunds/${paymentId}`
+    )
+    return response.data
+    // return {
+    //     isWithinRefundPeriod: true,
+    //     isProgressRateUnderRefundLimit: true,
+    //     isRefundable: true
+    // }
+}
+
+type PostRequestRefundArgs = {
+    paymentId: number
+    reason: string
+}
+export const postRequestRefund = async ({
+    paymentId,
+    reason
+}: PostRequestRefundArgs) => {
+    const response = await api.post('/api/refunds', {
+        paymentId: paymentId,
+        refundReason: reason
+    })
+    return response
+}
+
 // TODO: Temp dev
 type UrCourseTag = {
     color: string
