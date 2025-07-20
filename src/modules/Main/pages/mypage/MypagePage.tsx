@@ -90,18 +90,19 @@ export const MypagePage = () => {
             content: {
                 title: 'Un:Retired에서 나만의 인생 강의 초대하기!',
                 description: '50+ 베테랑 강사들의 인생 수업을 함께 들으세요!',
-                imageUrl: KakaoInviteProfile,
+                imageUrl:
+                    'https://unretired.co.kr/imgs/logo/kakao_invite_profile.png',
                 link: {
-                    mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
-                    webUrl: 'https://unretired.kr/invite?ref=friend'
+                    mobileWebUrl: 'https://www.unretired.co.kr/main/',
+                    webUrl: 'https://www.unretired.co.kr/main/'
                 }
             },
             buttons: [
                 {
                     title: '지금 참여하기',
                     link: {
-                        mobileWebUrl: 'https://unretired.kr/invite?ref=friend',
-                        webUrl: 'https://unretired.kr/invite?ref=friend'
+                        mobileWebUrl: 'https://www.unretired.co.kr/main/',
+                        webUrl: 'https://www.unretired.co.kr/main/'
                     }
                 }
             ]
@@ -143,9 +144,10 @@ export const MypagePage = () => {
                         <div className="flex w-full flex-row items-start justify-start gap-[16px]">
                             <img
                                 src={
-                                    myProfile?.profileImageUrl
-                                        ? myProfile?.profileImageUrl
-                                        : `https://dummyimage.com/300.png/000/fff&text=${myProfile?.nickname[0]}`
+                                    myProfile?.profileImageUrl ===
+                                    'https://cdn.unretired.co.kr/'
+                                        ? IntroLearnerEmoji
+                                        : myProfile.profileImageUrl
                                 }
                                 className={twMerge(
                                     'aspect-square min-h-[40px] w-full max-w-[60px] self-center rounded-full'
@@ -288,6 +290,7 @@ export const MypagePage = () => {
                             textVariant="title-xs"
                             leading={<UrIcon name="plus_icon" size={16} />}
                             className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
+                            onClick={sendKakaoInvite}
                         />
                     </div>
                     <div className="mobile:gap-[16px] tablet:gap-[32px] flex flex-row items-center justify-between gap-[8px]">

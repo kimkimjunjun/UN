@@ -5,8 +5,11 @@ import {
     logout,
     modifyNickname,
     modifyProfile,
+    MyProfile,
     UrProfileImage
 } from '@/modules/Main/services/mainService.ts'
+import { useAuthStore } from '@/store/authStore'
+import { AxiosError } from 'axios'
 
 const modifyNicknameApi = async (nickname: string): Promise<void> => {
     return modifyNickname(nickname)
@@ -22,9 +25,23 @@ const modifyProfileApi = async ({
 export const useMypagePage = () => {
     const queryClient = useQueryClient()
 
-    const { data: myProfile } = useQuery({
+    const { data: myProfile } = useQuery<
+        MyProfile,
+        AxiosError<{ code: number }>
+    >({
         queryKey: ['urMain', 'members', 'me'],
-        queryFn: () => getMyProfileInfo()
+        queryFn: async () => {
+            try {
+                return await getMyProfileInfo()
+            } catch (err) {
+                const error = err as AxiosError<{ code: number }>
+                const code = error?.response?.data?.code
+                if (code) {
+                    useAuthStore.getState().logout()
+                }
+                throw err
+            }
+        }
     })
 
     const { mutateAsync: modifyNickname } = useMutation<void, Error, string>({

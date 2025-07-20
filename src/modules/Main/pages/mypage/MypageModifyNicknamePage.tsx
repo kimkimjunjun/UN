@@ -64,7 +64,7 @@ export const MypageModifyNicknamePage = () => {
                     <img
                         src={
                             myProfile?.profileImageUrl ===
-                            'https://cdn.unretired.co.kr/img/example-image-id.jpg'
+                            'https://cdn.unretired.co.kr/'
                                 ? IntroLearnerEmoji
                                 : myProfile.profileImageUrl
                         }

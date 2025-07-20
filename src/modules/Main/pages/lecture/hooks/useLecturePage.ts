@@ -21,7 +21,8 @@ import {
     UnitWatchResponse,
     postWatchComplete,
     WatchCompleteResponse,
-    getPreviesStatus
+    getPreviewStatus,
+    postPreviewUse
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 
@@ -63,8 +64,12 @@ const postWatchCompleteApi = async ({
 }
 
 const checkPreviewAvailableApi = async (): Promise<boolean> => {
-    const res = await getPreviesStatus()
+    const res = await getPreviewStatus()
     return res?.coupon?.unit?.isPreviewAvailable ?? false
+}
+
+const applyPreviewApi = async (unitId: number) => {
+    return postPreviewUse(unitId)
 }
 
 const orderCourseApi = async (orders: UrOrder[]): Promise<OrderResponse> => {
@@ -317,9 +322,6 @@ export const useLecturePage = () => {
         { unitId: number }
     >({
         mutationFn: postWatchCompleteApi,
-        onSuccess: (data) => {
-            console.log('시청 완료 기록 저장 성공', data)
-        },
         onError: (err) => {
             console.error('시청 완료 기록 저장 실패:', err)
         }
@@ -333,6 +335,14 @@ export const useLecturePage = () => {
             return false
         }
     }, [])
+
+    const { mutateAsync: postPreviewUse, isPending: isUsingPreviewCoupon } =
+        useMutation<void, Error, number>({
+            mutationFn: (unitId) => applyPreviewApi(unitId),
+            onError: (err) => {
+                console.error('미리보기 쿠폰 사용 실패:', err)
+            }
+        })
 
     return {
         courseId,
@@ -356,6 +366,7 @@ export const useLecturePage = () => {
         postWatch,
         postWatchComplete,
         checkPreviewAvailable,
+        postPreviewUse,
         // 로딩 상태들
         isSubscribing,
         isUnsubscribing,
@@ -368,6 +379,7 @@ export const useLecturePage = () => {
         isPreparingPayment,
         isFailingPayment,
         isConfirmingPayment,
-        isCancelingPayment
+        isCancelingPayment,
+        isUsingPreviewCoupon
     }
 }
