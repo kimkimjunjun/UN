@@ -4,6 +4,7 @@ import { UrText } from '@/components/unretired/UrText.tsx'
 import UrIcon from '@/components/unretired/UrIcon.tsx'
 import { useCallback } from 'react'
 import { RadialProgressIndicator } from '@/modules/Main/pages/storage-detail/components/RadialProgressIndicator.tsx'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type CourseEpisodeCardProps = {
     className?: string
@@ -22,6 +23,7 @@ export const CourseEpisodeCard = ({
     onUnitSelected,
     thumbnail
 }: CourseEpisodeCardProps) => {
+    const breakpoint = useBreakpoint()
     const handleClick = useCallback(() => {
         onToggleExpanded(episode.id)
     }, [episode.id, onToggleExpanded])
@@ -49,7 +51,7 @@ export const CourseEpisodeCard = ({
         >
             <div className="flex flex-col">
                 <button className="w-full p-[24px]" onClick={handleClick}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between text-start">
                         <UrText
                             text={
                                 episode.isPrologue
@@ -109,9 +111,17 @@ export const CourseEpisodeCard = ({
                                             />
                                         </div>
                                         <UrText
-                                            className={`flex-1 text-start`}
+                                            className={twMerge(
+                                                'flex-1 text-start',
+                                                breakpoint === 'mobile' &&
+                                                    'max-w-[calc(100%-128px)] truncate overflow-hidden whitespace-nowrap'
+                                            )}
                                             text={`${index + 1}. ${unit.name}`}
-                                            variant={'body-l'}
+                                            variant={
+                                                breakpoint === 'mobile'
+                                                    ? 'body-m'
+                                                    : 'body-l'
+                                            }
                                         />
                                         <div
                                             className={`relative h-[60px] w-[60px]`}

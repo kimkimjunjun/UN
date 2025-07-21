@@ -6,9 +6,12 @@ import { StorageLikedCoursesSection } from '@/modules/Main/pages/storage/section
 import { useNavigate } from 'react-router-dom'
 import ExpertLearnerEmoji from '@/assets/images/main/level-emojis/expert_learner_emoji.png'
 import { UrLessonProgressSection } from '@/modules/Main/components/UrLessonProgressSection.tsx'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const StoragePage = () => {
     const navigate = useNavigate()
+    const breakpoint = useBreakpoint()
+
     const { paidCourses, likedCourses, unlikeCourse, pinCourse, unpinCourse } =
         useMainStoragePage()
     const [activeTab, setActiveTab] = useState<'paidCourses' | 'likedCourses'>(

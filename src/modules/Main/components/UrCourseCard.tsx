@@ -87,11 +87,11 @@ export const UrCourseCard = ({
                     {size === 'sm' && (
                         <UrText
                             text={course.thumbnailTitle}
-                            variant={'title-xs'}
+                            variant={'body-m'}
                         />
                     )}
                     {size === 'md' && (
-                        <UrText text={course.subTitle} variant={'body-l'} />
+                        <UrText text={course.subTitle} variant={'body-m'} />
                     )}
                 </div>
                 {size === 'md' && course.tags && (
