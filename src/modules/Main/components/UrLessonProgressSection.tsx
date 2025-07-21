@@ -151,13 +151,15 @@ export const UrLessonProgressSection = ({
                         </UrTooltip>
                     </div>
                 </div>
-                <UrButton
-                    text="친구 초대"
-                    textVariant="title-xs"
-                    leading={<UrIcon name="plus_icon" size={16} />}
-                    onClick={sendKakaoInvite}
-                    className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
-                />
+                {breakpoint !== 'mobile' && (
+                    <UrButton
+                        text="친구 초대"
+                        textVariant="title-xs"
+                        leading={<UrIcon name="plus_icon" size={16} />}
+                        onClick={sendKakaoInvite}
+                        className="text-ur-gray-scale-100 bg-ur-primary flex shrink-0 flex-row gap-[4px] px-[16px] py-[8px] text-nowrap"
+                    />
+                )}
                 {/* 카카오 파일 이미지 업로드 시 사용 */}
                 {/* <input
                     type="file"

@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import { UrText } from '@/components/unretired/UrText'
 import { UrButton } from '@/components/unretired/UrButton'
 import { twMerge } from 'tailwind-merge'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type MainSubCategoryPanelProps = {
     selectedMainCategoryIds: number[]
@@ -14,6 +15,7 @@ export const MainSubCategoryPanel = ({
     selectedMainCategoryIds,
     handleNextClick
 }: MainSubCategoryPanelProps) => {
+    const breakpoint = useBreakpoint()
     const [subCategories, setSubCategories] = useState<UrSubCategory[]>([])
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -85,7 +87,7 @@ export const MainSubCategoryPanel = ({
             <div className="flex flex-col">
                 <UrText
                     text={'이 중에 어떤 것이 알고싶나요?'}
-                    variant={'title-m'}
+                    variant={breakpoint === 'mobile' ? 'title-s' : 'title-m'}
                     className={`text-ur-gray-scale-900 h-[36px] w-full whitespace-pre-line`}
                 />
                 <UrText

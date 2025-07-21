@@ -157,7 +157,7 @@ export const MainLoginPage = () => {
 
     return (
         <div
-            className={`flex h-full flex-1 flex-col items-center justify-center`}
+            className={`flex h-full w-full flex-1 flex-col items-center justify-center`}
         >
             {currPanel === 'LOGIN' && (
                 <MainLoginPanel

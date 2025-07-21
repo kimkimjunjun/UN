@@ -4,6 +4,7 @@ import { UrCategory } from '../../services/mainService'
 import { UrText } from '@/components/unretired/UrText'
 import { UrButton } from '@/components/unretired/UrButton'
 import { twMerge } from 'tailwind-merge'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type MainPreferencePanelProps = {
     handleNextClick: (selectedCategoryIds: number[]) => void
@@ -12,6 +13,7 @@ type MainPreferencePanelProps = {
 export const MainPreferencePanel = ({
     handleNextClick
 }: MainPreferencePanelProps) => {
+    const breakpoint = useBreakpoint()
     const [mainCategories, setMainCategories] = useState<UrCategory[]>([])
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -68,7 +70,7 @@ export const MainPreferencePanel = ({
             <div className="flex flex-col">
                 <UrText
                     text={'Un:Retired님의 관심사를\n알려주세요!'}
-                    variant={'title-m'}
+                    variant={breakpoint === 'mobile' ? 'title-s' : 'title-m'}
                     className={`text-ur-gray-scale-900 h-[72px] w-full whitespace-pre-line`}
                 />
                 <UrText

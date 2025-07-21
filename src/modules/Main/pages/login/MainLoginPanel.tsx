@@ -3,6 +3,7 @@ import { UrText } from '@/components/unretired/UrText.tsx'
 import { twMerge } from 'tailwind-merge'
 import { UrButton } from '@/components/unretired/UrButton.tsx'
 import UrIcon from '@/components/unretired/UrIcon'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type MainLoginPanelProps = {
     className?: string
@@ -21,10 +22,11 @@ export const MainLoginPanel = ({
     onRegisterClick,
     onEmailClick
 }: MainLoginPanelProps) => {
+    const breakpoint = useBreakpoint()
     return (
         <div
             className={twMerge(
-                `bg-ur-gray-scale-150 flex h-fit w-[460px] flex-col items-center gap-[24px] rounded-[12px] px-[32px] py-[66px]`,
+                `bg-ur-gray-scale-150 mx-[16px] my-[36px] flex h-fit w-full max-w-[460px] flex-col items-center gap-[24px] rounded-[12px] px-[32px] py-[66px]`,
                 className
             )}
         >
@@ -33,13 +35,15 @@ export const MainLoginPanel = ({
                 <div className={`flex flex-col items-center gap-[4px]`}>
                     <UrText
                         text={'세상의 모든 노하우가 모이는 곳!'}
-                        variant={'title-m'}
-                        className={`text-ur-gray-scale-900 flex h-[36px] w-[396px] items-center justify-center`}
+                        variant={
+                            breakpoint === 'mobile' ? 'title-s' : 'title-m'
+                        }
+                        className={`text-ur-gray-scale-900 flex h-[36px] w-full max-w-[396px] items-center justify-center`}
                     />
                     <UrText
                         text={'지금 가입하고 새로운 배움을 시작하세요.'}
-                        variant={'body-xl'}
-                        className={`text-ur-gray-scale-900 flex h-[30px] w-[396px] items-center justify-center`}
+                        variant={breakpoint === 'mobile' ? 'body-l' : 'body-xl'}
+                        className={`text-ur-gray-scale-900 flex h-[30px] w-full max-w-[396px] items-center justify-center`}
                     />
                 </div>
             </div>

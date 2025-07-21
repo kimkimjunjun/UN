@@ -3,6 +3,7 @@ import { UrCourse } from '@/modules/Main/services/mainService.ts'
 import { ReactNode } from 'react'
 import { UrText } from '@/components/unretired/UrText.tsx'
 import { UrCourseCarousel } from '@/modules/Main/components/UrCourseCarousel.tsx'
+import { useNavigate } from 'react-router-dom'
 
 type UrCoursesSectionProps = {
     className?: string
@@ -23,6 +24,7 @@ export const UrCoursesSection = ({
     popular,
     more
 }: UrCoursesSectionProps) => {
+    const navigate = useNavigate()
     return (
         <div
             className={twMerge(
@@ -30,7 +32,10 @@ export const UrCoursesSection = ({
                 className
             )}
         >
-            <div className={more ? 'flex flex-row items-center' : ''}>
+            <div
+                className={more ? 'flex flex-row items-center' : ''}
+                onClick={() => navigate('/main/category/2')}
+            >
                 {title && <UrText text={title} variant={'title-m'} />}
                 {more && (
                     <UrText

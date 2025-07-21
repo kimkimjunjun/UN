@@ -6,8 +6,10 @@ import { UrLoadingSpinner } from '@/modules/Main/components/UrLoadingSpinner.tsx
 import { CourseEpisodeCard } from '@/modules/Main/pages/storage-detail/components/CourseEpisodeCard.tsx'
 import { useCallback, useEffect, useState } from 'react'
 import { twMerge } from 'tailwind-merge'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const StorageDetailsPage = () => {
+    const breakpoint = useBreakpoint()
     const { courseId } = useParams<{ courseId: string }>()
     const { courseDetails, isLoading } = useStorageDetailsPage(courseId)
     const [selectedEpisodeId, setSelectedEpisodeId] = useState<
@@ -64,12 +66,16 @@ export const StorageDetailsPage = () => {
                         onClick={handleBackClick}
                     >
                         <div
-                            className={`flex flex-row items-center gap-[16px]`}
+                            className={`flex flex-row items-center gap-[16px] text-start`}
                         >
                             <UrIcon name={'MdChevronLeft'} size={24} />
                             <UrText
                                 text={courseDetails.name}
-                                variant={'title-s'}
+                                variant={
+                                    breakpoint === 'mobile'
+                                        ? 'title-xs'
+                                        : 'title-s'
+                                }
                             />
                         </div>
                     </button>
