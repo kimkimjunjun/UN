@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLecturePage } from '@/modules/Main/pages/lecture/hooks/useLecturePage'
-import { UrImageCarousel } from '../../components/UrImageCarousel'
-import { UrChip } from '@/components/unretired/UrChip'
 import { twMerge } from 'tailwind-merge'
-import { UrText } from '@/components/unretired/UrText'
-import { UrButton } from '@/components/unretired/UrButton'
 import { IoPlayCircleOutline } from 'react-icons/io5'
 import { GoHeart, GoHeartFill } from 'react-icons/go'
 import { formatSecondsToHourMinute, secondsToTime } from '@/utils/timeUtils'
 import { formatCurrency } from '@/utils/currencyUtils'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import { CourseUnitVideoData } from '../../services/mainService'
+// 컴포넌트
+import { UrImageCarousel } from '../../components/UrImageCarousel'
+import { UrChip } from '@/components/unretired/UrChip'
+import { UrText } from '@/components/unretired/UrText'
+import { UrButton } from '@/components/unretired/UrButton'
+import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
 // 구독버튼 관련
 // import { MdAdd } from 'react-icons/md'
@@ -518,7 +519,7 @@ export const LecturePage = () => {
                                                                         onCancel={
                                                                             handleCancelUseCoupon
                                                                         }
-                                                                        widthSize="w-[316px]"
+                                                                        widthSize="w-[416px]"
                                                                         padding="p-[32px]"
                                                                     >
                                                                         <></>

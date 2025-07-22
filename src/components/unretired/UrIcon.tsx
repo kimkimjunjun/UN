@@ -33,6 +33,7 @@ export type UrSvgIconName =
     | 'video_prev_icon'
     | 'down_s_icon'
     | 'no_coupon_icon'
+    | 'three_line_icon'
 
 export type UrReactIconName =
     | keyof typeof FaIcons

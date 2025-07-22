@@ -6,10 +6,12 @@ import { useWindowDimensions } from '@/hooks/useWindowDimensions.ts'
 import { MainNavMenuItem } from '@/modules/Main/layouts/MainLayout.tsx'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '@/modules/Main/config/main.config.ts'
 import { useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { UrCategoryMenuBar } from '@/modules/Main/components/UrCategoryMenuBar.tsx'
 import { UrButton } from '@/components/unretired/UrButton'
 import { useAuthStore } from '@/store/authStore'
+import UrIcon from '@/components/unretired/UrIcon'
+import { useMainHomePage } from '../pages/home/hooks/useMainHomePage'
 
 type UrMainHeaderProps = {
     className?: string
@@ -26,12 +28,14 @@ export const UrMainHeader = ({
     const navigate = useNavigate()
     const { width: windowWidth } = useWindowDimensions()
     const { isLoggedIn } = useAuthStore()
+    const { categories } = useMainHomePage()
+    const { categoryId } = useParams<{ categoryId: string }>()
     const navItemsToShow = useMemo(() => {
         return navItems.filter((item) => item.id !== 'home')
     }, [navItems])
 
     const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
-
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false)
     const categorySubMenuHideTimeout = useRef<NodeJS.Timeout | null>(null)
 
     const handleCategoryMouseEnter = () => {
@@ -52,6 +56,10 @@ export const UrMainHeader = ({
         }, 500)
     }
 
+    if (!categories) {
+        return <div>로딩중...</div>
+    }
+
     return (
         <div
             className={twMerge(
@@ -65,7 +73,86 @@ export const UrMainHeader = ({
                     `web:py-[28px]`
                 )}
             >
-                <div className={`flex flex-row items-center gap-[80px]`}>
+                <div
+                    className={twMerge(
+                        `flex flex-row items-center gap-[80px]`,
+                        windowWidth <= MAIN_TABLET_LAYOUT_BREAKPOINT &&
+                            'gap-[24px]'
+                    )}
+                >
+                    {windowWidth <= MAIN_TABLET_LAYOUT_BREAKPOINT && (
+                        <UrIcon
+                            name="three_line_icon"
+                            size={24}
+                            onClick={() => setIsDrawerOpen(true)}
+                        />
+                    )}
+                    {/* 드로어 메뉴 */}
+                    {isDrawerOpen && (
+                        <div
+                            className="fixed inset-0 z-10001 bg-black/30"
+                            onClick={() => setIsDrawerOpen(false)}
+                        >
+                            <div
+                                className="absolute top-0 left-0 h-screen w-full overflow-y-auto bg-white p-6"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                {/* 상단 뒤로가기 + 중앙 타이틀 */}
+                                <div className="relative mb-6 flex h-[24px] items-center justify-center">
+                                    {/* 가운데 정렬된 텍스트 */}
+                                    <UrText
+                                        text="카테고리"
+                                        variant="title-s"
+                                        className="text-ur-gray-scale-900 absolute left-1/2 -translate-x-1/2"
+                                    />
+                                    {/* 왼쪽 아이콘 */}
+                                    <UrIcon
+                                        name="prev_icon"
+                                        size={24}
+                                        className="absolute left-0 cursor-pointer"
+                                        onClick={() => setIsDrawerOpen(false)}
+                                    />
+                                </div>
+
+                                {/* 카테고리 목록 */}
+                                <ul className="flex flex-col gap-4">
+                                    {categories.map((c) => (
+                                        <li
+                                            key={c.mainCategoryId}
+                                            className="flex cursor-pointer items-center gap-[12px] py-4"
+                                            onClick={() => {
+                                                navigate(
+                                                    `/main/category/${c.mainCategoryId}`
+                                                )
+                                                setIsDrawerOpen(false)
+                                            }}
+                                        >
+                                            <div
+                                                className="bg-ur-gray-scale-600 h-[24px] w-[24px] shrink-0"
+                                                style={{
+                                                    WebkitMaskImage: `url(${c.imageUrl})`,
+                                                    WebkitMaskRepeat:
+                                                        'no-repeat',
+                                                    WebkitMaskSize: '100% 100%'
+                                                }}
+                                            />
+                                            <UrText
+                                                text={c.name}
+                                                variant="title-xs"
+                                                className={`${
+                                                    categoryId &&
+                                                    c.mainCategoryId ===
+                                                        Number(categoryId)
+                                                        ? 'text-ur-primary-1 font-bold'
+                                                        : 'text-ur-gray-scale-900'
+                                                }`}
+                                            />
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
                     <img
                         src={Logo}
                         alt={'logo'}
