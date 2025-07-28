@@ -4,6 +4,7 @@ import {
     fetchCourseCategories,
     fetchCourses,
     fetchCourseSubCategories,
+    fetchPreviewUsage,
     fetchRecommendedCourses
 } from '@/modules/Main/services/mainService.ts'
 
@@ -16,10 +17,12 @@ export const useMainHomePage = () => {
         queryKey: ['urMain', 'home', 'recommendedCourses'],
         queryFn: fetchRecommendedCourses
     })
-    // const { data: popularCourses } = useQuery({
-    //     queryKey: ['urMain', 'home', 'popularCourses'],
-    //     queryFn: fetchPopularCourses
-    // })
+
+    const { data: previewUsage } = useQuery({
+        queryKey: ['urMain', 'home', 'previewUsage'],
+        queryFn: fetchPreviewUsage
+    })
+
     // 코스 별 뱃지 데이터
     const badgeQueries = useQueries({
         queries: (courses ?? []).map((course) => ({
@@ -58,6 +61,7 @@ export const useMainHomePage = () => {
         popularCourses,
         categories,
         useSubCategories,
-        coursesWithBadges
+        coursesWithBadges,
+        previewUsage
     }
 }

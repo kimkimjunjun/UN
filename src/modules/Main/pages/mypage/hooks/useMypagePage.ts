@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
     deleteAccount,
+    fetchPreviewUsage,
     getMyProfileInfo,
     logout,
     modifyNickname,
@@ -14,6 +15,10 @@ import { AxiosError } from 'axios'
 
 const modifyNicknameApi = async (nickname: string): Promise<void> => {
     return modifyNickname(nickname)
+}
+
+const previewUsageApi = async () => {
+    return fetchPreviewUsage()
 }
 
 const modifyProfileApi = async ({
@@ -79,6 +84,11 @@ export const useMypagePage = () => {
         mutationFn: uploadProfileImageApi
     })
 
+    const { data: previewUsage } = useQuery({
+        queryKey: ['urMain', 'members', 'previewUsage'],
+        queryFn: previewUsageApi
+    })
+
     const handleLogout = async () => {
         try {
             await logout()
@@ -97,6 +107,7 @@ export const useMypagePage = () => {
 
     return {
         myProfile,
+        previewUsage,
         modifyNickname,
         modifyProfile,
         uploadImage,

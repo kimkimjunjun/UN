@@ -8,29 +8,33 @@ import { UrCourseCategoriesFilterBar } from '@/modules/Main/components/UrCourseC
 import UrPopupModal from '@/components/unretired/UrPopupModal.tsx'
 import { useAuthStore } from '@/store/authStore.ts'
 import { UrText } from '@/components/unretired/UrText'
-import { useLocation } from 'react-router-dom'
+// import { useLocation } from 'react-router-dom'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export const MainHomePage = () => {
-    const { courses, categories, popularCourses, coursesWithBadges } =
-        useMainHomePage()
+    const {
+        courses,
+        categories,
+        popularCourses,
+        coursesWithBadges,
+        previewUsage
+    } = useMainHomePage()
     const [showWelcomeModal, setShowWelcomeModal] = useState(false)
     const breakpoint = useBreakpoint()
 
-    const setFirstLogin = useAuthStore((state) => state.setFirstLogin)
-    const location = useLocation()
+    const setFirstSignUp = useAuthStore((state) => state.setFirstSignUp)
+    const isFirstSignUp = useAuthStore((state) => state.isFirstSignUp)
 
     useEffect(() => {
-        const isFirstLoginFromLocation = location.state?.isFirstLogin
-        if (isFirstLoginFromLocation) {
+        if (isFirstSignUp && previewUsage?.isUsed === false) {
             setShowWelcomeModal(true)
-            setFirstLogin(true)
+            setFirstSignUp(false)
         }
-    }, [location.state, setFirstLogin])
+    }, [isFirstSignUp, previewUsage, setFirstSignUp])
 
     const handleWelcomeModalClose = () => {
         setShowWelcomeModal(false)
-        setFirstLogin(false)
+        // setFirstLogin(false)
     }
 
     //TODO: Temp dev because recommended and popular are empty from server

@@ -8,10 +8,12 @@ import { useMypagePage } from '@/modules/Main/pages/mypage/hooks/useMypagePage.t
 import IntroLearnerEmoji from '@/assets/images/main/level-emojis/intro_learner_emoji.svg'
 
 type UrUserProfileSectionProps = {
+    coupon: boolean
     className?: string
 }
 
 export const UrUserProfileSection = ({
+    coupon,
     className
 }: UrUserProfileSectionProps) => {
     const breakpoint = useBreakpoint()
@@ -23,6 +25,11 @@ export const UrUserProfileSection = ({
     const goToMyCoupon = () => {
         navigate('/main/mypage/mycoupon')
     }
+
+    if (!myProfile) {
+        return <div>로딩중...</div>
+    }
+
     return (
         <div
             className={twMerge(
@@ -74,7 +81,7 @@ export const UrUserProfileSection = ({
                     className="text-ur-primary"
                 />
                 <UrButton
-                    text={`쿠폰 ${1}`}
+                    text={`쿠폰 ${coupon ? 0 : 1}`}
                     onClick={goToMyCoupon}
                     textVariant="body-m"
                     className="text-ur-gray-scale-100 rounded-[100px] px-[16px] py-[8px]"

@@ -40,6 +40,7 @@ export const MainLoginPage = () => {
     )
     const idToken = useRef<string | undefined>(undefined)
     const authStoreLogin = useAuthStore((state) => state.login)
+    const setFirstSignUp = useAuthStore((state) => state.setFirstSignUp)
     const navigate = useNavigate()
 
     const handleLoginSuccess = useCallback(
@@ -145,6 +146,7 @@ export const MainLoginPage = () => {
                 if (!response) return
 
                 authStoreLogin(response.accessToken, response.refreshToken)
+                setFirstSignUp(true)
             }
 
             // if (!loginMethod.current || !idToken.current) return

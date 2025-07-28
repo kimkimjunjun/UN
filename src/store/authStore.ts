@@ -7,9 +7,11 @@ type AuthState = {
     refreshToken: string | null
     isFirstLogin: boolean
     isLoggedIn: boolean
+    isFirstSignUp: boolean
     login: (accessToken: string, refreshToken: string) => void
     logout: () => void
     setFirstLogin: (isFirst: boolean) => void
+    setFirstSignUp: (isFirst: boolean) => void
 }
 
 const getInitialState = () => {
@@ -19,6 +21,7 @@ const getInitialState = () => {
         accessToken,
         refreshToken,
         isFirstLogin: true,
+        isFirstSignUp: false,
         isLoggedIn: !!accessToken
     }
 }
@@ -35,6 +38,7 @@ export const useAuthStore = create<AuthState>()(
                     accessToken,
                     refreshToken,
                     isFirstLogin: false,
+                    isFirstSignUp: false,
                     isLoggedIn: true
                 })
             },
@@ -46,10 +50,12 @@ export const useAuthStore = create<AuthState>()(
                     accessToken: null,
                     refreshToken: null,
                     isFirstLogin: true,
+                    isFirstSignUp: false,
                     isLoggedIn: false
                 })
             },
-            setFirstLogin: (isFirst) => set({ isFirstLogin: isFirst })
+            setFirstLogin: (isFirst) => set({ isFirstLogin: isFirst }),
+            setFirstSignUp: (isFirst) => set({ isFirstSignUp: isFirst })
         }),
         {
             name: 'auth-storage'

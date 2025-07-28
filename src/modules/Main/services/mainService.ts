@@ -28,6 +28,11 @@ export type CoursesBadgeResponse = {
     courseBadges: UrCourseBadge[]
 }
 
+export type PreviewCouponUsage = {
+    isUsed: boolean
+    unitId: number
+}
+
 export type UrCourseBadge = {
     badgeId: number
     name: string
@@ -248,6 +253,13 @@ export const fetchPopularCourses = async () => {
 export const fetchCourseBadges = async (courseId: number) => {
     const response = await api.get<CoursesBadgeResponse>(
         `/api/courses/${courseId}/badges`
+    )
+    return response.data
+}
+
+export const fetchPreviewUsage = async () => {
+    const response = await api.get<PreviewCouponUsage>(
+        `/api/coupons/members/me/unit-preview-coupon-usage`
     )
     return response.data
 }

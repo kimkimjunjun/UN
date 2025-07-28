@@ -2,8 +2,10 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrText } from '@/components/unretired/UrText'
 import { useNavigate } from 'react-router-dom'
 import { UrCouponCard } from '../../components/UrCouponCard'
+import { useMypagePage } from './hooks/useMypagePage'
 
 export const MypageMyCouponPage = () => {
+    const { previewUsage } = useMypagePage()
     const navigate = useNavigate()
     const goBack = () => {
         navigate('/main/mypage')
@@ -35,7 +37,7 @@ export const MypageMyCouponPage = () => {
                 />
             </div>
             <div className="flex w-full flex-col gap-4 p-4" id="coupon">
-                {dummyCoupons.length === 0 ? (
+                {previewUsage?.isUsed ? (
                     <div className="text-ur-gray-scale-400 py-8 text-center">
                         보유한 쿠폰이 없습니다.
                     </div>

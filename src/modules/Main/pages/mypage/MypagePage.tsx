@@ -13,8 +13,6 @@ import { useNavigate } from 'react-router-dom'
 import UrModal from '@/components/unretired/UrModal'
 import { UrTextArea } from '@/components/unretired/UrTextArea'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
-import { CONFIG } from '@/services/config'
-import KakaoInviteProfile from '@assets/images/kakao_invite_profile.png'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { UrUserProfileSection } from '@/modules/Main/components/UrUserProfileSection.tsx'
 import { UrLessonProgressSection } from '@/modules/Main/components/UrLessonProgressSection.tsx'
@@ -26,7 +24,8 @@ export const MypagePage = () => {
     const {
         myProfile,
         logout: logoutApi,
-        deleteAccount: handleDeleteAccount
+        deleteAccount: handleDeleteAccount,
+        previewUsage
     } = useMypagePage()
     const [showOpenModal, setShowOpenModal] = useState(false)
     const [selected, setSelected] =
@@ -76,7 +75,7 @@ export const MypagePage = () => {
 
     useEffect(() => {}, [myProfile])
 
-    if (!myProfile) {
+    if (!myProfile || previewUsage === undefined) {
         return (
             <div className={`flex w-full flex-row items-center justify-center`}>
                 로딩 중...
@@ -98,7 +97,7 @@ export const MypagePage = () => {
                         : 'flex-col gap-[16px]'
                 )}
             >
-                <UrUserProfileSection />
+                <UrUserProfileSection coupon={previewUsage.isUsed} />
                 <UrLessonProgressSection
                     levelEmojiImageSrc={IntroLearnerEmoji}
                     emojiLabelText={'입문자'}
