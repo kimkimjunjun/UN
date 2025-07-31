@@ -13,7 +13,7 @@ export const UrHeader = ({ onClickAlarm, onClickProfile }: UrHeaderProps) => {
     const isDark = false
     return (
         <div
-            className={`bg-ur-white text-ur-black dark:bg-ur-black dark:text-ur-white flex w-full flex-row justify-between p-[24px]`}
+            className={`bg-ur-white text-ur-black dark:bg-ur-black dark:text-ur-white sticky top-0 flex w-full flex-row justify-between p-[24px]`}
         >
             <div className={`flex flex-row gap-[12px]`}>
                 <img className={'h-[30px] w-[60px]'} src={Logo} alt={'logo'} />

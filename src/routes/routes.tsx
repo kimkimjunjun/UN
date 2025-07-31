@@ -29,6 +29,7 @@ import { LecturerCenterTalkInformationDetailPage } from '@/pages/LecturerCenter/
 import { LecturerCenterTalkInformationPage } from '@/pages/LecturerCenter/LecturerCenterTalkInformationPage.tsx'
 import { LecturerCenterChoosePage } from '@/pages/LecturerCenter/LecturerCenterChoosePage.tsx'
 import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
+import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
 
 const AppRoutes = () => {
     return (
@@ -85,9 +86,9 @@ const AppRoutes = () => {
             <Route
                 path="/admin"
                 element={
-                    <Layout>
+                    <AdminLayout>
                         <ProtectedRoute element={<AdminPage />} />
-                    </Layout>
+                    </AdminLayout>
                 }
             />
             <Route
