@@ -6,9 +6,14 @@ import UrIcon from '@/components/unretired/UrIcon.tsx'
 type UrHeaderProps = {
     onClickAlarm: () => void
     onClickProfile: () => void
+    title?: string
 }
 
-export const UrHeader = ({ onClickAlarm, onClickProfile }: UrHeaderProps) => {
+export const UrHeader = ({
+    onClickAlarm,
+    onClickProfile,
+    title = '강사센터'
+}: UrHeaderProps) => {
     // const isDark = useDarkModeMedia()
     const isDark = false
     return (
@@ -17,7 +22,7 @@ export const UrHeader = ({ onClickAlarm, onClickProfile }: UrHeaderProps) => {
         >
             <div className={`flex flex-row gap-[12px]`}>
                 <img className={'h-[30px] w-[60px]'} src={Logo} alt={'logo'} />
-                <UrText variant={'title-s'} text={'강사센터'} />
+                <UrText variant={'title-s'} text={title} />
             </div>
             <div className={`flex flex-row gap-[16px]`}>
                 <UrIcon

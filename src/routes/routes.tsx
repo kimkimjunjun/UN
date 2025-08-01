@@ -30,6 +30,8 @@ import { LecturerCenterTalkInformationPage } from '@/pages/LecturerCenter/Lectur
 import { LecturerCenterChoosePage } from '@/pages/LecturerCenter/LecturerCenterChoosePage.tsx'
 import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
 import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
+import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
+import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
 
 const AppRoutes = () => {
     return (
@@ -83,14 +85,32 @@ const AppRoutes = () => {
                     </Layout>
                 }
             />
+            {/* TODO: membership 페이지로 이동, 비로그인 시 라우팅 */}
             <Route
                 path="/admin"
                 element={
                     <AdminLayout>
-                        <ProtectedRoute element={<AdminPage />} />
+                        <AdminLoginPage />
                     </AdminLayout>
                 }
             />
+            <Route
+                path="/admin/login"
+                element={
+                    <AdminLayout>
+                        <AdminLoginPage />
+                    </AdminLayout>
+                }
+            />
+            <Route
+                path="/admin/members"
+                element={
+                    <AdminLayout>
+                        <AdminMemberInformationPage />
+                    </AdminLayout>
+                }
+            />
+
             <Route
                 path="/admin/speech-volunteer"
                 element={
