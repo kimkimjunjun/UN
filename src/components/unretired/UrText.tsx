@@ -13,10 +13,11 @@ export const UrText = ({
     variant = 'body-m'
 }: UrTextProps) => {
     const styleClass = `ur-text-${variant}`
-    const processedText = text.split('\n').map((line, index, array) => (
+    const safeText = text || ''; // 이 부분이 핵심입니다!
+
+    const processedText = safeText.split('\n').map((line, index, array) => (
         <React.Fragment key={index}>
             {line}
-            {/* 마지막 줄이 아니면 <br /> 태그를 추가하여 줄 바꿈을 만듭니다. */}
             {index < array.length - 1 && <br />}
         </React.Fragment>
     ));
