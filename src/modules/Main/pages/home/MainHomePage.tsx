@@ -24,20 +24,24 @@ import { useWindowDimensions } from '@/hooks/useWindowDimensions'
 import UrModal2 from '@/components/unretired/UrModal2'
 
 
+// --- 클라이언트 환경에 안전한 쿠키 유틸리티 함수 수정 ---
 /**
  * 특정 이름을 가진 쿠키의 값을 가져옵니다.
  * @param {string} name 가져올 쿠키의 이름
  * @returns {string | null} 쿠키 값 또는 없으면 null
  */
-const getCookie = (name: string) => {
-    const nameEQ = name + "=";
-    const ca = document.cookie.split(';');
-    for (let i = 0; i < ca.length; i++) {
-        let c = ca[i];
-        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+const getCookie = (name: string): string | null => {
+    // document가 정의된 브라우저 환경에서만 쿠키에 접근합니다.
+    if (typeof document !== 'undefined') {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
     }
-    return null;
+    return null; // document가 없거나 쿠키를 찾지 못하면 null 반환
 };
 
 /**
@@ -46,11 +50,13 @@ const getCookie = (name: string) => {
  * @param {string} value 쿠키에 저장할 값
  */
 const setCookieUntilMidnight = (name: string, value: string) => {
-    const now = new Date();
-    // 현재 날짜의 다음 날 자정 (00:00:00)을 만료 시간으로 설정합니다.
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-    const expires = "expires=" + midnight.toUTCString();
-    document.cookie = `${name}=${value};${expires};path=/`;
+    // document가 정의된 브라우저 환경에서만 쿠키를 설정합니다.
+    if (typeof document !== 'undefined') {
+        const now = new Date();
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+        const expires = "expires=" + midnight.toUTCString();
+        document.cookie = `${name}=${value};${expires};path=/`;
+    }
 };
 
 export const MainHomePage = () => {
