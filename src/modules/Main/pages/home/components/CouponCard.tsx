@@ -4,7 +4,7 @@ import { ReactNode } from 'react'
 type CouponCardProps = {
     step: number
     title: string | ReactNode
-    imageSrc: string
+    imageSrc?: string
     alt?: string
 }
 
