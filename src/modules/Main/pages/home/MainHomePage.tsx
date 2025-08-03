@@ -26,7 +26,7 @@ export const MainHomePage = () => {
         coursesWithBadges,
         previewUsage
     } = useMainHomePage()
-    const [showWelcomeModal, setShowWelcomeModal] = useState(true)
+    const [showWelcomeModal, setShowWelcomeModal] = useState(false)
     const breakpoint = useBreakpoint()
 
     const setFirstSignUp = useAuthStore((state) => state.setFirstSignUp)
