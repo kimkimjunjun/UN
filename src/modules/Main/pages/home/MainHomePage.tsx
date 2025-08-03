@@ -2,14 +2,21 @@ import { useMainHomePage } from '@/modules/Main/pages/home/hooks/useMainHomePage
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { UrCoursesSection } from '@/modules/Main/pages/home/sections/UrCoursesSection.tsx'
 import { UrMessageBanner } from '@/modules/Main/components/UrMessageBanner.tsx'
+import { useAuthStore } from '@/store/authStore.ts'
+// assets
 import Banner1Image from '@/assets/images/main/banner_1.svg'
 import Banner2Image from '@/assets/images/main/banner_2.svg'
+import CouponStep1Image from '@/assets/images/main/coupon_card_step1.png'
+import CouponStep2Image from '@/assets/images/main/coupon_card_step2.png'
+// components
 import { UrCourseCategoriesFilterBar } from '@/modules/Main/components/UrCourseCategoriesFilterBar.tsx'
 import UrPopupModal from '@/components/unretired/UrPopupModal.tsx'
-import { useAuthStore } from '@/store/authStore.ts'
 import { UrText } from '@/components/unretired/UrText'
 // import { useLocation } from 'react-router-dom'
+import UrModal from '@/components/unretired/UrModal'
+import { CouponCard } from './components/CouponCard'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
+import UrIcon from '@/components/unretired/UrIcon'
 
 export const MainHomePage = () => {
     const {
@@ -19,7 +26,7 @@ export const MainHomePage = () => {
         coursesWithBadges,
         previewUsage
     } = useMainHomePage()
-    const [showWelcomeModal, setShowWelcomeModal] = useState(false)
+    const [showWelcomeModal, setShowWelcomeModal] = useState(true)
     const breakpoint = useBreakpoint()
 
     const setFirstSignUp = useAuthStore((state) => state.setFirstSignUp)
@@ -72,7 +79,7 @@ export const MainHomePage = () => {
 
     return (
         <div className="h-full w-full">
-            <UrPopupModal
+            {/* <UrPopupModal
                 open={showWelcomeModal}
                 onOpenChange={setShowWelcomeModal}
                 title="첫 가입을 축하합니다!"
@@ -88,7 +95,64 @@ export const MainHomePage = () => {
                         className="text-ur-gray-scale-900 text-center whitespace-pre-wrap"
                     />
                 </div>
-            </UrPopupModal>
+            </UrPopupModal> */}
+            <UrModal
+                open={showWelcomeModal}
+                onOpenChange={setShowWelcomeModal}
+                title="📣 “1회 무료 수강권”을 쿠폰함에 쏙 넣어드렸어요!"
+                headerSpacing="0"
+            >
+                <div className="flex h-auto w-full flex-col items-center justify-center">
+                    <div className="flex w-full flex-row gap-[24px]">
+                        <CouponCard
+                            step={1}
+                            title={
+                                <UrText
+                                    text="보고 싶은 콘텐츠 선택"
+                                    variant="title-xs"
+                                />
+                            }
+                            imageSrc={CouponStep1Image}
+                        />
+                        <CouponCard
+                            step={2}
+                            title={
+                                <span className="flex items-center gap-1">
+                                    <UrText
+                                        text="강의 커리큘럼에서"
+                                        variant="title-xs"
+                                    />
+                                    <UrIcon name="play_round_icon" />
+                                    <UrText
+                                        text="아이콘
+                                    클릭!"
+                                        variant="title-xs"
+                                    />
+                                </span>
+                            }
+                            imageSrc={CouponStep2Image}
+                        />
+                    </div>
+                    <div className="mt-[30px]">
+                        <UrText text="▼" variant="title-m" />
+                        <UrText
+                            text=" 강의 1회 무료 수강권 "
+                            variant="title-m"
+                            className="text-ur-orange-scale-500"
+                        />
+                        <UrText
+                            text="사용하고 원하는 강의 바로 보기 ▼"
+                            variant="title-m"
+                        />
+                    </div>
+                    <div className="w-full">
+                        <UrCoursesSection
+                            itemSize={'sm'}
+                            courses={popularCourses || []}
+                        />
+                    </div>
+                </div>
+            </UrModal>
             <div
                 className={`mobile:pt-[24px] tablet:pt-[40px] m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pb-[80px]`}
             >
