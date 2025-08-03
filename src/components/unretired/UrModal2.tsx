@@ -38,7 +38,7 @@ const UrModal2: React.FC<UrModalProps> = ({
 
                 <Dialog.Content
                     className={twMerge(
-                        'bg-ur-gray-scale-100 dark:bg-ur-gray-scale-850 fixed top-1/2 left-1/2 z-[9999] flex max-h-[90vh] w-full max-w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] focus:outline-none',
+                        'bg-ur-gray-scale-100 fixed top-1/2 left-1/2 z-[9999] flex max-h-[90vh] w-full max-w-[790px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[10px] focus:outline-none',
                         contentClassName
                     )}
                 >
@@ -50,8 +50,8 @@ const UrModal2: React.FC<UrModalProps> = ({
                         )}
                     >
                         <Dialog.Close asChild>
-                            <button className="rounded-[24px] hover:bg-gray-100 focus:outline-none dark:hover:bg-gray-700">
-                                <X className="h-[24px] w-[24px] text-black dark:text-white" />
+                            <button className="rounded-[24px] hover:bg-gray-100 focus:outline-none ">
+                                <X className="h-[24px] w-[24px] text-black " />
                             </button>
                         </Dialog.Close>
                     </div>
@@ -65,7 +65,7 @@ const UrModal2: React.FC<UrModalProps> = ({
                                 </Dialog.Title>
                             )}
                             {description && (
-                                <Dialog.Description className="text-ur-gray-scale-900 dark:text-ur-gray-scale-100">
+                                <Dialog.Description className="text-ur-gray-scale-900 ">
                                     {description}
                                 </Dialog.Description>
                             )}
