@@ -14,6 +14,7 @@ import { UrText } from '@/components/unretired/UrText'
 import { UrButton } from '@/components/unretired/UrButton'
 import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
+import { useMainHomePage } from '../home/hooks/useMainHomePage'
 // 구독버튼 관련
 // import { MdAdd } from 'react-icons/md'
 // import { UrCard } from '@/components/unretired/UrCard'
@@ -32,6 +33,7 @@ export const LecturePage = () => {
         fetchUnitVideo,
         isCourseError
     } = useLecturePage()
+    const { previewUsage } = useMainHomePage()
     const { courseId } = useParams()
     const navigate = useNavigate()
     const [activeTab, setActiveTab] = useState('intro')
@@ -68,7 +70,14 @@ export const LecturePage = () => {
 
     const handleUnitClick = async (episodeId: number, unitId: number) => {
         const isAvailable = await checkPreviewAvailable()
-        if (!isAvailable) return
+        if (!isAvailable) {
+            if (previewUsage?.unitId === unitId) {
+                const video = await fetchUnitVideo(unitId)
+                setPreviewVideoData(video)
+                setSelectedCard(`episode:${episodeId}/unit:${unitId}`)
+                return
+            } else return
+        }
 
         setPendingUnit({ episodeId, unitId })
         setCouponModalOpen(true)
