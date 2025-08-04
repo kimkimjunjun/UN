@@ -21,42 +21,7 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrButton } from '@/components/unretired/UrButton'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '../../config/main.config'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions'
-
-
-// --- 클라이언트 환경에 안전한 쿠키 유틸리티 함수 수정 ---
-/**
- * 특정 이름을 가진 쿠키의 값을 가져옵니다.
- * @param {string} name 가져올 쿠키의 이름
- * @returns {string | null} 쿠키 값 또는 없으면 null
- */
-const getCookie = (name: string): string | null => {
-    // document가 정의된 브라우저 환경에서만 쿠키에 접근합니다.
-    if (typeof document !== 'undefined') {
-        const nameEQ = name + "=";
-        const ca = document.cookie.split(';');
-        for (let i = 0; i < ca.length; i++) {
-            let c = ca[i];
-            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-        }
-    }
-    return null; // document가 없거나 쿠키를 찾지 못하면 null 반환
-};
-
-/**
- * 특정 이름의 쿠키를 자정까지 유효하게 설정합니다.
- * @param {string} name 설정할 쿠키의 이름
- * @param {string} value 쿠키에 저장할 값
- */
-const setCookieUntilMidnight = (name: string, value: string) => {
-    // document가 정의된 브라우저 환경에서만 쿠키를 설정합니다.
-    if (typeof document !== 'undefined') {
-        const now = new Date();
-        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-        const expires = "expires=" + midnight.toUTCString();
-        document.cookie = `${name}=${value};${expires};path=/`;
-    }
-};
+import { getCookie, setCookieUntilMidnight } from '@/hooks/useDontShowToday'
 
 export const MainHomePage = () => {
     const {
@@ -80,27 +45,23 @@ export const MainHomePage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        // 1. 로그인 상태 확인
         if (!isLoggedIn) {
             setIsCouponModalVisible(false); // 비로그인 상태면 모달 숨김
             return;
         }
 
-        // 2. "오늘 그만 보기" 쿠키 확인
         const hasHiddenToday = getCookie('hideWelcomeModalToday');
         if (hasHiddenToday) {
             setIsCouponModalVisible(false); // 쿠키가 있으면 모달 숨김
             return;
         }
-        // 3. 첫 가입 및 미리보기 사용 여부 확인
-        // previewUsage?.isUsed의 타입 안정성을 위해 조건부 렌더링 또는 초기값 설정 필요
         const shouldShowOnFirstSignUp = isFirstSignUp && (previewUsage?.isUsed === false);
 
         if (shouldShowOnFirstSignUp) {
             setIsCouponModalVisible(true); // 모든 조건 만족 시 모달 표시
             setFirstSignUp(false); // 첫 가입 모달이 한 번 표시되면 플래그 초기화
         } else {
-            setIsCouponModalVisible(true); // 다른 경우에는 모달 숨김
+            setIsCouponModalVisible(true); // 다른 경우에는 모달 처리리
         }
 
     }, [isLoggedIn, isFirstSignUp, previewUsage, setFirstSignUp]);
@@ -111,17 +72,15 @@ export const MainHomePage = () => {
             return;
         }
 
-        // 2.2. "오늘 그만 보기" 쿠키 확인: 쿠키가 있으면 등록 모달은 표시하지 않습니다.
         const registerHiddenToday = getCookie('hideRegisterModalToday');
         if (registerHiddenToday) {
             setIsCouponModalVisible(false);
             return;
         }
 
-        // 2.3. 위의 모든 조건에 해당하지 않으면 (즉, 비로그인 상태이고 쿠키도 없다면) 등록 모달을 표시합니다.
         setIsRegisterModalVisible(true);
 
-    }, [isLoggedIn]); // 로그인 상태가 변경될 때마다 이 useEffect가 실행되도록 합니다.
+    }, [isLoggedIn]);
 
     // 모달을 닫는 공통 핸들러 (X 버튼 클릭, 배경 클릭 등)
     const handleCloseCouponModal = () => {
@@ -130,25 +89,25 @@ export const MainHomePage = () => {
 
     // "1회 무료 수강권 쓰러 가기" 버튼 클릭 시
     const handleGoToCouponUsage = () => {
-        handleCloseCouponModal(); // 모달 닫기
+        handleCloseCouponModal();
     };
 
     const handleGotoLogin = () => {
-        setIsRegisterModalVisible(false); // 모달 닫기
-        navigate('/main/login'); // '/login' 페이지로 이동
+        setIsRegisterModalVisible(false);
+        navigate('/main/login');
     };
 
 
-    // "오늘 그만 보기" 클릭 시
+    // 쿠폰 모달창 "오늘 그만 보기" 클릭 시
     const handleHideModalForToday = () => {
         setCookieUntilMidnight('hideWelcomeModalToday', 'true'); // 오늘 자정까지 숨김 쿠키 설정
-        setIsCouponModalVisible(false); // 모달 즉시 닫기
+        setIsCouponModalVisible(false);
     };
 
-    // "오늘 그만 보기" 클릭 시
+    // 회원가입 모달창 "오늘 그만 보기" 클릭 시
     const handleHideRegisterModalForToday = () => {
         setCookieUntilMidnight('hideRegisterModalToday', 'true'); // 오늘 자정까지 숨김 쿠키 설정
-        setIsRegisterModalVisible(false); // 모달 즉시 닫기
+        setIsRegisterModalVisible(false);
     };
 
     //TODO: Temp dev because recommended and popular are empty from server
@@ -322,7 +281,7 @@ export const MainHomePage = () => {
                 onOpenChange={setIsRegisterModalVisible}
                 title={"지금 회원가입하면\n1회 무료 수강 쿠폰 발급! 🎁"}
                 headerSpacing="0"
-                contentClassName={`${isMobile ? "w-[370px] h-[270px]" : "w-[417px] h-[292px]"} flex flex-col text-center`}
+                contentClassName={`${isMobile ? "w-[350px] h-[270px]" : "w-[417px] h-[292px]"} flex flex-col text-center`}
             >
                 <div className="flex h-auto w-full flex-col items-center justify-center">
 
