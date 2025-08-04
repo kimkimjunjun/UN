@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { UrText } from './UrText'
 import { twMerge } from 'tailwind-merge'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 export interface UrModalProps {
     /** Whether the modal is open */
@@ -31,6 +32,7 @@ const UrModal: React.FC<UrModalProps> = ({
     headerSpacing,
     contentClassName
 }) => {
+    const breakpoint = useBreakpoint()
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
@@ -61,7 +63,11 @@ const UrModal: React.FC<UrModalProps> = ({
                         <div className="px-[40px]">
                             {title && (
                                 <Dialog.Title>
-                                    <UrText text={title} variant="title-l" />
+                                    <UrText text={title} variant={
+                                        breakpoint === 'mobile'
+                                            ? 'title-s' : breakpoint === 'tablet' ? "title-s"
+                                                : 'title-l'
+                                    } />
                                 </Dialog.Title>
                             )}
                             {description && (

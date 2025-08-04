@@ -21,7 +21,6 @@ import UrIcon from '@/components/unretired/UrIcon'
 import { UrButton } from '@/components/unretired/UrButton'
 import { MAIN_TABLET_LAYOUT_BREAKPOINT } from '../../config/main.config'
 import { useWindowDimensions } from '@/hooks/useWindowDimensions'
-import UrModal2 from '@/components/unretired/UrModal2'
 
 
 // --- 클라이언트 환경에 안전한 쿠키 유틸리티 함수 수정 ---
@@ -204,36 +203,67 @@ export const MainHomePage = () => {
                     />
                 </div>
             </UrPopupModal> */}
-            {isMobile ? (
-                <UrModal2
-                    open={isCouponModalVisible}
-                    onOpenChange={handleCloseCouponModal}
-                    title={isMobile ? "1회 무료 수강권 발급 완료 🎁" : "“1회 무료 수강권”을 쿠폰함에 쏙 넣어드렸어요! 🎁"}
-                    headerSpacing="0"
-                    contentClassName={`w-[380px] h-[380px] flex flex-col`}
-                >
-                    <div className="flex h-auto w-full flex-col items-center justify-center">
-                        <div className="flex w-full flex-row gap-[24px] border border-[#EEEEEE] rounded-[10px] ">
-                            {isMobile ? (
-                                <div className='w-full'>
-                                    <div className='w-full flex flex-col border-b border-[#EEEEEE] p-[10px]'>
+
+            <UrModal
+                open={isCouponModalVisible}
+                onOpenChange={handleCloseCouponModal}
+                title={isMobile ? "1회 무료 수강권 발급 완료 🎁" : "“1회 무료 수강권”을 쿠폰함에 쏙 넣어드렸어요! 🎁"}
+                headerSpacing="0"
+                contentClassName={`${isMobile ? "w-[380px] h-[400px]" : "w-[790px] max-h-[90vh]"} flex flex-col`}
+            >
+                <div className="flex h-auto w-full flex-col items-center justify-center">
+                    {isMobile ? (
+                        <div className="flex w-full flex-row border border-[#EEEEEE] rounded-[10px] ">
+                            <div className='w-full'>
+                                <div className='w-full flex flex-col border-b border-[#EEEEEE] p-[10px]'>
+                                    <UrText
+                                        className='text-ur-primary'
+                                        text="Step 1"
+                                        variant="title-xs"
+                                    />
+                                    <UrText
+                                        text="보고 싶은 콘텐츠 선택"
+                                        variant="title-xs"
+                                    />
+                                </div>
+                                <div className='flex flex-col p-[10px]'>
+                                    <UrText
+                                        className='text-ur-primary'
+                                        text="Step 2"
+                                        variant="title-xs"
+                                    />
+                                    <div className='flex'>
                                         <UrText
-                                            className='text-ur-primary'
-                                            text="Step 1"
+                                            text="보고 싶은 강의"
                                             variant="title-xs"
                                         />
+                                        <UrIcon name="play_round_icon" />
+                                        <UrText
+                                            text="아이콘 클릭!"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="flex w-full flex-row gap-[24px] rounded-[10px] ">
+
+                            <div className="flex w-full flex-row gap-[24px]">
+                                <CouponCard
+                                    step={1}
+                                    title={
                                         <UrText
                                             text="보고 싶은 콘텐츠 선택"
                                             variant="title-xs"
                                         />
-                                    </div>
-                                    <div className='flex flex-col p-[10px]'>
-                                        <UrText
-                                            className='text-ur-primary'
-                                            text="Step 2"
-                                            variant="title-xs"
-                                        />
-                                        <div className='flex'>
+                                    }
+                                    imageSrc={CouponStep1Image}
+                                />
+                                <CouponCard
+                                    step={2}
+                                    title={
+                                        <span className="flex items-center gap-1">
                                             <UrText
                                                 text="보고 싶은 강의"
                                                 variant="title-xs"
@@ -243,59 +273,30 @@ export const MainHomePage = () => {
                                                 text="아이콘 클릭!"
                                                 variant="title-xs"
                                             />
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="flex w-full flex-row gap-[24px]">
-                                    <CouponCard
-                                        step={1}
-                                        title={
-                                            <UrText
-                                                text="보고 싶은 콘텐츠 선택"
-                                                variant="title-xs"
-                                            />
-                                        }
-                                        imageSrc={CouponStep1Image}
-                                    />
-                                    <CouponCard
-                                        step={2}
-                                        title={
-                                            <span className="flex items-center gap-1">
-                                                <UrText
-                                                    text="보고 싶은 강의"
-                                                    variant="title-xs"
-                                                />
-                                                <UrIcon name="play_round_icon" />
-                                                <UrText
-                                                    text="아이콘 클릭!"
-                                                    variant="title-xs"
-                                                />
-                                            </span>
-                                        }
-                                        imageSrc={CouponStep2Image}
-                                    />
-                                </div>
-                            )}
-
-                        </div>
-                        <div className='w-full flex flex-col items-center mt-[30px]'>
-                            <UrButton text="1회 무료 수강권 쓰러 가기"
-                                variant="solid-primary"
-                                onClick={handleGoToCouponUsage}
-                                className={`bg-ur-primary active:bg-ur-primary/90 ${isMobile ? "w-full" : "w-1/2"} px-[24px] py-[16px]`}
-                            />
-                            <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideModalForToday}>
-
-                                <UrText
-                                    className='border-b border-black'
-                                    text="오늘 그만 보기"
-                                    variant="title-xs"
-
+                                        </span>
+                                    }
+                                    imageSrc={CouponStep2Image}
                                 />
-                            </label>
+                            </div>
                         </div>
-                        {/* <div className="mt-[30px]">
+                    )}
+                    <div className='w-full flex flex-col items-center mt-[30px]'>
+                        <UrButton text="1회 무료 수강권 쓰러 가기"
+                            variant="solid-primary"
+                            onClick={handleGoToCouponUsage}
+                            className={`bg-ur-primary active:bg-ur-primary/90 ${isMobile ? "w-full" : "w-1/2"} px-[24px] py-[16px]`}
+                        />
+                        <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideModalForToday}>
+
+                            <UrText
+                                className='border-b border-black'
+                                text="오늘 그만 보기"
+                                variant="title-xs"
+
+                            />
+                        </label>
+                    </div>
+                    {/* <div className="mt-[30px]">
                         <UrText text="▼" variant="title-m" />
                         <UrText
                             text=" 강의 1회 무료 수강권 "
@@ -313,100 +314,35 @@ export const MainHomePage = () => {
                             courses={popularCourses || []}
                         />
                     </div> */}
-                    </div>
-                </UrModal2>
-            ) : (
-                <UrModal
-                    open={isCouponModalVisible}
-                    onOpenChange={handleCloseCouponModal}
-                    title={"“1회 무료 수강권”을 쿠폰함에 쏙 넣어드렸어요! 🎁"}
-                    headerSpacing="0"
-                    contentClassName={`w-[790px] max-h-[90vh] flex flex-col`}
-                >
-                    <div className="flex h-auto w-full flex-col items-center justify-center">
-                        <div className="flex w-full flex-row gap-[24px] border border-[#EEEEEE] rounded-[10px] ">
-                            {isMobile ? (
-                                <div className='w-full'>
-                                    <div className='w-full flex flex-col border-b border-[#EEEEEE] p-[10px]'>
-                                        <UrText
-                                            className='text-ur-primary'
-                                            text="Step 1"
-                                            variant="title-xs"
-                                        />
-                                        <UrText
-                                            text="보고 싶은 콘텐츠 선택"
-                                            variant="title-xs"
-                                        />
-                                    </div>
-                                    <div className='flex flex-col p-[10px]'>
-                                        <UrText
-                                            className='text-ur-primary'
-                                            text="Step 2"
-                                            variant="title-xs"
-                                        />
-                                        <div className='flex'>
-                                            <UrText
-                                                text="보고 싶은 강의"
-                                                variant="title-xs"
-                                            />
-                                            <UrIcon name="play_round_icon" />
-                                            <UrText
-                                                text="아이콘 클릭!"
-                                                variant="title-xs"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="flex w-full flex-row gap-[24px]">
-                                    <CouponCard
-                                        step={1}
-                                        title={
-                                            <UrText
-                                                text="보고 싶은 콘텐츠 선택"
-                                                variant="title-xs"
-                                            />
-                                        }
-                                        imageSrc={CouponStep1Image}
-                                    />
-                                    <CouponCard
-                                        step={2}
-                                        title={
-                                            <span className="flex items-center gap-1">
-                                                <UrText
-                                                    text="보고 싶은 강의"
-                                                    variant="title-xs"
-                                                />
-                                                <UrIcon name="play_round_icon" />
-                                                <UrText
-                                                    text="아이콘 클릭!"
-                                                    variant="title-xs"
-                                                />
-                                            </span>
-                                        }
-                                        imageSrc={CouponStep2Image}
-                                    />
-                                </div>
-                            )}
+                </div>
+            </UrModal>
 
-                        </div>
-                        <div className='w-full flex flex-col items-center mt-[30px]'>
-                            <UrButton text="1회 무료 수강권 쓰러 가기"
-                                variant="solid-primary"
-                                onClick={handleGoToCouponUsage}
-                                className={`bg-ur-primary active:bg-ur-primary/90 w-full px-[24px] py-[16px]`}
+            <UrModal
+                open={isRegisterModalVisible}
+                onOpenChange={setIsRegisterModalVisible}
+                title={"지금 회원가입하면\n1회 무료 수강 쿠폰 발급! 🎁"}
+                headerSpacing="0"
+                contentClassName={`${isMobile ? "w-[370px] h-[270px]" : "w-[417px] h-[292px]"} flex flex-col text-center`}
+            >
+                <div className="flex h-auto w-full flex-col items-center justify-center">
+
+                    <div className='w-full flex flex-col items-center mt-[5px]'>
+                        <UrButton text="회원가입 하고 쿠폰 받기!"
+                            variant="solid-primary"
+                            onClick={handleGotoLogin}
+                            className={`bg-ur-secondary active:bg-ur-secondary/90 w-3/4 px-[24px] py-[16px]`}
+                        />
+                        <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideRegisterModalForToday}>
+
+                            <UrText
+                                className='border-b border-black'
+                                text="오늘 그만 보기"
+                                variant="title-xs"
+
                             />
-                            <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideModalForToday}>
-
-                                <UrText
-                                    className='border-b border-black'
-                                    text="오늘 그만 보기"
-                                    variant="title-xs"
-
-                                />
-                            </label>
-                        </div>
-                        {/* <div className="mt-[30px]">
+                        </label>
+                    </div>
+                    {/* <div className="mt-[30px]">
                         <UrText text="▼" variant="title-m" />
                         <UrText
                             text=" 강의 1회 무료 수강권 "
@@ -424,102 +360,9 @@ export const MainHomePage = () => {
                             courses={popularCourses || []}
                         />
                     </div> */}
-                    </div>
-                </UrModal>
-            )}
-            {isMobile ? (
-                <UrModal2
-                    open={isRegisterModalVisible}
-                    onOpenChange={setIsRegisterModalVisible}
-                    title={"지금 회원가입하면\n1회 무료 수강 쿠폰 발급! 🎁"}
-                    headerSpacing="0"
-                    contentClassName={`w-[370px] h-[242px] flex flex-col text-center`}
-                >
-                    <div className="flex h-auto w-full flex-col items-center justify-center">
+                </div>
+            </UrModal>
 
-                        <div className='w-full flex flex-col items-center mt-[5px]'>
-                            <UrButton text="회원가입 하고 쿠폰 받기!"
-                                variant="solid-primary"
-                                onClick={handleGotoLogin}
-                                className={`bg-ur-secondary active:bg-ur-secondary/90 w-3/4 px-[24px] py-[16px]`}
-                            />
-                            <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideRegisterModalForToday}>
-
-                                <UrText
-                                    className='border-b border-black'
-                                    text="오늘 그만 보기"
-                                    variant="title-xs"
-
-                                />
-                            </label>
-                        </div>
-                        {/* <div className="mt-[30px]">
-                        <UrText text="▼" variant="title-m" />
-                        <UrText
-                            text=" 강의 1회 무료 수강권 "
-                            variant="title-m"
-                            className="text-ur-orange-scale-500"
-                        />
-                        <UrText
-                            text="사용하고 원하는 강의 바로 보기 ▼"
-                            variant="title-m"
-                        />
-                    </div>
-                    <div className="w-full">
-                        <UrCoursesSection
-                            itemSize={'sm'}
-                            courses={popularCourses || []}
-                        />
-                    </div> */}
-                    </div>
-                </UrModal2>
-            ) : (
-                <UrModal
-                    open={isRegisterModalVisible}
-                    onOpenChange={setIsRegisterModalVisible}
-                    title={"지금 회원가입하면\n1회 무료 수강 쿠폰 발급! 🎁"}
-                    headerSpacing="0"
-                    contentClassName={`w-[417px] h-[292px] flex flex-col text-center`}
-                >
-                    <div className="flex h-auto w-full flex-col items-center justify-center">
-
-                        <div className='w-full flex flex-col items-center mt-[5px]'>
-                            <UrButton text="회원가입 하고 쿠폰 받기!"
-                                variant="solid-primary"
-                                onClick={handleGotoLogin}
-                                className={`bg-ur-secondary active:bg-ur-secondary/90 w-3/4 px-[24px] py-[16px]`}
-                            />
-                            <label className="flex items-center mt-4 cursor-pointer ml-auto" onClick={handleHideRegisterModalForToday}>
-
-                                <UrText
-                                    className='border-b border-black'
-                                    text="오늘 그만 보기"
-                                    variant="title-xs"
-
-                                />
-                            </label>
-                        </div>
-                        {/* <div className="mt-[30px]">
-                        <UrText text="▼" variant="title-m" />
-                        <UrText
-                            text=" 강의 1회 무료 수강권 "
-                            variant="title-m"
-                            className="text-ur-orange-scale-500"
-                        />
-                        <UrText
-                            text="사용하고 원하는 강의 바로 보기 ▼"
-                            variant="title-m"
-                        />
-                    </div>
-                    <div className="w-full">
-                        <UrCoursesSection
-                            itemSize={'sm'}
-                            courses={popularCourses || []}
-                        />
-                    </div> */}
-                    </div>
-                </UrModal>
-            )}
 
             <div
                 className={`mobile:pt-[24px] tablet:pt-[40px] m-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[80px] overflow-hidden px-[16px] pb-[80px]`}
