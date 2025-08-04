@@ -79,7 +79,7 @@ const UrModal: React.FC<UrModalProps> = ({
                     )}
 
                     {/* 콘텐츠 */}
-                    <div className="flex-1 overflow-auto px-[40px] py-[24px]">
+                    <div className="flex-1 overflow-auto px-[40px] py-[14px]">
                         {children}
                     </div>
 

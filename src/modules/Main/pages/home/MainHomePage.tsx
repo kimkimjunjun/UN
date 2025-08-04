@@ -279,12 +279,30 @@ export const MainHomePage = () => {
             <UrModal
                 open={isRegisterModalVisible}
                 onOpenChange={setIsRegisterModalVisible}
-                title={"지금 회원가입하면\n1회 무료 수강 쿠폰 발급! 🎁"}
                 headerSpacing="0"
                 contentClassName={`${isMobile ? "w-[350px] h-[270px]" : "w-[417px] h-[292px]"} flex flex-col text-center`}
             >
                 <div className="flex h-auto w-full flex-col items-center justify-center">
+                    <div>
+                        <UrText
+                            className='text-black'
+                            text={`지금 회원가입하면 \n1회`}
+                            variant={breakpoint === 'mobile' || breakpoint === 'tablet' ? "title-s" : "title-l"}
 
+                        />
+                        <UrText
+                            className='text-ur-primary'
+                            text=" 무료 수강 쿠폰"
+                            variant={breakpoint === 'mobile' || breakpoint === 'tablet' ? "title-s" : "title-l"}
+
+                        />
+                        <UrText
+                            className='text-black'
+                            text=" 발급! 🎁"
+                            variant={breakpoint === 'mobile' || breakpoint === 'tablet' ? "title-xs" : "title-l"}
+
+                        />
+                    </div>
                     <div className='w-full flex flex-col items-center mt-[5px]'>
                         <UrButton text="회원가입 하고 쿠폰 받기!"
                             variant="solid-primary"
