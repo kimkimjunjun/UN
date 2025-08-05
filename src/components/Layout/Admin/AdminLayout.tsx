@@ -24,7 +24,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
                 // }}
             />
             <div className={`flex w-full flex-1 flex-row`}>
-                <div className={`text-ur-black flex h-full flex-1 bg-white`}>
+                <div className={`text-ur-black flex h-full w-full bg-white`}>
                     {children}
                 </div>
             </div>
