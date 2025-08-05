@@ -7,7 +7,7 @@ import Mypage from '@/pages/Mypage'
 import SelectPlanning from '@/pages/Lecture/SelectPlanning'
 import SpeechInfo from '@/components/Lecture/Speech/SpeechInfo'
 import LectureInfo from '@/components/Lecture/Lect/LectureInfo'
-import AdminPage from '@/pages/Admin/AdminPage'
+// import AdminPage from '@/pages/Admin/AdminPage'
 import SpeechVolunteer from '@/pages/Admin/SpeechVolunteer'
 import LectureVolunteer from '@/pages/Admin/LectureVolunteer'
 import NoticeNewPage from '@/pages/Admin/NoticeNewPage'
@@ -32,6 +32,7 @@ import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
 import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
 import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
 import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
+import AdminApplicantInformationPage from '@/modules/Admin/pages/applicant-information/AdminApplicantInformationPage'
 
 const AppRoutes = () => {
     return (
@@ -107,6 +108,14 @@ const AppRoutes = () => {
                 element={
                     <AdminLayout>
                         <AdminMemberInformationPage />
+                    </AdminLayout>
+                }
+            />
+            <Route
+                path="/admin/applicants-information"
+                element={
+                    <AdminLayout>
+                        <AdminApplicantInformationPage />
                     </AdminLayout>
                 }
             />
