@@ -46,6 +46,7 @@ export type UrIconName = UrSvgIconName | UrReactIconName
 interface UrIconProps {
     name: UrIconName // 아이콘 이름 (예: "search", "FaUser")
     size?: number | string // 크기 조절 가능 (기본값 24px)
+    forceReact?: boolean // true여야 색상 변경 가능(피그마에 지정 색상이 포함되어 있음)
     color?: string // 색상 변경 가능 (기본값 "currentColor")
     className?: string // 추가 클래스 적용 가능
     onClick?: () => void
@@ -56,6 +57,7 @@ const libraries = { ...FaIcons, ...MdIcons, ...HiIcons }
 const UrIcon: React.FC<UrIconProps> = ({
     name,
     size = 24,
+    forceReact = false,
     color = 'currentColor',
     className,
     onClick = () => {}
@@ -66,9 +68,20 @@ const UrIcon: React.FC<UrIconProps> = ({
     const [isImage, setIsImage] = React.useState(false)
 
     useEffect(() => {
-        import(`@assets/icons/${name}.svg`)
+        const getImportPromise = () => {
+            if (forceReact) {
+                return import(`@assets/icons/${name}.svg?react`)
+            } else {
+                return import(`@assets/icons/${name}.svg`)
+            }
+        }
+
+        getImportPromise()
             .then((module) => {
-                if (typeof module.default === 'string') {
+                if (forceReact) {
+                    setIsImage(false)
+                    setSvgIcon(() => module.default)
+                } else if (typeof module.default === 'string') {
                     setIsImage(true)
                     setSvgIcon(() => module.default)
                 } else {
@@ -81,12 +94,13 @@ const UrIcon: React.FC<UrIconProps> = ({
                     name as keyof typeof libraries
                 ] as IconType
                 if (ReactIcon) {
+                    setIsImage(false)
                     setSvgIcon(() => ReactIcon)
                 } else {
-                    console.error(`Icon "${name}" not found.`)
+                    console.error(`"${name}": not found.`)
                 }
             })
-    }, [name])
+    }, [name, forceReact])
 
     if (!SvgIcon) return null
 
@@ -104,9 +118,8 @@ const UrIcon: React.FC<UrIconProps> = ({
 
     return (
         <SvgIcon
-            fill={color}
             className={className}
-            style={{ width: `${size}px`, height: `${size}px` }}
+            style={{ width: `${size}px`, height: `${size}px`, color }}
             onClick={onClick}
         />
     )

@@ -2,6 +2,7 @@ import { twMerge } from 'tailwind-merge'
 import { UrText } from './UrText'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 
 type UrAdminSidebarProps = {
     className?: string
@@ -14,6 +15,8 @@ type SidebarItem = {
 
 export const UrAdminSideBar = ({ className }: UrAdminSidebarProps) => {
     const navigate = useNavigate()
+    const breakpoint = useBreakpoint()
+    const isMobile = breakpoint === 'mobile'
     const [activeItem, setActiveItem] = useState<string>('회원 정보 관리')
     const section1Items = [
         {
@@ -91,7 +94,8 @@ export const UrAdminSideBar = ({ className }: UrAdminSidebarProps) => {
     return (
         <div
             className={twMerge(
-                `bg-ur-white dark:bg-ur-grey-3 text-ur-gray-scale-900 dark:text-ur-white flex w-[360px] flex-col gap-[40px]`,
+                `bg-ur-white dark:bg-ur-grey-3 text-ur-gray-scale-900 dark:text-ur-white flex flex-col gap-[40px]`,
+                isMobile ? 'w-full' : 'w-[260px]',
                 className
             )}
         >
