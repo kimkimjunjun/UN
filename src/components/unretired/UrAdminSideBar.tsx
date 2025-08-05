@@ -91,7 +91,7 @@ export const UrAdminSideBar = ({ className }: UrAdminSidebarProps) => {
     return (
         <div
             className={twMerge(
-                `bg-ur-white dark:bg-ur-grey-3 text-ur-gray-scale-900 dark:text-ur-white flex w-[360px] flex-col gap-[40px]`,
+                `bg-ur-gray-scale-300 text-ur-gray-scale-900 flex h-full w-[360px] flex-1 flex-col gap-[40px]`,
                 className
             )}
         >
@@ -115,7 +115,9 @@ const SidebarSection = ({
     activeItem
 }: SidebarSectionProps) => {
     return (
-        <div className={twMerge('flex h-full w-full flex-col', className)}>
+        <div
+            className={twMerge('flex h-full w-full flex-1 flex-col', className)}
+        >
             {items.map((item, index) => (
                 <SidebarItem
                     key={`${item.name}_${index}`}
@@ -147,7 +149,7 @@ const SidebarItem = ({
                 'top-0 flex w-full flex-row justify-between p-[16px] text-white',
                 isActive
                     ? `bg-ur-primary-1 text-white`
-                    : `text-ur-gray-scale-900 dark:text-ur-white bg-transparent`,
+                    : `text-ur-gray-scale-900 bg-transparent`,
                 className
             )}
             onClick={onClick}
