@@ -21,7 +21,6 @@ import LecturerCenterProfilePage from '@/pages/LecturerCenter/LecturerCenterProf
 import LecturerCenterLoginPage from '@/pages/LecturerCenter/LecturerCenterLoginPage'
 import LecturerCenterMainPage from '@/pages/LecturerCenter/LecturerCenterMainPage'
 import { mainRoutes } from '@/modules/Main/mainRoutes.tsx'
-
 import { LecturerCenterMyPagePage } from '@/pages/LecturerCenter/LecturerCenterMyPagePage.tsx'
 import { LecturerCenterMyApplyPage } from '@/pages/LecturerCenter/LecturerCenterMyApplyPage.tsx'
 import { LecturerCenterTalkCurriculumPage } from '@/pages/LecturerCenter/LecturerCenterTalkCurriculumPage.tsx'
@@ -32,7 +31,7 @@ import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
 import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
 import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
 import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
-import AdminApplicantInformationPage from '@/modules/Admin/pages/applicant-information/AdminApplicantInformationPage'
+import AdminVolunteerInformationPage from '@/modules/Admin/pages/volunteer-information/AdminVolunteerInformationPage'
 
 const AppRoutes = () => {
     return (
@@ -112,10 +111,10 @@ const AppRoutes = () => {
                 }
             />
             <Route
-                path="/admin/applicants-information"
+                path="/admin/volunteer-information"
                 element={
                     <AdminLayout>
-                        <AdminApplicantInformationPage />
+                        <AdminVolunteerInformationPage />
                     </AdminLayout>
                 }
             />
