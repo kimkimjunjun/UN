@@ -33,6 +33,7 @@ import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
 import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
 import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
 import AdminApplicantInformationPage from '@/modules/Admin/pages/applicant-information/AdminApplicantInformationPage'
+import AdminPayment from '@/modules/Admin/pages/payments/AdminPayment'
 
 const AppRoutes = () => {
     return (
@@ -147,6 +148,14 @@ const AppRoutes = () => {
             <Route
                 path="/component-showcase"
                 element={<ComponentShowcasePage />}
+            />
+            <Route
+                path="/admin/payments"
+                element={
+                    <AdminLayout>
+                        <AdminPayment />
+                    </AdminLayout>
+                }
             />
             {/* 강사센터 */}
             <Route
