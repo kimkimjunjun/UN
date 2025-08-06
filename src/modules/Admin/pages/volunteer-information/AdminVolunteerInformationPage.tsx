@@ -52,47 +52,47 @@ const AdminVolunteerInformationPage = () => {
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
 
-            <div className="flex w-full flex-1 flex-col overflow-x-hidden px-[110px] pt-6">
-                <div className="flex flex-col gap-3">
-                    <div className={`flex flex-wrap justify-between`}>
-                        <UrText text="지원자 정보 열람" variant="title-l" />
-                        <UrTextField
-                            placeholder={'검색어를 입력해주세요.'}
-                            placeholderStyle="text-ur-grey-2"
-                            value={text}
-                            type="text"
-                            onChange={(value) => setText(value)}
-                            trailing={
-                                <UrIcon
-                                    name={'search_icon'}
-                                    color="#AAAAAA"
-                                    forceReact={true}
-                                />
-                            }
-                            className={'max-w-[480px]'}
-                        />
+            <div className="flex flex-1 flex-col overflow-x-auto px-[110px] py-6">
+                <div className="min-w-fit">
+                    <div className="flex flex-col gap-3">
+                        <div className={`flex flex-wrap justify-between`}>
+                            <UrText text="지원자 정보 열람" variant="title-l" />
+                            <UrTextField
+                                placeholder={'검색어를 입력해주세요.'}
+                                placeholderStyle="text-ur-grey-2"
+                                value={text}
+                                type="text"
+                                onChange={(value) => setText(value)}
+                                trailing={
+                                    <UrIcon
+                                        name={'search_icon'}
+                                        color="#AAAAAA"
+                                        forceReact={true}
+                                    />
+                                }
+                                className={'max-w-[480px]'}
+                            />
+                        </div>
+
+                        {/* 지원자 카테고리 선택 Tab */}
+                        <div className="border-ur-gray-scale-300 mb-10 flex border-b-2">
+                            {menuTabArray.map((tab) => (
+                                <div
+                                    key={tab}
+                                    className={`-m-[1.5px] flex h-12 w-[125px] items-center justify-center ${currentTab === tab ? 'border-ur-primary border-b-2' : ''}`}
+                                    onClick={() => handleTabChange(tab)}
+                                >
+                                    <UrText
+                                        text={tab}
+                                        variant="title-xs"
+                                        className={`hover:text-ur-primary-1 cursor-pointer ${currentTab === tab ? 'text-ur-gray-scale-900' : 'text-ur-gray-scale-500'}`}
+                                    />
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
-                    {/* 지원자 카테고리 선택 Tab */}
-                    <div className="border-ur-gray-scale-300 mb-10 flex border-b-2">
-                        {menuTabArray.map((tab) => (
-                            <div
-                                key={tab}
-                                className={`-m-[1.5px] flex h-12 w-[125px] items-center justify-center ${currentTab === tab ? 'border-ur-primary border-b-2' : ''}`}
-                                onClick={() => handleTabChange(tab)}
-                            >
-                                <UrText
-                                    text={tab}
-                                    variant="title-xs"
-                                    className={`hover:text-ur-primary-1 cursor-pointer ${currentTab === tab ? 'text-ur-gray-scale-900' : 'text-ur-gray-scale-500'}`}
-                                />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* 지원자 정보 테이블 */}
-                <div className="w-full overflow-x-auto">
+                    {/* 지원자 정보 테이블 */}
                     <div className="inline-block min-w-full">
                         <div className="border-ur-gray-scale-500 mb-10 inline-block min-w-full rounded-sm border">
                             {/* 헤더 */}
