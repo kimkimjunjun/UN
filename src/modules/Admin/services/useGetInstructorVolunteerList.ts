@@ -1,6 +1,6 @@
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
-import { InstructorVolunteerListResponse } from '../types/volunteer'
+import { VolunteerListResponse } from '../types/volunteer'
 
 export interface getInstructorVolunteerListProps {
     page: number
@@ -13,7 +13,7 @@ const getInstructorVolunteerList = async ({
     page,
     size,
     sort
-}: getInstructorVolunteerListProps): Promise<InstructorVolunteerListResponse> => {
+}: getInstructorVolunteerListProps): Promise<VolunteerListResponse> => {
     const response = await api.get(`/api/admin/creators`, {
         params: {
             page: page,
@@ -29,7 +29,7 @@ const useGetInstructorVolunteerList = ({
     size,
     sort
 }: getInstructorVolunteerListProps) => {
-    return useQuery<InstructorVolunteerListResponse>({
+    return useQuery<VolunteerListResponse>({
         queryKey: ['GET_INSTRICTPR_LIST', page],
         queryFn: async () =>
             await getInstructorVolunteerList({ page, size, sort }),
