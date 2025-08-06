@@ -23,6 +23,13 @@ const AdminPayment = () => {
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
 
+    const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
+
+    // 결제 방법 드롭다운 변경 핸들러
+    const handlePaymentMethodChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        setSelectedPaymentMethod(event.target.value);
+    };
+
     const { data: paymentList } = useGetPaymentList({
         page: currentPage - 1,
         size: 8,
@@ -63,18 +70,32 @@ const AdminPayment = () => {
                         ))}
                     </div>
                 </div>
-                <div className='flex w-full overflow-x-auto gap-4 mb-[20px] items-center'>
-                    <div className='space-x-3'>
-                        <UrText text="조회기간" variant="title-xs" />
-                        <Calendar startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
-                    </div>
-                    <div className=' space-x-3'>
-                        <UrText text="이메일" variant="title-xs" />
-                        <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='이메일을 입력해주세요.' />
-                    </div>
-                    <div className=' space-x-3'>
-                        <UrText text="결제 방법" variant="title-xs" />
-                        <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='드롭다운' />
+                <div className='w-full flex overflow-x-auto mb-[20px] items-center'>
+                    <div className='flex flex-wrap gap-y-4'>
+                        <div className='space-x-3 min-w-[360px]'>
+                            <UrText text="조회기간" variant="title-xs" />
+                            <Calendar startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+                        </div>
+                        <div className='space-x-3 mr-4'>
+                            <UrText text="이메일" variant="title-xs" />
+                            <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='이메일을 입력해주세요.' />
+                        </div>
+                        <div className=' space-x-3'>
+                            <UrText text="결제 방법" variant="title-xs" />
+                            <select
+                                className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px] max-w-[500px] cursor-pointer'
+                                value={selectedPaymentMethod}
+                                onChange={handlePaymentMethodChange}
+                            >
+                                <option value="" disabled hidden>-</option>
+                                <option value="card">카드 결제</option>
+                                <option value="bank_transfer">계좌이체</option>
+                                <option value="kakao_pay">카카오페이</option>
+                                <option value="naver_pay">네이버페이</option>
+                                <option value="mobile_phone">휴대폰 결제</option>
+                                <option value="etc">기타</option>
+                            </select>
+                        </div>
                     </div>
                     <UrButton text="조회"
                         variant="solid-primary"
