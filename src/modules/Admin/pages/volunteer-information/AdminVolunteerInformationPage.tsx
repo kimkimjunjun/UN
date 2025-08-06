@@ -1,14 +1,18 @@
 import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import useGetInstructorVolunteerList from '../../services/useGetInstructorVolunteerList'
 import useGetLectureVolunteerList from '../../services/useGetLectureVolunteerList'
+import { UrTextField } from '@/components/unretired/UrTextField'
+import UrIcon from '@/components/unretired/UrIcon'
 
 /** 관리자 센터의 지원자 정보 열람 page */
 const AdminVolunteerInformationPage = () => {
     const [query] = useSearchParams()
+
+    const [text, setText] = useState('')
 
     const [currentTab, setCurrentTab] = useState('강사 지원자')
     const menuTabArray = ['강사 지원자', '강연 지원자', '강의 지원자']
@@ -48,11 +52,28 @@ const AdminVolunteerInformationPage = () => {
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
 
-            <div className="flex w-full flex-1 flex-col overflow-x-hidden px-10 pt-6">
-                {/* 지원자 카테고리 선택 Tab */}
+            <div className="flex w-full flex-1 flex-col overflow-x-hidden px-[110px] pt-6">
                 <div className="flex flex-col gap-3">
-                    <UrText text="지원자 정보 열람" variant="title-l" />
+                    <div className={`flex flex-wrap justify-between`}>
+                        <UrText text="지원자 정보 열람" variant="title-l" />
+                        <UrTextField
+                            placeholder={'검색어를 입력해주세요.'}
+                            placeholderStyle="text-ur-grey-2"
+                            value={text}
+                            type="text"
+                            onChange={(value) => setText(value)}
+                            trailing={
+                                <UrIcon
+                                    name={'search_icon'}
+                                    color="#AAAAAA"
+                                    forceReact={true}
+                                />
+                            }
+                            className={'max-w-[480px]'}
+                        />
+                    </div>
 
+                    {/* 지원자 카테고리 선택 Tab */}
                     <div className="border-ur-gray-scale-300 mb-10 flex border-b-2">
                         {menuTabArray.map((tab) => (
                             <div
@@ -93,19 +114,22 @@ const AdminVolunteerInformationPage = () => {
                                 </div>
                             </div>
 
-                            {/* 행 */}
+                            {/* 지원자 정보 행 */}
                             {volunteerListData?.content.map(
                                 (instructor, index) => (
                                     <div
                                         key={index}
                                         className="border-ur-gray-scale-300 flex h-[56px] border-b"
                                     >
+                                        {/* 지원자 이름 */}
                                         <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
                                             <UrText
                                                 text={instructor.name}
                                                 variant="title-xs"
                                             />
                                         </div>
+
+                                        {/* 지원 상태 */}
                                         <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
                                             <UrText
                                                 text={
@@ -117,6 +141,8 @@ const AdminVolunteerInformationPage = () => {
                                                 variant="body-l"
                                             />
                                         </div>
+
+                                        {/* 지원 일시 */}
                                         <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
                                             <UrText
                                                 text="25.03.28 17:30"
