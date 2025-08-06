@@ -1,6 +1,6 @@
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
-import { InstructorVolunteerListResponse } from '../types/instructor'
+import { InstructorVolunteerListResponse } from '../types/volunteer'
 
 export interface getInstructorVolunteerListProps {
     page: number
