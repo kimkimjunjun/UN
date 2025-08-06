@@ -2,15 +2,37 @@ import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
 import React, { useState } from 'react'
+import useGetInstructorList from '../../services/useGetInstructorList'
+import { useSearchParams } from 'react-router-dom'
 
 const AdminApplicantInformationPage = () => {
     const [currentTab, setCurrentTab] = useState('강사 지원자')
     const menuTabArray = ['강사 지원자', '강연 지원자', '강의 지원자']
+
+    const [query] = useSearchParams()
+    const [currentPage, setCurrentPage] = useState(() => {
+        const pageNum = query.get('page') || '1'
+        return parseInt(pageNum)
+    })
+
+    const { data: instructorList } = useGetInstructorList({
+        page: currentPage - 1,
+        size: 8,
+        sort: ''
+    })
+
+    const handleTabChange = (tab: string) => {
+        setCurrentTab(tab)
+        setCurrentPage(1) // 탭 변경 시 페이지를 1로 초기화
+    }
+
+    console.log('instructorList', instructorList)
     return (
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
 
             <div className="flex w-full flex-1 flex-col overflow-x-hidden px-10 pt-6">
+                {/* 지원자 카테고리 선택 Tab */}
                 <div className="flex flex-col gap-3">
                     <UrText text="지원자 정보 열람" variant="title-l" />
 
@@ -19,6 +41,7 @@ const AdminApplicantInformationPage = () => {
                             <div
                                 key={tab}
                                 className={`-m-[1.5px] flex h-12 w-[125px] items-center justify-center ${currentTab === tab ? 'border-ur-primary border-b-2' : ''}`}
+                                onClick={() => handleTabChange(tab)}
                             >
                                 <UrText
                                     text={tab}
@@ -30,56 +53,72 @@ const AdminApplicantInformationPage = () => {
                     </div>
                 </div>
 
-                <div className="overflow-x-auto">
-                    <div className="border-ur-gray-scale-500 mb-10 inline-block rounded-sm border">
-                        {/* 헤더 */}
-                        <div className="border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
-                            <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
-                                <UrText text="지원자" variant="title-xs" />
+                {/* 지원자 정보 테이블 */}
+                <div className="w-full overflow-x-auto">
+                    <div className="inline-block min-w-full">
+                        <div className="border-ur-gray-scale-500 mb-10 inline-block min-w-full rounded-sm border">
+                            {/* 헤더 */}
+                            <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
+                                <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                    <UrText text="지원자" variant="title-xs" />
+                                </div>
+                                <div className="border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                    <UrText
+                                        text="지원 상태"
+                                        variant="title-xs"
+                                    />
+                                </div>
+                                <div className="flex min-w-[200px] items-center px-4">
+                                    <UrText
+                                        text="지원 일시"
+                                        variant="title-xs"
+                                    />
+                                </div>
                             </div>
-                            <div className="border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
-                                <UrText text="지원 상태" variant="title-xs" />
-                            </div>
-                            <div className="flex min-w-[200px] items-center px-4">
-                                <UrText text="지원 일시" variant="title-xs" />
-                            </div>
+
+                            {/* 행 */}
+                            {currentTab === '강사 지원자' &&
+                                instructorList?.content.map(
+                                    (instructor, index) => (
+                                        <div
+                                            key={index}
+                                            className="border-ur-gray-scale-300 flex h-[56px] border-b"
+                                        >
+                                            <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
+                                                <UrText
+                                                    text={instructor.name}
+                                                    variant="title-xs"
+                                                />
+                                            </div>
+                                            <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                                <UrText
+                                                    text={
+                                                        instructor.status ===
+                                                        'APPROVED'
+                                                            ? '합격'
+                                                            : '미검토'
+                                                    }
+                                                    variant="body-l"
+                                                />
+                                            </div>
+                                            <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
+                                                <UrText
+                                                    text="25.03.28 17:30"
+                                                    variant="body-l"
+                                                />
+                                            </div>
+                                        </div>
+                                    )
+                                )}
                         </div>
 
-                        {/* 행 1 */}
-                        <div className="border-ur-gray-scale-300 flex h-[56px] border-b">
-                            <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
-                                <UrText text="김태욱" variant="title-xs" />
-                            </div>
-                            <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
-                                <UrText text="미검토" variant="body-l" />
-                            </div>
-                            <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
-                                <UrText
-                                    text="25.03.28 17:30"
-                                    variant="body-l"
-                                />
-                            </div>
-                        </div>
-
-                        {/* 행 2 */}
-                        <div className="border-ur-gray-scale-300 flex h-[56px] border-b">
-                            <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
-                                <UrText text="김태욱" variant="body-l" />
-                            </div>
-                            <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
-                                <UrText text="미검토" variant="body-l" />
-                            </div>
-                            <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
-                                <UrText
-                                    text="25.03.28 17:30"
-                                    variant="body-l"
-                                />
-                            </div>
-                        </div>
+                        {/* 페이지네이션 */}
+                        <UrPagination
+                            setCurrentPage={setCurrentPage}
+                            currentPage={currentPage}
+                            TOTAL_PAGES={instructorList?.page.totalPages || 1}
+                        />
                     </div>
-
-                    {/* 페이지네이션 */}
-                    <UrPagination />
                 </div>
             </div>
         </div>
