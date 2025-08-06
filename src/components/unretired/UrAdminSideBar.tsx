@@ -29,7 +29,7 @@ export const UrAdminSideBar = ({ className }: UrAdminSidebarProps) => {
         },
         {
             name: '지원자 정보 열람',
-            path: '/admin/applicants-information'
+            path: '/admin/volunteer-information'
         },
         {
             name: '관리자 권한 관리',
