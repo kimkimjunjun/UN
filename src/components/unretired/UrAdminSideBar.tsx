@@ -45,7 +45,7 @@ export const UrAdminSideBar = ({ className }: UrAdminSidebarProps) => {
         },
         {
             name: '고객 결제 관리',
-            path: ''
+            path: '/admin/payments'
         },
         {
             name: '강사 정산 관리',
