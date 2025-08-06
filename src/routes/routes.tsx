@@ -31,7 +31,12 @@ import { TestAuthPage } from '@/pages/TestAuthPage.tsx'
 import { AdminLayout } from '@/components/Layout/Admin/AdminLayout'
 import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
 import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
+<<<<<<< HEAD
+import AdminApplicantInformationPage from '@/modules/Admin/pages/applicant-information/AdminApplicantInformationPage'
+import AdminPayment from '@/modules/Admin/pages/payments/AdminPayment'
+=======
 import AdminVolunteerInformationPage from '@/modules/Admin/pages/volunteer-information/AdminVolunteerInformationPage'
+>>>>>>> 124b815931a2a38e470f6015ba8ca6f1d029e16a
 
 const AppRoutes = () => {
     return (
@@ -146,6 +151,14 @@ const AppRoutes = () => {
             <Route
                 path="/component-showcase"
                 element={<ComponentShowcasePage />}
+            />
+            <Route
+                path="/admin/payments"
+                element={
+                    <AdminLayout>
+                        <AdminPayment />
+                    </AdminLayout>
+                }
             />
             {/* 강사센터 */}
             <Route
