@@ -6,6 +6,7 @@ export interface getInstructorVolunteerListProps {
     page: number
     size: number
     sort?: string
+    enabled?: boolean
 }
 
 /** 강사 지원자 목록 조회 api */
@@ -27,13 +28,15 @@ const getInstructorVolunteerList = async ({
 const useGetInstructorVolunteerList = ({
     page,
     size,
-    sort
+    sort,
+    enabled
 }: getInstructorVolunteerListProps) => {
     return useQuery<VolunteerListResponse>({
         queryKey: ['GET_INSTRICTPR_LIST', page],
         queryFn: async () =>
             await getInstructorVolunteerList({ page, size, sort }),
-        staleTime: 60 * 1000
+        staleTime: 60 * 1000,
+        enabled: enabled
     })
 }
 
