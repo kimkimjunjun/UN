@@ -4,6 +4,7 @@ import { UrText } from '@/components/unretired/UrText'
 import React, { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import useGetInstructorVolunteerList from '../../services/useGetInstructorVolunteerList'
+import useGetLectureVolunteerList from '../../services/useGetLectureVolunteerList'
 
 /** 관리자 센터의 지원자 정보 열람 page */
 const AdminVolunteerInformationPage = () => {
@@ -21,20 +22,28 @@ const AdminVolunteerInformationPage = () => {
         return parseInt(pageNum)
     })
 
+    const isInstructorTab = currentTab === '강사 지원자'
     // 강사 지원자 목록 조회
     const { data: instructorVounteerList } = useGetInstructorVolunteerList({
         page: currentPage - 1,
         size: 8,
-        sort: ''
+        sort: '',
+        enabled: isInstructorTab
     })
     // 강연, 강의 지원자 목록 조회
-    const { data: lectureVounteerList } = useGetInstructorVolunteerList({
+    const { data: lectureVounteerList } = useGetLectureVolunteerList({
         page: currentPage - 1,
         size: 8,
-        sort: ''
+        sort: '',
+        enabled: !isInstructorTab
     })
 
-    console.log('instructorVounteerList', instructorVounteerList)
+    // 현재 탭에 따라 지원자 목록 데이터 선택
+    const volunteerListData =
+        currentTab === '강사 지원자'
+            ? instructorVounteerList
+            : lectureVounteerList
+
     return (
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
@@ -85,38 +94,38 @@ const AdminVolunteerInformationPage = () => {
                             </div>
 
                             {/* 행 */}
-                            {(currentTab === '강사 지원자'
-                                ? instructorVounteerList
-                                : lectureVounteerList
-                            )?.content.map((instructor, index) => (
-                                <div
-                                    key={index}
-                                    className="border-ur-gray-scale-300 flex h-[56px] border-b"
-                                >
-                                    <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
-                                        <UrText
-                                            text={instructor.name}
-                                            variant="title-xs"
-                                        />
+                            {volunteerListData?.content.map(
+                                (instructor, index) => (
+                                    <div
+                                        key={index}
+                                        className="border-ur-gray-scale-300 flex h-[56px] border-b"
+                                    >
+                                        <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
+                                            <UrText
+                                                text={instructor.name}
+                                                variant="title-xs"
+                                            />
+                                        </div>
+                                        <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                            <UrText
+                                                text={
+                                                    instructor.status ===
+                                                    'APPROVED'
+                                                        ? '합격'
+                                                        : '미검토'
+                                                }
+                                                variant="body-l"
+                                            />
+                                        </div>
+                                        <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
+                                            <UrText
+                                                text="25.03.28 17:30"
+                                                variant="body-l"
+                                            />
+                                        </div>
                                     </div>
-                                    <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
-                                        <UrText
-                                            text={
-                                                instructor.status === 'APPROVED'
-                                                    ? '합격'
-                                                    : '미검토'
-                                            }
-                                            variant="body-l"
-                                        />
-                                    </div>
-                                    <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
-                                        <UrText
-                                            text="25.03.28 17:30"
-                                            variant="body-l"
-                                        />
-                                    </div>
-                                </div>
-                            ))}
+                                )
+                            )}
                         </div>
 
                         {/* 페이지네이션 */}
@@ -124,7 +133,7 @@ const AdminVolunteerInformationPage = () => {
                             setCurrentPage={setCurrentPage}
                             currentPage={currentPage}
                             TOTAL_PAGES={
-                                instructorVounteerList?.page.totalPages || 1
+                                volunteerListData?.page.totalPages || 1
                             }
                         />
                     </div>
