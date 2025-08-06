@@ -1,5 +1,5 @@
-export interface InstructorListResponse {
-    content: InstructorItem[]
+export interface InstructorVolunteerListResponse {
+    content: InstructorVolunteerItem[]
     page: {
         size: number
         number: number
@@ -8,7 +8,7 @@ export interface InstructorListResponse {
     }
 }
 
-export interface InstructorItem {
+export interface InstructorVolunteerItem {
     creatorId: number
     name: string
     status: null | string

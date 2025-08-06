@@ -2,8 +2,8 @@ import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
 import React, { useState } from 'react'
-import useGetInstructorList from '../../services/useGetInstructorList'
 import { useSearchParams } from 'react-router-dom'
+import useGetInstructorVolunteerList from '../../services/useGetInstructorVolunteerList'
 
 const AdminApplicantInformationPage = () => {
     const [currentTab, setCurrentTab] = useState('강사 지원자')
@@ -15,7 +15,7 @@ const AdminApplicantInformationPage = () => {
         return parseInt(pageNum)
     })
 
-    const { data: instructorList } = useGetInstructorList({
+    const { data: instructorList } = useGetInstructorVolunteerList({
         page: currentPage - 1,
         size: 8,
         sort: ''
