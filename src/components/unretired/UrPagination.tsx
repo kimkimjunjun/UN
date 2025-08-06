@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
     Pagination,
     PaginationContent,
@@ -9,18 +8,23 @@ import {
     PaginationPrevious
 } from '../ui/pagination'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { UrText } from './UrText'
 
-const TOTAL_PAGES = 22
+// const TOTAL_PAGES = 22
 
-export const UrPagination = () => {
+interface UrPaginationProps {
+    setCurrentPage: (page: number) => void
+    currentPage: number
+    TOTAL_PAGES: number
+}
+export const UrPagination = ({
+    currentPage,
+    setCurrentPage,
+    TOTAL_PAGES
+}: UrPaginationProps) => {
     const navigate = useNavigate()
     const location = useLocation()
-    const [query, setQuery] = useSearchParams()
-    const [currentPage, setCurrentPage] = useState(() => {
-        const pageNum = query.get('page') || '1'
-        return parseInt(pageNum)
-    })
 
     const goToPage = (page: number) => {
         if (page >= 1 && page <= TOTAL_PAGES) {
@@ -60,8 +64,8 @@ export const UrPagination = () => {
     const visiblePages = getVisiblePages()
 
     return (
-        <Pagination>
-            <PaginationContent>
+        <Pagination className="w-full">
+            <PaginationContent className="gap-0">
                 {/* 이전 버튼 */}
                 <PaginationItem>
                     <PaginationPrevious
@@ -78,14 +82,18 @@ export const UrPagination = () => {
                         {typeof page === 'number' ? (
                             <PaginationLink
                                 isActive={page === currentPage}
-                                className={
-                                    page === currentPage
-                                        ? 'rounded-full bg-orange-500 text-white'
-                                        : ''
-                                }
+                                className="border-none shadow-none"
                                 onClick={() => goToPage(page)}
                             >
-                                {page}
+                                <UrText
+                                    text={String(page)}
+                                    variant="body-m"
+                                    className={`flex h-6 w-6 items-center justify-center ${
+                                        page === currentPage
+                                            ? 'rounded-full bg-orange-500 text-white'
+                                            : ''
+                                    }`}
+                                ></UrText>
                             </PaginationLink>
                         ) : (
                             <PaginationEllipsis />
