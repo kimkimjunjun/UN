@@ -1,13 +1,14 @@
 import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import useGetInstructorVolunteerList from '../../services/useGetInstructorVolunteerList'
 import useGetLectureVolunteerList from '../../services/useGetLectureVolunteerList'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import UrIcon from '@/components/unretired/UrIcon'
 import UrVolunteerSearchHistoryList from '../../components/UrVolunteerSearchHistoryList'
+import useClickOutside from '../../hooks/useClickOutside'
 
 /** 관리자 센터의 지원자 정보 열람 page */
 const AdminVolunteerInformationPage = () => {
@@ -51,6 +52,13 @@ const AdminVolunteerInformationPage = () => {
             ? instructorVounteerList
             : lectureVounteerList
 
+    const searchSectionRef = useRef<HTMLDivElement>(null)
+
+    // 외부 클릭 시 검색창 포커스 해제
+    useClickOutside(searchSectionRef, () => {
+        setIsFocused(false) // 외부 클릭 시 검색창 포커스 해제
+    })
+
     return (
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
@@ -60,7 +68,10 @@ const AdminVolunteerInformationPage = () => {
             <div className="flex flex-1 flex-col overflow-x-auto px-[110px] py-6">
                 <div className="min-w-fit">
                     <div className="flex flex-col gap-3">
-                        <div className={`flex flex-wrap justify-between`}>
+                        <div
+                            className={`flex flex-wrap justify-between`}
+                            ref={searchSectionRef}
+                        >
                             <UrText text="지원자 정보 열람" variant="title-l" />
 
                             {/* 검색창 */}
@@ -71,7 +82,6 @@ const AdminVolunteerInformationPage = () => {
                                     value={text}
                                     type="text"
                                     onFocus={() => setIsFocused(true)}
-                                    onBlur={() => setIsFocused(false)}
                                     onChange={(value) => setText(value)}
                                     trailing={
                                         <UrIcon
