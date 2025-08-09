@@ -16,7 +16,14 @@ type UrTextFieldProps = {
     maxLength?: number
     showMaxLength?: boolean
     disabled?: boolean
-    type?: 'text' | 'password' | 'email' | 'number' | 'date' | 'tel'
+    type?:
+        | 'text'
+        | 'password'
+        | 'email'
+        | 'number'
+        | 'date'
+        | 'tel'
+        | 'textarea'
     leading?: React.ReactNode
     trailing?: React.ReactNode
     size?: UrTextFieldSize
