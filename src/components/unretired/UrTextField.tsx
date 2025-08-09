@@ -22,6 +22,7 @@ type UrTextFieldProps = {
     size?: UrTextFieldSize
     radius?: UrTextFieldRadius
     onFocus?: () => void
+    onBlur?: () => void
 }
 
 type UrTextFieldSize = 'sm' | 'md' | 'lg'
@@ -57,7 +58,8 @@ export const UrTextField = ({
     trailing,
     size = 'md',
     radius = 'md',
-    onFocus
+    onFocus,
+    onBlur
 }: UrTextFieldProps) => {
     const [showPassword, setShowPassword] = useState(false)
 
@@ -120,6 +122,7 @@ export const UrTextField = ({
                             : ''
                     )}
                     onFocus={onFocus}
+                    onBlur={onBlur}
                     maxLength={maxLength}
                 />
                 {isPassword ? (
