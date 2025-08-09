@@ -23,6 +23,7 @@ type UrTextFieldProps = {
     radius?: UrTextFieldRadius
     onFocus?: () => void
     onBlur?: () => void
+    onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>
 }
 
 type UrTextFieldSize = 'sm' | 'md' | 'lg'
@@ -59,7 +60,8 @@ export const UrTextField = ({
     size = 'md',
     radius = 'md',
     onFocus,
-    onBlur
+    onBlur,
+    onKeyDown
 }: UrTextFieldProps) => {
     const [showPassword, setShowPassword] = useState(false)
 
@@ -124,6 +126,7 @@ export const UrTextField = ({
                     onFocus={onFocus}
                     onBlur={onBlur}
                     maxLength={maxLength}
+                    onKeyDown={onKeyDown}
                 />
                 {isPassword ? (
                     <button

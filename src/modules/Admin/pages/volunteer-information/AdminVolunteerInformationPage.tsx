@@ -1,25 +1,26 @@
 import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import UrIcon from '@/components/unretired/UrIcon'
-import UrVolunteerSearchHistoryList from '../../components/UrVolunteerSearchHistoryList'
 import useClickOutside from '../../hooks/useClickOutside'
 import useGetVolunteerList from '../../services/useGetVolunteerList'
+import useGetVolunteerSearch from '../../services/useGetVolunteerSearch'
+import useSearch from '../../hooks/useSearch'
+import UrSearchHistoryList from '../../components/UrSearchHistoryList'
 
 /** 관리자 센터의 지원자 정보 열람 page */
 const AdminVolunteerInformationPage = () => {
     const [query] = useSearchParams()
-
-    const [text, setText] = useState('')
 
     const [currentTab, setCurrentTab] = useState('강사 지원자')
     const menuTabArray = ['강사 지원자', '강연 지원자', '강의 지원자'] as const
     const handleTabChange = (tab: string) => {
         setCurrentTab(tab)
         setCurrentPage(1) // 탭 변경 시 페이지를 1로 초기화
+        setSearchQuery('') // 탭 변경 시 검색어 초기화
     }
 
     const [currentPage, setCurrentPage] = useState(() => {
@@ -27,7 +28,33 @@ const AdminVolunteerInformationPage = () => {
         return parseInt(pageNum)
     })
 
-    const [isFocused, setIsFocused] = useState(false)
+    const {
+        text,
+        setText,
+        searchQuery,
+        setSearchQuery,
+        isFocused,
+        setIsFocused,
+        onKeyDown
+    } = useSearch({
+        setCurrentPage,
+        setCurrentTab
+    })
+
+    const { data: searchResult, refetch: SearchReFetch } =
+        useGetVolunteerSearch({
+            page: currentPage - 1,
+            size: 8,
+            sort: '',
+            name: searchQuery,
+            enabled: false
+        })
+
+    useEffect(() => {
+        if (searchQuery) {
+            SearchReFetch()
+        }
+    }, [searchQuery, SearchReFetch])
 
     const courseType =
         currentTab === '강사 지원자'
@@ -43,18 +70,24 @@ const AdminVolunteerInformationPage = () => {
         courseType: courseType
     })
 
-    const searchSectionRef = useRef<HTMLDivElement>(null)
-
     // 외부 클릭 시 검색창 포커스 해제
+    const searchSectionRef = useRef<HTMLDivElement>(null)
     useClickOutside(searchSectionRef, () => {
-        setIsFocused(false) // 외부 클릭 시 검색창 포커스 해제
+        setIsFocused(false)
     })
+
+    const dataList = searchQuery
+        ? searchResult?.content
+        : volunteerList?.content
+
+    const totalPages =
+        (searchQuery
+            ? searchResult?.page.totalPages
+            : volunteerList?.page.totalPages) || 1
 
     return (
         <div className="flex w-full flex-row">
             <UrAdminSideBar />
-
-            <UrVolunteerSearchHistoryList />
 
             <div className="flex flex-1 flex-col overflow-x-auto px-[110px] py-6">
                 <div className="min-w-fit">
@@ -72,6 +105,7 @@ const AdminVolunteerInformationPage = () => {
                                     placeholderStyle="text-ur-grey-2"
                                     value={text}
                                     type="text"
+                                    onKeyDown={onKeyDown}
                                     onFocus={() => setIsFocused(true)}
                                     onChange={(value) => setText(value)}
                                     trailing={
@@ -85,7 +119,13 @@ const AdminVolunteerInformationPage = () => {
                                 />
 
                                 {/* 검색어 히스토리 리스트 */}
-                                {isFocused && <UrVolunteerSearchHistoryList />}
+                                {isFocused && (
+                                    <UrSearchHistoryList
+                                        setSearchQuery={setSearchQuery}
+                                        setText={setText}
+                                        setIsFocused={setIsFocused}
+                                    />
+                                )}
                             </div>
                         </div>
 
@@ -130,7 +170,7 @@ const AdminVolunteerInformationPage = () => {
                             </div>
 
                             {/* 지원자 정보 행 */}
-                            {volunteerList?.content.map((instructor, index) => (
+                            {dataList?.map((instructor, index) => (
                                 <div
                                     key={index}
                                     className="border-ur-gray-scale-300 flex h-[56px] border-b"
@@ -170,7 +210,7 @@ const AdminVolunteerInformationPage = () => {
                         <UrPagination
                             setCurrentPage={setCurrentPage}
                             currentPage={currentPage}
-                            TOTAL_PAGES={volunteerList?.page.totalPages || 1}
+                            TOTAL_PAGES={totalPages}
                         />
                     </div>
                 </div>
