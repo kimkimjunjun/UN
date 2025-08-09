@@ -2,21 +2,25 @@ import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
 import { VolunteerListResponse } from '../types/volunteer'
 
-export interface getInstructorVolunteerListProps {
+export interface getVolunteerListProps {
     page: number
     size: number
     sort?: string
     enabled?: boolean
+    courseType?: '' | 'LECTURE' | 'SPEECH'
 }
 
-/** 강사 지원자 목록 조회 api */
-const getInstructorVolunteerList = async ({
+/** 강사, 강연, 강의 지원자 목록 조회 api */
+const getVolunteerList = async ({
     page,
     size,
-    sort
-}: getInstructorVolunteerListProps): Promise<VolunteerListResponse> => {
+    sort,
+    courseType
+}: getVolunteerListProps): Promise<VolunteerListResponse> => {
+    console.log(courseType)
     const response = await api.get(`/api/admin/creators`, {
         params: {
+            courseType: courseType,
             page: page,
             size: size,
             sort: sort
@@ -25,19 +29,20 @@ const getInstructorVolunteerList = async ({
     return response.data
 }
 
-const useGetInstructorVolunteerList = ({
+const useGetVolunteerList = ({
     page,
     size,
     sort,
-    enabled
-}: getInstructorVolunteerListProps) => {
+    enabled,
+    courseType
+}: getVolunteerListProps) => {
     return useQuery<VolunteerListResponse>({
-        queryKey: ['GET_INSTRICTPR_LIST', page],
+        queryKey: ['GET_INSTRICTPR_LIST', page, courseType],
         queryFn: async () =>
-            await getInstructorVolunteerList({ page, size, sort }),
+            await getVolunteerList({ page, size, sort, courseType }),
         staleTime: 60 * 1000,
         enabled: enabled
     })
 }
 
-export default useGetInstructorVolunteerList
+export default useGetVolunteerList
