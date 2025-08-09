@@ -5,6 +5,7 @@ import React, { useState, forwardRef } from 'react' // forwardRef를 임포트�
 import { useSearchParams } from 'react-router-dom'
 import useGetPaymentList from '../../services/useGetPayments'
 import { UrButton } from '@/components/unretired/UrButton'
+import "@/index.css"
 
 import Calendar from '../../components/Calendar/UrDatePicker'
 
@@ -134,7 +135,7 @@ const AdminPayment = () => {
                             {/* 행 */}
                             {currentTab === '결제' &&
                                 paymentList?.content.map(
-                                    (payment, index) => (
+                                    (payment: any, index: number) => (
                                         <div
                                             key={index}
                                             className="border-ur-gray-scale-300 flex h-[56px] border-b"
