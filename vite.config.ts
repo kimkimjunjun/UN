@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
         },
         server: {
             host: '0.0.0.0',
-            port: parseInt(env.PORT || '80')
+            port: parseInt(env.PORT || '5173')
             // proxy: {
             //     '/api': {
             //         target: 'https://dev.unretired.co.kr',
