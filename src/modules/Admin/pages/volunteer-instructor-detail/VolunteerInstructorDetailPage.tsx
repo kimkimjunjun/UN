@@ -4,6 +4,10 @@ import { UrText } from '@/components/unretired/UrText'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import useGetVolunteerDetail from '../../services/useGetVolunteerDetail'
+import UrPopupModal from '@/components/unretired/UrPopupModal'
+import { useEffect, useState } from 'react'
+import { usePostVolunteerReject } from '../../services/usePostVolunteerReject'
+// import api from '@/lib/api'
 
 /** 강사 지원자 상세페이지 */
 const VolunteerInstructorDetailPage = () => {
@@ -13,9 +17,9 @@ const VolunteerInstructorDetailPage = () => {
     const { data: detailData } = useGetVolunteerDetail({
         creatorId: Number(param.creatorId)
     })
-    if (!detailData) {
-        return null
-    }
+    console.log(detailData)
+    const [isReject, setIsReject] = useState(false)
+    const [isApprove, setIsApprove] = useState(false)
 
     const categoryList = [
         '경제 · 금융',
@@ -30,6 +34,32 @@ const VolunteerInstructorDetailPage = () => {
 
     const handlePrevBtnClick = () => {
         navigate(-1) // 브라우저 히스토리에서 한 단계 뒤로
+    }
+
+    // useEffect(() => {
+    //     api.post('/api/creators', {
+    //         name: '김태욱',
+    //         phoneNumber: '010-1234-5678',
+    //         email: 'taewok51615@gmail.com',
+    //         birthDate: '1960-01-01',
+    //         job: '호텔리어',
+    //         categoryId: 3,
+    //         introduction:
+    //             '안녕하세요. 웨스틴 조선호텔 서울 지배인 김태욱입니다.',
+    //         portfolioUrls: [],
+    //         joinPath: null,
+    //         joinPathEtc: null
+    //     })
+    //         .then((data) => console.log(data))
+    //         .catch((err) => console.log(err))
+    // }, [])
+
+    const { mutate: reject } = usePostVolunteerReject({
+        creatorId: Number(param.creatorId)
+    })
+
+    if (!detailData) {
+        return null
     }
 
     return (
@@ -125,10 +155,15 @@ const VolunteerInstructorDetailPage = () => {
                     {/* 불합격, 합격 button */}
                     <div className="flex h-[50px] justify-between">
                         <UrButton
+                            onClick={() => setIsReject(true)}
                             text="불합격"
                             className="bg-ur-red-scale-300 w-[200px]"
                         />
-                        <UrButton text="지원서 합격" className="w-[200px]" />
+                        <UrButton
+                            onClick={() => setIsApprove(true)}
+                            text="지원서 합격"
+                            className="w-[200px]"
+                        />
                     </div>
                 </div>
 
@@ -151,6 +186,33 @@ const VolunteerInstructorDetailPage = () => {
                     </div>
                 </div>
             </div>
+
+            <UrPopupModal
+                open={isReject || isApprove}
+                onOpenChange={isReject ? setIsReject : setIsApprove}
+                title={
+                    isReject
+                        ? '지원서를 불합격 하기겠습니까?'
+                        : '지원서를 합격처리 하시겠습니까?'
+                }
+                confirmText="확인"
+                cancelText="취소"
+                onConfirm={() => {
+                    if (isReject) reject()
+                    else console.log('합격!')
+                }}
+                onCancel={() => {
+                    setIsReject(false)
+                    setIsApprove(false)
+                }}
+                widthSize="w-[332px]"
+                padding="p-[40px]"
+                isHideXBtn={true}
+                cancelBtnClassName="h-[44px]"
+                confirmBtnClassName="h-[44px] bg-ur-primary"
+            >
+                <></>
+            </UrPopupModal>
         </div>
     )
 }
