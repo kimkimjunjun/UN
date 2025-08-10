@@ -2,7 +2,7 @@ import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import UrIcon from '@/components/unretired/UrIcon'
 import useClickOutside from '../../hooks/useClickOutside'
@@ -177,10 +177,15 @@ const AdminVolunteerInformationPage = () => {
                                 >
                                     {/* 지원자 이름 */}
                                     <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
-                                        <UrText
-                                            text={instructor.name}
-                                            variant="title-xs"
-                                        />
+                                        <Link
+                                            to={`/admin/volunteer-instructor-detail/${instructor.creatorId}`}
+                                        >
+                                            <UrText
+                                                text={instructor.name}
+                                                variant="title-xs"
+                                                className="cursor-pointer"
+                                            />
+                                        </Link>
                                     </div>
 
                                     {/* 지원 상태 */}
