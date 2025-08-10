@@ -5,6 +5,7 @@ import React, { useState, forwardRef } from 'react' // forwardRef를 임포트�
 import { useSearchParams } from 'react-router-dom'
 import useGetPaymentList from '../../services/useGetPayments'
 import { UrButton } from '@/components/unretired/UrButton'
+import "@/index.css"
 
 import Calendar from '../../components/Calendar/UrDatePicker'
 
@@ -22,6 +23,13 @@ const AdminPayment = () => {
     // 날짜 선택을 위한 상태를 추가합니다.
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
+
+    const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
+
+    // 결제 방법 드롭다운 변경 핸들러
+    const handlePaymentMethodChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        setSelectedPaymentMethod(event.target.value);
+    };
 
     const { data: paymentList } = useGetPaymentList({
         page: currentPage - 1,
@@ -63,18 +71,32 @@ const AdminPayment = () => {
                         ))}
                     </div>
                 </div>
-                <div className='flex w-full overflow-x-auto gap-4 mb-[20px] items-center'>
-                    <div className='space-x-3'>
-                        <UrText text="조회기간" variant="title-xs" />
-                        <Calendar startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
-                    </div>
-                    <div className=' space-x-3'>
-                        <UrText text="이메일" variant="title-xs" />
-                        <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='이메일을 입력해주세요.' />
-                    </div>
-                    <div className=' space-x-3'>
-                        <UrText text="결제 방법" variant="title-xs" />
-                        <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='드롭다운' />
+                <div className='w-full flex overflow-x-auto mb-[20px] items-center'>
+                    <div className='flex flex-wrap gap-y-4'>
+                        <div className='space-x-3 min-w-[360px]'>
+                            <UrText text="조회기간" variant="title-xs" />
+                            <Calendar startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+                        </div>
+                        <div className='space-x-3 mr-4'>
+                            <UrText text="이메일" variant="title-xs" />
+                            <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='이메일을 입력해주세요.' />
+                        </div>
+                        <div className=' space-x-3'>
+                            <UrText text="결제 방법" variant="title-xs" />
+                            <select
+                                className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px] max-w-[500px] cursor-pointer'
+                                value={selectedPaymentMethod}
+                                onChange={handlePaymentMethodChange}
+                            >
+                                <option value="" disabled hidden>-</option>
+                                <option value="card">카드 결제</option>
+                                <option value="bank_transfer">계좌이체</option>
+                                <option value="kakao_pay">카카오페이</option>
+                                <option value="naver_pay">네이버페이</option>
+                                <option value="mobile_phone">휴대폰 결제</option>
+                                <option value="etc">기타</option>
+                            </select>
+                        </div>
                     </div>
                     <UrButton text="조회"
                         variant="solid-primary"
@@ -86,34 +108,106 @@ const AdminPayment = () => {
                     <div className="inline-block min-w-full">
                         <div className="border-ur-gray-scale-500 mb-10 inline-block min-w-full rounded-sm border">
                             {/* 헤더 */}
-                            <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
-                                <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
-                                    <UrText text="이메일" variant="title-xs" />
+                            {currentTab === '결제' &&
+                                <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="이메일" variant="title-xs" />
+                                    </div>
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="결제아이디" variant="title-xs" />
+                                    </div>
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="수강 콘텐츠" variant="title-xs" />
+                                    </div>
+                                    <div className="border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                        <UrText
+                                            text="금액"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                    <div className="flex min-w-[200px] items-center px-4">
+                                        <UrText
+                                            text="결제 일시"
+                                            variant="title-xs"
+                                        />
+                                    </div>
                                 </div>
-                                <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
-                                    <UrText text="결제아이디" variant="title-xs" />
-                                </div>
-                                <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
-                                    <UrText text="수강 콘텐츠" variant="title-xs" />
-                                </div>
-                                <div className="border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
-                                    <UrText
-                                        text="금액"
-                                        variant="title-xs"
-                                    />
-                                </div>
-                                <div className="flex min-w-[200px] items-center px-4">
-                                    <UrText
-                                        text="결제 일시"
-                                        variant="title-xs"
-                                    />
-                                </div>
-                            </div>
-
+                            }
                             {/* 행 */}
                             {currentTab === '결제' &&
                                 paymentList?.content.map(
-                                    (payment, index) => (
+                                    (payment: any, index: number) => (
+                                        <div
+                                            key={index}
+                                            className="border-ur-gray-scale-300 flex h-[56px] border-b"
+                                        >
+                                            <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
+                                                <UrText
+                                                    text={payment.name}
+                                                    variant="title-xs"
+                                                />
+                                            </div>
+                                            <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                                <UrText
+                                                    text={
+                                                        payment.status ===
+                                                            'APPROVED'
+                                                            ? '합격'
+                                                            : '미검토'
+                                                    }
+                                                    variant="body-l"
+                                                />
+                                            </div>
+                                            <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
+                                                <UrText
+                                                    text="25.03.28 17:30"
+                                                    variant="body-l"
+                                                />
+                                            </div>
+                                        </div>
+                                    )
+                                )}
+                            {/* 헤더 */}
+                            {currentTab === '환불' &&
+                                <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="결제아이디" variant="title-xs" />
+                                    </div>
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="이메일" variant="title-xs" />
+                                    </div>
+                                    <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
+                                        <UrText text="환불 사유" variant="title-xs" />
+                                    </div>
+                                    <div className="border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
+                                        <UrText
+                                            text="금액"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                    <div className="flex min-w-[150px] items-center px-4">
+                                        <UrText
+                                            text="결제 방법"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                    <div className="flex min-w-[150px] items-center px-4">
+                                        <UrText
+                                            text="처리 여부"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                    <div className="flex min-w-[150px] items-center px-4">
+                                        <UrText
+                                            text="요청 일시"
+                                            variant="title-xs"
+                                        />
+                                    </div>
+                                </div>
+                            }
+                            {currentTab === '환불' &&
+                                paymentList?.content.map(
+                                    (payment: any, index: number) => (
                                         <div
                                             key={index}
                                             className="border-ur-gray-scale-300 flex h-[56px] border-b"
