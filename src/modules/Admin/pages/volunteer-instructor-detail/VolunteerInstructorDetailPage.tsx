@@ -5,9 +5,9 @@ import { UrTextField } from '@/components/unretired/UrTextField'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import useGetVolunteerDetail from '../../services/useGetVolunteerDetail'
 import UrPopupModal from '@/components/unretired/UrPopupModal'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { usePostVolunteerReject } from '../../services/usePostVolunteerReject'
-// import api from '@/lib/api'
+import { usePostVolunteerApprove } from '../../services/usePostVolunteerApprove'
 
 /** 강사 지원자 상세페이지 */
 const VolunteerInstructorDetailPage = () => {
@@ -17,7 +17,7 @@ const VolunteerInstructorDetailPage = () => {
     const { data: detailData } = useGetVolunteerDetail({
         creatorId: Number(param.creatorId)
     })
-    console.log(detailData)
+
     const [isReject, setIsReject] = useState(false)
     const [isApprove, setIsApprove] = useState(false)
 
@@ -55,6 +55,9 @@ const VolunteerInstructorDetailPage = () => {
     // }, [])
 
     const { mutate: reject } = usePostVolunteerReject({
+        creatorId: Number(param.creatorId)
+    })
+    const { mutate: approve } = usePostVolunteerApprove({
         creatorId: Number(param.creatorId)
     })
 
@@ -199,7 +202,7 @@ const VolunteerInstructorDetailPage = () => {
                 cancelText="취소"
                 onConfirm={() => {
                     if (isReject) reject()
-                    else console.log('합격!')
+                    else approve()
                 }}
                 onCancel={() => {
                     setIsReject(false)
@@ -210,6 +213,7 @@ const VolunteerInstructorDetailPage = () => {
                 isHideXBtn={true}
                 cancelBtnClassName="h-[44px]"
                 confirmBtnClassName="h-[44px] bg-ur-primary"
+                textSize="title-xs"
             >
                 <></>
             </UrPopupModal>
