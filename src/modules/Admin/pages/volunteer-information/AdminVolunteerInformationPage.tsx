@@ -182,7 +182,14 @@ const AdminVolunteerInformationPage = () => {
                                             to={`/admin/volunteer-instructor-detail/${instructor.creatorId}`}
                                         >
                                             <UrText
-                                                text={instructor.name}
+                                                text={
+                                                    currentTab === '강사 지원자'
+                                                        ? `${instructor.name} 강사 지원서 열람`
+                                                        : currentTab ===
+                                                            `강연 지원자`
+                                                          ? `${instructor.name} 강연 지원서 열람`
+                                                          : `${instructor.name} 강의 지원서 열람`
+                                                }
                                                 variant="title-xs"
                                                 className="cursor-pointer"
                                             />
