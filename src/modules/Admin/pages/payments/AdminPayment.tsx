@@ -15,23 +15,49 @@ interface PaymentItem {
     orderName: string;
     payApprovedAt: string;
     memberId: number;
-
-    // ... 다른 payment 속성들을 여기에 추가할 수 있습니다.
-    // 예를 들어: amount: number; date: string;
 }
 
-// 2. paymentList 자체의 타입을 정의합니다.
 interface PaymentListType {
     content: PaymentItem[];
-    // ... 다른 paymentList 속성들을 여기에 추가할 수 있습니다.
-    // 예를 들어: totalCount: number; page: number;
+    totalPages: number;
+    totalElements: number;
+    size: number;
 }
 
-// 3. PaymentListComponent의 props 타입을 정의합니다.
-interface PaymentListComponentProps {
-    paymentList?: PaymentListType; // paymentList가 없을 수도 있으므로 ? (optional) 처리합니다.
-    currentTab: string;
-}
+
+const formatDateToYYYYMMDD = (date: Date | null): string | undefined => {
+    if (!date) {
+        return undefined;
+    }
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+};
+
+const formatDateTimeForDisplay = (isoDateTimeString: string | null | undefined): string => {
+    if (!isoDateTimeString) {
+        return '';
+    }
+
+    const date = new Date(isoDateTimeString);
+
+    if (isNaN(date.getTime())) {
+        return '유효하지 않은 날짜';
+    }
+
+    const fullYear = date.getFullYear();
+    const year = String(fullYear % 100).padStart(2, '0');
+
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const seconds = String(date.getSeconds()).padStart(2, '0');
+
+    return `${year}. ${month}. ${day} ${hours}:${minutes}:${seconds}`;
+};
 
 const AdminPayment = () => {
     const [currentTab, setCurrentTab] = useState('결제')
@@ -43,34 +69,46 @@ const AdminPayment = () => {
         return parseInt(pageNum)
     })
 
-    // 날짜 선택을 위한 상태를 추가합니다.
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
+    const [email, setEmail] = useState<string>('')
 
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
+
+    const [queryStartDate, setQueryStartDate] = useState<string | undefined>(undefined);
+    const [queryEndDate, setQueryEndDate] = useState<string | undefined>(undefined);
+    const [queryEmail, setQueryEmail] = useState<string | undefined>(undefined);
+
+
 
     const { data: paymentList } = useGetPaymentList({
         page: currentPage - 1,
         size: 8,
-        sort: ''
+        sort: '',
+        startDate: queryStartDate,
+        endDate: queryEndDate,
+        email: queryEmail
     })
 
     // `모두 선택` 체크박스 변경 핸들러
     const [isCheckedAll, setIsCheckedAll] = useState<boolean>(false);
 
-    // 선택된 payment 항목들의 ID(string 또는 number)를 저장하는 배열 상태
-    // useState의 타입 인자는 <Array<string | number>> 또는 <(string | number)[]>로 명시합니다.
     const [selectedPaymentIds, setSelectedPaymentIds] = useState<(string | number)[]>([]);
 
+    const handleSearchClick = () => {
+        setQueryStartDate(formatDateToYYYYMMDD(startDate));
+        setQueryEndDate(formatDateToYYYYMMDD(endDate));
+        setQueryEmail(email);
+    };
+
     // `모두 선택` 체크박스 변경 핸들러
-    // event는 HTMLInputElement의 변화 이벤트입니다.
     const handleCheckAll = (event: React.ChangeEvent<HTMLInputElement>) => {
         const checked: boolean = event.target.checked;
         setIsCheckedAll(checked);
 
         if (checked) {
             const allIds: (string | number)[] = paymentList?.content?.map(
-                (payment: PaymentItem) => payment.paymentId ?? payment.memberNickname // payment.id가 있다면 id 사용, 없으면 memberNickname 사용 (nullish coalescing operator)
+                (payment: PaymentItem) => payment.paymentId ?? payment.memberNickname
             ) || [];
             setSelectedPaymentIds(allIds);
         } else {
@@ -79,11 +117,9 @@ const AdminPayment = () => {
     };
 
     // 개별 payment 항목 체크박스 변경 핸들러
-    // event는 HTMLInputElement의 변화 이벤트, paymentId는 string 또는 number입니다.
     const handleCheckOne = (event: React.ChangeEvent<HTMLInputElement>, paymentId: string | number) => {
         const checked: boolean = event.target.checked;
 
-        // setSelectedPaymentIds의 콜백 함수는 이전 상태(prevSelectedIds)를 인자로 받습니다.
         setSelectedPaymentIds((prevSelectedIds: (string | number)[]) => {
             if (checked) {
                 return [...prevSelectedIds, paymentId];
@@ -93,7 +129,6 @@ const AdminPayment = () => {
         });
     };
 
-    // `selectedPaymentIds` 또는 `paymentList`가 변경될 때 `isCheckedAll` 상태 업데이트
     useEffect(() => {
         if (paymentList?.content && paymentList.content.length > 0) {
             const allItemsCount: number = paymentList.content.length;
@@ -152,7 +187,13 @@ const AdminPayment = () => {
                         </div>
                         <div className='space-x-3 mr-4'>
                             <UrText text="이메일" variant="title-xs" />
-                            <input className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]' type='text' placeholder='이메일을 입력해주세요.' />
+                            <input
+                                className='border border-ur-gray-scale-500 rounded-[12px] py-[12px] px-[16px]'
+                                type='text'
+                                placeholder='이메일을 입력해주세요.'
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
                         </div>
                         <div className=' space-x-3'>
                             <UrText text="결제 방법" variant="title-xs" />
@@ -174,6 +215,7 @@ const AdminPayment = () => {
                     <UrButton text="조회"
                         variant="solid-primary"
                         className={`bg-ur-secondary active:bg-ur-secondary/90 px-[25px] w-full max-w-[200px] min-w-[100px] ml-auto`}
+                        onClick={handleSearchClick}
                     />
                 </div>
                 {/* 고객 결제 정보 테이블 */}
@@ -187,8 +229,8 @@ const AdminPayment = () => {
                                         <input
                                             type="checkbox"
                                             className="mr-2 w-[24px] h-[24px] cursor-pointer"
-                                            checked={isCheckedAll} // isCheckedAll 상태와 연결
-                                            onChange={handleCheckAll} // 변경 핸들러 연결
+                                            checked={isCheckedAll}
+                                            onChange={handleCheckAll}
                                         />
                                         <UrText text="이메일" variant="title-xs" />
                                     </div>
@@ -226,9 +268,7 @@ const AdminPayment = () => {
                                                     <input
                                                         type="checkbox"
                                                         className="mr-2 w-[24px] h-[24px] cursor-pointer"
-                                                        // 선택된 ID 배열에 현재 항목 ID가 포함되어 있는지 확인
                                                         checked={selectedPaymentIds.includes(paymentUniqueId)}
-                                                        // 개별 항목 변경 핸들러 연결
                                                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleCheckOne(e, paymentUniqueId)}
                                                     />
                                                     <UrText
@@ -238,9 +278,10 @@ const AdminPayment = () => {
                                                 </div>
                                                 <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
                                                     <UrText
-                                                        text="dummy"
+                                                        text={String(payment.paymentId)}
                                                         variant="body-l"
                                                     />
+
                                                 </div>
                                                 <div className="text-ur-gray-scale-900 flex w-full items-center px-4 border-ur-gray-scale-300 border-r">
                                                     <UrText
@@ -256,7 +297,7 @@ const AdminPayment = () => {
                                                 </div>
                                                 <div className="text-ur-gray-scale-900 flex min-w-[200px] max-w-[200px] items-center px-4">
                                                     <UrText
-                                                        text={payment.payApprovedAt}
+                                                        text={formatDateTimeForDisplay(payment.payApprovedAt)}
                                                         variant="body-l"
                                                     />
                                                 </div>
