@@ -2,50 +2,79 @@ name: Deploy Frontend to S3 & CloudFront
 
 on:
     push:
-        branches:
-            - main
+        branches: [main, dev]
 
 jobs:
-    deploy:
+    deploy-dev:
+        if: github.ref == 'refs/heads/dev'
         runs-on: ubuntu-latest
+        environment: dev
         env:
+            # Environment variables (dev)
             VITE_KAKAO_JS_KEY: ${{ vars.VITE_KAKAO_JS_KEY }}
             VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
             VITE_APPLE_CLIENT_ID: ${{ vars.VITE_APPLE_CLIENT_ID }}
             VITE_APPLE_REDIRECT_URI: ${{ vars.VITE_APPLE_REDIRECT_URI }}
             VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
             VITE_TOSS_PAYMENT_API_KEY: ${{ vars.VITE_TOSS_PAYMENT_API_KEY }}
+            AWS_REGION: ${{ vars.AWS_REGION }}
+            AWS_S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
+            CF_DIST_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
             VITE_TOSS_PAYMENT_API_SECRET_KEY:
                 ${{ secrets.VITE_TOSS_PAYMENT_API_SECRET_KEY }}
-
         steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
-
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
               with:
                   node-version: '22'
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Build
-              run: npm run build
-
-            - name: Configure AWS Credentials
-              uses: aws-actions/configure-aws-credentials@v2
+            - run: npm ci
+            - run: npm run build
+            - uses: aws-actions/configure-aws-credentials@v2
               with:
                   aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
                   aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-                  aws-region: ${{ vars.AWS_REGION }}
-
-            - name: Deploy to S3
-              run: |
-                  aws s3 sync ./dist s3://${{ vars.AWS_S3_BUCKET }} --delete
-
-            - name: Invalidate CloudFront
+                  aws-region: ${{ env.AWS_REGION }}
+            - name: Deploy to S3 (dev)
+              run: aws s3 sync ./dist s3://$AWS_S3_BUCKET --delete
+            - name: Invalidate CloudFront (dev)
               run: |
                   aws cloudfront create-invalidation \
-                    --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} \
-                    --paths '/*'
+                    --distribution-id $CF_DIST_ID \
+                    --paths "/*"
+
+    deploy-prod:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        environment: prod
+        env:
+            # Environment variables (prod)
+            VITE_KAKAO_JS_KEY: ${{ vars.VITE_KAKAO_JS_KEY }}
+            VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+            VITE_APPLE_CLIENT_ID: ${{ vars.VITE_APPLE_CLIENT_ID }}
+            VITE_APPLE_REDIRECT_URI: ${{ vars.VITE_APPLE_REDIRECT_URI }}
+            VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+            VITE_TOSS_PAYMENT_API_KEY: ${{ vars.VITE_TOSS_PAYMENT_API_KEY }}
+            AWS_REGION: ${{ vars.AWS_REGION }}
+            AWS_S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
+            CF_DIST_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+            VITE_TOSS_PAYMENT_API_SECRET_KEY:
+                ${{ secrets.VITE_TOSS_PAYMENT_API_SECRET_KEY }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '22'
+            - run: npm ci
+            - run: npm run build
+            - uses: aws-actions/configure-aws-credentials@v2
+              with:
+                  aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                  aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                  aws-region: ${{ env.AWS_REGION }}
+            - name: Deploy to S3 (prod)
+              run: aws s3 sync ./dist s3://$AWS_S3_BUCKET --delete
+            - name: Invalidate CloudFront (prod)
+              run: |
+                  aws cloudfront create-invalidation \
+                    --distribution-id $CF_DIST_ID \
+                    --paths "/*"
