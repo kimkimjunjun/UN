@@ -7,7 +7,7 @@ import useGetPaymentList from '../../services/useGetPayments'
 import { UrButton } from '@/components/unretired/UrButton'
 import "@/index.css"
 
-import Calendar from '../../components/Calendar/UrDatePicker'
+import Calendar from '../../components/UrDatePicker'
 
 interface PaymentItem {
     memberNickname: string;
@@ -60,14 +60,19 @@ const formatDateTimeForDisplay = (isoDateTimeString: string | null | undefined):
 };
 
 const AdminPayment = () => {
-    const [currentTab, setCurrentTab] = useState('결제')
-    const menuTabArray = ['결제', '환불', '결제 접근']
+    const menuTabArray = ['결제', '환불', '결제 접근'];
 
-    const [query] = useSearchParams()
-    const [currentPage, setCurrentPage] = useState(() => {
-        const pageNum = query.get('page') || '1'
-        return parseInt(pageNum)
-    })
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // 'tab' 쿼리 파라미터 가져오기. 없으면 기본값 '결제'
+    const activeTab = searchParams.get('tab') || '결제';
+
+    // 'page' 쿼리 파라미터 가져오기. 없으면 기본값 '1', 숫자로 파싱
+    const currentPage = parseInt(searchParams.get('page') || '1', 10);
+
+    const [tabData, setTabData] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
@@ -89,6 +94,41 @@ const AdminPayment = () => {
         endDate: queryEndDate,
         email: queryEmail
     })
+    useEffect(() => {
+        const fetchTabData = async () => {
+            setIsLoading(true);
+            setTabData(null); // 새 데이터 로드 전에 기존 데이터 초기화
+            setError(null);
+
+            try {
+                // 실제 API 호출 로직 
+                await new Promise(resolve => setTimeout(resolve, 800));
+
+                let data = [];
+                switch (activeTab) {
+                    case '결제':
+                        // 예시 데이터 (실제로는 API 응답으로 채워집니다)
+                        data = paymentList
+                        break;
+                    case '환불':
+                        data = [];
+                        break;
+                    case '결제 접근': // '결제 정지 내역'으로 간주합니다.
+                        data = [];
+                        break;
+                    default:
+                        data = [];
+                }
+                setTabData(data);
+            } catch (err) {
+                console.error("데이터 로딩 오류:", err);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchTabData();
+    }, [activeTab, currentPage, searchParams]);
 
     // `모두 선택` 체크박스 변경 핸들러
     const [isCheckedAll, setIsCheckedAll] = useState<boolean>(false);
@@ -145,11 +185,39 @@ const AdminPayment = () => {
 
 
     console.log(paymentList)
-    const handleTabChange = (tab: string) => {
-        setCurrentTab(tab)
-        setCurrentPage(1) // 탭 변경 시 페이지를 1로 초기화
-    }
 
+    const handleTabChange = (newTab: string) => {
+        const newSearchParams = new URLSearchParams();
+
+        newSearchParams.set('tab', newTab);
+
+        newSearchParams.set('page', '1');
+
+        searchParams.forEach((value, key) => {
+            if (key !== 'tab' && key !== 'page') {
+                newSearchParams.set(key, value);
+            }
+        });
+
+        setSearchParams(newSearchParams);
+    };
+
+    // 페이지 변경 함수: 기존 탭 상태를 유지하면서 페이지 파라미터만 변경
+    const handlePageChange = (newPage: number) => {
+        const currentTab = searchParams.get('tab');
+        const newSearchParams = new URLSearchParams(searchParams.toString());
+        if (currentTab) {
+            newSearchParams.set('tab', currentTab);
+        } else {
+            newSearchParams.delete('tab');
+        }
+        newSearchParams.set('page', String(newPage));
+
+
+
+        setSearchParams(newSearchParams);
+
+    };
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -167,13 +235,15 @@ const AdminPayment = () => {
                         {menuTabArray.map((tab) => (
                             <div
                                 key={tab}
-                                className={`-m-[1.5px] flex h-12 w-[125px] items-center justify-center ${currentTab === tab ? 'border-ur-primary border-b-2' : ''}`}
+                                className={`-m-[1.5px] flex h-12 w-[125px] items-center justify-center 
+                                    ${activeTab === tab ? 'border-ur-primary border-b-2' : ''}`}
                                 onClick={() => handleTabChange(tab)}
                             >
                                 <UrText
                                     text={tab}
                                     variant="title-xs"
-                                    className={`hover:text-ur-primary-1 cursor-pointer ${currentTab === tab ? 'text-ur-gray-scale-900' : 'text-ur-gray-scale-500'}`}
+                                    className={`hover:text-ur-primary-1 cursor-pointer 
+                                        ${activeTab === tab ? 'text-ur-gray-scale-900' : 'text-ur-gray-scale-500'}`}
                                 />
                             </div>
                         ))}
@@ -223,7 +293,7 @@ const AdminPayment = () => {
                     <div className="inline-block min-w-full">
                         <div className="border-ur-gray-scale-500 mb-10 inline-block min-w-full rounded-sm border">
                             {/* 헤더 */}
-                            {currentTab === '결제' &&
+                            {activeTab === '결제' &&
                                 <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b ">
                                     <div className="flex min-w-[250px] max-w-[250px] flex-1 items-center truncate px-4">
                                         <input
@@ -255,7 +325,7 @@ const AdminPayment = () => {
                                 </div>
                             }
                             {/* 행 */}
-                            {currentTab === '결제' &&
+                            {activeTab === '결제' &&
                                 paymentList?.content.map(
                                     (payment: any, index: number) => {
                                         const paymentUniqueId: string | number = payment.paymentId ?? payment.memberNickname;
@@ -307,7 +377,7 @@ const AdminPayment = () => {
                                     }
                                 )}
                             {/* 헤더 */}
-                            {currentTab === '환불' &&
+                            {activeTab === '환불' &&
                                 <div className="bg-ur-gray-scale-200 border-ur-gray-scale-500 flex h-[56px] rounded-tl-sm rounded-tr-sm border-b">
                                     <div className="flex min-w-[200px] flex-1 items-center truncate px-4">
                                         <UrText text="결제아이디" variant="title-xs" />
@@ -344,7 +414,7 @@ const AdminPayment = () => {
                                     </div>
                                 </div>
                             }
-                            {currentTab === '환불' &&
+                            {activeTab === '환불' &&
                                 paymentList?.content.map(
                                     (payment: any, index: number) => (
                                         <div
@@ -381,7 +451,7 @@ const AdminPayment = () => {
 
                         {/* 페이지네이션 */}
                         <UrPagination
-                            setCurrentPage={setCurrentPage}
+                            setCurrentPage={handlePageChange}
                             currentPage={currentPage}
                             TOTAL_PAGES={paymentList?.totalPages || 1}
                         />

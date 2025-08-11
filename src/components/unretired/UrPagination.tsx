@@ -8,7 +8,7 @@ import {
     PaginationPrevious
 } from '../ui/pagination'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { UrText } from './UrText'
 
 // const TOTAL_PAGES = 22
@@ -25,11 +25,21 @@ export const UrPagination = ({
 }: UrPaginationProps) => {
     const navigate = useNavigate()
     const location = useLocation()
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const goToPage = (page: number) => {
         if (page >= 1 && page <= TOTAL_PAGES) {
-            setCurrentPage(page)
-            navigate(`${location.pathname}?page=${page}`)
+            const newSearchParams = new URLSearchParams();
+
+            searchParams.forEach((value, key) => {
+                if (key !== 'page') {
+                    newSearchParams.set(key, value);
+                }
+            });
+
+            newSearchParams.set('page', String(page));
+
+            setSearchParams(newSearchParams);
         }
     }
 
@@ -88,11 +98,10 @@ export const UrPagination = ({
                                 <UrText
                                     text={String(page)}
                                     variant="body-m"
-                                    className={`flex h-6 w-6 items-center justify-center ${
-                                        page === currentPage
-                                            ? 'rounded-full bg-orange-500 text-white'
-                                            : ''
-                                    }`}
+                                    className={`flex h-6 w-6 items-center justify-center ${page === currentPage
+                                        ? 'rounded-full bg-orange-500 text-white'
+                                        : ''
+                                        }`}
                                 ></UrText>
                             </PaginationLink>
                         ) : (
