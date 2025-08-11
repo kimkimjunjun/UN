@@ -1,24 +1,33 @@
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
-import { InstructorListResponse } from '../types/instructor'
 
+// 1. GetInstructorListParams 인터페이스에 startDate와 endDate 추가
 export interface GetInstructorListParams {
     page: number
     size: number
     sort?: string
+    startDate?: string
+    endDate?: string
+    email?: string
 }
 
 /** 강사 지원자 목록 조회 api */
 const getPaymentList = async ({
     page,
     size,
-    sort
-}: GetInstructorListParams): Promise<InstructorListResponse> => {
-    const response = await api.get(`/api/payments`, {
+    sort,
+    startDate,
+    endDate,
+    email
+}: GetInstructorListParams) => {
+    const response = await api.get(`/api/admin/payments`, {
         params: {
             page: page,
             size: size,
-            sort: sort
+            sort: sort,
+            startDate: startDate,
+            endDate: endDate,
+            email: email
         }
     })
     return response.data
@@ -27,11 +36,14 @@ const getPaymentList = async ({
 const useGetPaymentList = ({
     page,
     size,
-    sort
+    sort,
+    startDate,
+    endDate,
+    email
 }: GetInstructorListParams) => {
-    return useQuery<InstructorListResponse>({
-        queryKey: ['GET_PAYMENT_LIST', page],
-        queryFn: async () => await getPaymentList({ page, size, sort }),
+    return useQuery({
+        queryKey: ['GET_PAYMENT_LIST', page, sort, startDate, endDate, email],
+        queryFn: async () => await getPaymentList({ page, size, sort, startDate, endDate, email }), // getPaymentList 호출 시 전달
         staleTime: 60 * 1000
     })
 }
