@@ -2,7 +2,7 @@ import { UrAdminSideBar } from '@/components/unretired/UrAdminSideBar'
 import { UrPagination } from '@/components/unretired/UrPagination'
 import { UrText } from '@/components/unretired/UrText'
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { UrTextField } from '@/components/unretired/UrTextField'
 import UrIcon from '@/components/unretired/UrIcon'
 import useClickOutside from '../../hooks/useClickOutside'
@@ -10,6 +10,7 @@ import useGetVolunteerList from '../../services/useGetVolunteerList'
 import useGetVolunteerSearch from '../../services/useGetVolunteerSearch'
 import useSearch from '../../hooks/useSearch'
 import UrSearchHistoryList from '../../components/UrSearchHistoryList'
+import { dateFormat } from '../../hooks/useDateFormat'
 
 /** 관리자 센터의 지원자 정보 열람 page */
 const AdminVolunteerInformationPage = () => {
@@ -177,19 +178,27 @@ const AdminVolunteerInformationPage = () => {
                                 >
                                     {/* 지원자 이름 */}
                                     <div className="text-ur-gray-scale-900 flex min-w-[200px] flex-1 items-center px-4">
-                                        <UrText
-                                            text={instructor.name}
-                                            variant="title-xs"
-                                        />
+                                        <Link
+                                            to={`/admin/volunteer-instructor-detail/${instructor.creatorId}`}
+                                        >
+                                            <UrText
+                                                text={instructor.name}
+                                                variant="title-xs"
+                                                className="cursor-pointer"
+                                            />
+                                        </Link>
                                     </div>
 
                                     {/* 지원 상태 */}
                                     <div className="text-ur-gray-scale-900 border-ur-gray-scale-300 flex min-w-[200px] items-center border-r border-l px-4">
                                         <UrText
                                             text={
-                                                instructor.status === 'APPROVED'
+                                                instructor.status === 'GRANTED'
                                                     ? '합격'
-                                                    : '미검토'
+                                                    : instructor.status ===
+                                                        'REJECTED'
+                                                      ? '불합격'
+                                                      : '미검토'
                                             }
                                             variant="body-l"
                                         />
@@ -198,7 +207,10 @@ const AdminVolunteerInformationPage = () => {
                                     {/* 지원 일시 */}
                                     <div className="text-ur-gray-scale-900 flex min-w-[200px] items-center px-4">
                                         <UrText
-                                            text="25.03.28 17:30"
+                                            text={dateFormat({
+                                                date: instructor.createdAt,
+                                                dateFormat: 'yy . MM . dd HH:mm'
+                                            })}
                                             variant="body-l"
                                         />
                                     </div>

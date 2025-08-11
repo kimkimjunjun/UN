@@ -33,6 +33,7 @@ import { AdminLoginPage } from '@/modules/Admin/pages/login/AdminLoginPage'
 import { AdminMemberInformationPage } from '@/modules/Admin/pages/member-information/AdminMemberInformationPage'
 import AdminPayment from '@/modules/Admin/pages/payments/AdminPayment'
 import AdminVolunteerInformationPage from '@/modules/Admin/pages/volunteer-information/AdminVolunteerInformationPage'
+import VolunteerInstructorDetailPage from '@/modules/Admin/pages/volunteer-instructor-detail/VolunteerInstructorDetailPage'
 
 const AppRoutes = () => {
     return (
@@ -116,6 +117,14 @@ const AppRoutes = () => {
                 element={
                     <AdminLayout>
                         <AdminVolunteerInformationPage />
+                    </AdminLayout>
+                }
+            />
+            <Route
+                path="/admin/volunteer-instructor-detail/:creatorId"
+                element={
+                    <AdminLayout>
+                        <VolunteerInstructorDetailPage />
                     </AdminLayout>
                 }
             />

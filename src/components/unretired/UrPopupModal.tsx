@@ -2,7 +2,7 @@ import React from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { UrButton } from './UrButton'
-import { UrText } from './UrText'
+import { UrText, UrTextVariant } from './UrText'
 import { twMerge } from 'tailwind-merge'
 
 export interface UrPopupModalProps {
@@ -24,6 +24,11 @@ export interface UrPopupModalProps {
     onConfirm: () => void
     widthSize?: string
     padding?: string
+    cancelBtnClassName?: string
+    confirmBtnClassName?: string
+    /** x button 보이기 여부 */
+    isHideXBtn?: boolean
+    textSize?: UrTextVariant
 }
 
 const UrPopupModal: React.FC<UrPopupModalProps> = ({
@@ -36,7 +41,11 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
     onCancel,
     onConfirm,
     widthSize,
-    padding
+    padding,
+    cancelBtnClassName,
+    confirmBtnClassName,
+    isHideXBtn,
+    textSize = 'title-s'
 }) => {
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -50,7 +59,7 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                     )}
                 >
                     {/* Header */}
-                    {onCancel && (
+                    {onCancel && !isHideXBtn && (
                         <div className="flex items-center justify-end">
                             <Dialog.Close asChild>
                                 <button
@@ -68,7 +77,7 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                         <Dialog.Title className="flex items-center justify-center">
                             <UrText
                                 text={title}
-                                variant="title-s"
+                                variant={textSize}
                                 className="whitespace-pre-line"
                             />
                         </Dialog.Title>
@@ -82,7 +91,10 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                                 text={cancelText}
                                 variant="solid-primary"
                                 onClick={onCancel}
-                                className={`bg-ur-gray-scale-500 active:bg-ur-gray-scale-500/90 w-full px-[24px] py-[16px]`}
+                                className={twMerge(
+                                    `bg-ur-gray-scale-500 active:bg-ur-gray-scale-500/90 w-full px-[24px] py-[16px]`,
+                                    cancelBtnClassName
+                                )}
                             />
                         )}
                         {onConfirm && confirmText && (
@@ -90,7 +102,10 @@ const UrPopupModal: React.FC<UrPopupModalProps> = ({
                                 text={confirmText}
                                 variant="solid-primary"
                                 onClick={onConfirm}
-                                className={`bg-ur-secondary active:bg-ur-secondary/90 w-full px-[24px] py-[16px]`}
+                                className={twMerge(
+                                    `bg-ur-secondary active:bg-ur-secondary/90 w-full px-[24px] py-[16px]`,
+                                    confirmBtnClassName
+                                )}
                             />
                         )}
                     </div>
