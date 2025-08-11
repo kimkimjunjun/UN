@@ -1,6 +1,5 @@
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
-import { InstructorListResponse } from '../types/instructor'
 
 export interface GetInstructorListParams {
     page: number
@@ -13,8 +12,8 @@ const getPaymentList = async ({
     page,
     size,
     sort
-}: GetInstructorListParams): Promise<InstructorListResponse> => {
-    const response = await api.get(`/api/payments`, {
+}: GetInstructorListParams) => {
+    const response = await api.get(`/api/admin/payments`, {
         params: {
             page: page,
             size: size,
@@ -29,7 +28,7 @@ const useGetPaymentList = ({
     size,
     sort
 }: GetInstructorListParams) => {
-    return useQuery<InstructorListResponse>({
+    return useQuery({
         queryKey: ['GET_PAYMENT_LIST', page],
         queryFn: async () => await getPaymentList({ page, size, sort }),
         staleTime: 60 * 1000
