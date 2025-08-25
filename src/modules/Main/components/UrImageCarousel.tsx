@@ -5,7 +5,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 type UrImageCarouselProps = {
     className?: string
     images: string[]
-    itemSize: 'lg' | 'md' | 'sm'
+    itemSize: 'xl' | 'lg' | 'md' | 'sm'
 }
 
 export const UrImageCarousel = ({
@@ -33,7 +33,7 @@ export const UrImageCarousel = ({
                     {images.map((image, index) => (
                         <img
                             key={index}
-                            src={image}
+                            src={`https://cdn.unretired.co.kr${image}`}
                             className={twMerge(
                                 `rounded-[12px]`,
                                 widthStyle,
@@ -74,7 +74,8 @@ export const UrImageCarousel = ({
     )
 }
 
-const widthStyles: Record<'lg' | 'md' | 'sm', string> = {
+const widthStyles: Record<'xl' | 'lg' | 'md' | 'sm', string> = {
+    xl: 'w-[860px] tablet:w-[465px] web:w-[860px]',
     lg: 'w-[320px] tablet:w-[465px] web:w-[640px]',
     md: 'w-[334px]',
     sm: 'w-[240px]'
@@ -84,7 +85,8 @@ const heightStyles: Record<'lg' | 'md' | 'sm', string> = {
     md: 'h-[200px]',
     sm: 'h-[140px]'
 }
-const imgHeightStyles: Record<'lg' | 'md' | 'sm', string> = {
+const imgHeightStyles: Record<'xl' | 'lg' | 'md' | 'sm', string> = {
+    xl: 'h-[573px]',
     lg: 'h-[220px] tablet:h-[320px] web:h-[380px]',
     md: 'h-[200px]',
     sm: 'h-[140px]'

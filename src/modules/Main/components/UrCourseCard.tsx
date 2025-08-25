@@ -37,7 +37,7 @@ export const UrCourseCard = ({
                     <div
                         className={'bg-ur-gray-scale-600 h-[24px] w-[24px]'}
                         style={{
-                            WebkitMaskImage: `url(${course.mainCategory.imageUrl})`,
+                            WebkitMaskImage: `url(https://cdn.unretired.co.kr${course.mainCategory.imageUrl.path})`,
                             WebkitMaskRepeat: 'no-repeat',
                             WebkitMaskSize: '100% 100%'
                         }}
@@ -52,7 +52,7 @@ export const UrCourseCard = ({
             >
                 <img
                     className={twMerge(`w-full object-cover`, imgHeightStyle)}
-                    src={course.thumbnail}
+                    src={`https://cdn.unretired.co.kr${course.thumbnail.path}`}
                     alt={course.thumbnailTitle}
                 />
 
