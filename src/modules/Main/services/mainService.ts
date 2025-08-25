@@ -3,24 +3,14 @@ import api from '@/lib/api.ts'
 export type UrCategory = {
     mainCategoryId: number
     name: string
-    imageUrl: {
-        fileId: string
-        fileName: string
-        fileType: string
-        path: string
-    }
+    imageUrl: string
 }
 
 export type UrCourse = {
     courseId: number
     mainTitle: string
     subTitle: string
-    thumbnail: {
-        fileId: string
-        fileName: string
-        fileType: string
-        path: string
-    }
+    thumbnail: string
     thumbnailTitle: string
     mainCategory: UrCategory
     tags?: UrCourseTag[] // TODO: Temp because these don't exist yet
@@ -62,12 +52,7 @@ type UrCreator = {
     creatorId: number
     name: string
     job: string
-    profileUrl: {
-        fileId: string
-        fileName: string
-        fileType: string
-        path: string
-    }
+    profileUrl: string
     descriptions: UrCreatorDescription[]
 }
 
@@ -93,14 +78,7 @@ export type UrCourseDetail = {
     subTitle: string
     description: string
     courseImageUrl: string
-    introductionImageUrls: [
-        {
-            fileId: string
-            fileName: string
-            fileType: string
-            path: string
-        }
-    ]
+    introductionImageUrls: string[]
     benefit: string
     reason: string
     creator: UrCreator

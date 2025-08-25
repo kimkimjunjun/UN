@@ -82,7 +82,7 @@ export const FilterBarItem = ({
                             : 'bg-ur-orange-scale-300'
                     )}
                     style={{
-                        WebkitMaskImage: `url(https://cdn.unretired.co.kr${imageUrl.path})`,
+                        WebkitMaskImage: `url(${imageUrl})`,
                         WebkitMaskRepeat: 'no-repeat',
                         WebkitMaskSize: '100% 100%'
                     }}
