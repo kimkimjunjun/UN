@@ -62,7 +62,12 @@ type UrCreator = {
     creatorId: number
     name: string
     job: string
-    profileUrl: string
+    profileUrl: {
+        fileId: string
+        fileName: string
+        fileType: string
+        path: string
+    }
     descriptions: UrCreatorDescription[]
 }
 
@@ -88,7 +93,14 @@ export type UrCourseDetail = {
     subTitle: string
     description: string
     courseImageUrl: string
-    introductionImageUrls: string[]
+    introductionImageUrls: [
+        {
+            fileId: string
+            fileName: string
+            fileType: string
+            path: string
+        }
+    ]
     benefit: string
     reason: string
     creator: UrCreator
