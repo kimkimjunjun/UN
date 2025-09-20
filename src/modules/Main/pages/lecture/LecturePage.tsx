@@ -9,7 +9,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CourseUnitVideoData } from '../../services/mainService'
 // 컴포넌트
 import { UrImageCarousel } from '../../components/UrImageCarousel'
-import { UrChip } from '@/components/unretired/UrChip'
+// import { UrChip } from '@/components/unretired/UrChip'
 import { UrText } from '@/components/unretired/UrText'
 import { UrButton } from '@/components/unretired/UrButton'
 import UrHlsPlayer from '@/components/unretired/UrHlsPlayer.tsx'
@@ -24,8 +24,10 @@ import { useMainHomePage } from '../home/hooks/useMainHomePage'
 export const LecturePage = () => {
     const {
         courseDetail,
-        subscribeCreator,
-        unsubscribeCreator,
+        courseSSRData,
+        isSSRLoading,
+        // subscribeCreator,
+        // unsubscribeCreator,
         checkPreviewAvailable,
         postPreviewUse,
         likeCourse,
@@ -113,7 +115,7 @@ export const LecturePage = () => {
     //         }
     //     }
     // }
-
+    console.log(courseDetail)
     const onClickLike = () => {
         if (courseDetail) {
             if (courseDetail.isLike) {
@@ -149,10 +151,10 @@ export const LecturePage = () => {
         load()
     }, [fetchUnitVideo, prologueUnitId])
     if (isCourseError) return <Navigate to="/main/*" replace />
-    if (!courseDetail) {
+    if (!courseDetail || (courseId === "11" && isSSRLoading)) {
         return <div>로딩 중...</div>
     }
-
+    console.log(courseDetail)
     return (
         <div
             className={`mx-auto mt-[40px] flex h-full w-full max-w-[980px] flex-1 flex-col gap-[40px]`}
@@ -165,14 +167,14 @@ export const LecturePage = () => {
                 />
                 <div className="mx-4 flex flex-col gap-[16px]">
                     <div className={'flex flex-row gap-[8px]'}>
-                        {courseDetail?.courseBadges?.map((badge) => (
-                            <UrChip
-                                key={badge.badgeId}
-                                text={badge.name}
-                                backgroundColor={badge.color}
-                                size={'sm'}
-                            />
-                        ))}
+                        {/* {courseDetail?.courseBadges?.map((badge: any) => (
+                                <UrChip
+                                    key={badge.badgeId}
+                                    text={badge.name}
+                                    backgroundColor={badge.color}
+                                    size={'sm'}
+                                />
+                        ))} */}
                     </div>
 
                     <div className="flex flex-col gap-[8px]">
@@ -182,7 +184,7 @@ export const LecturePage = () => {
                                     'bg-ur-gray-scale-600 h-[24px] w-[24px]'
                                 }
                                 style={{
-                                    WebkitMaskImage: `url(${courseDetail.mainCategory.imageUrl})`,
+                                    WebkitMaskImage: `url(https://cdn.unretired.co.kr${courseDetail.mainCategory.imageUrl.path})`,
                                     WebkitMaskRepeat: 'no-repeat',
                                     WebkitMaskSize: '100% 100%'
                                 }}
@@ -200,7 +202,7 @@ export const LecturePage = () => {
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row gap-[12px]">
                             <img
-                                src={courseDetail.creator.profileUrl}
+                                src={`https://cdn.unretired.co.kr${courseDetail.creator.profileUrl.path}`}
                                 className="h-[60px] w-[60px] rounded-[100px]"
                             />
                             <div className="flex flex-col">
@@ -248,11 +250,10 @@ export const LecturePage = () => {
                     <div className="relative flex justify-between">
                         <button
                             onClick={() => handleTabClick('intro', introRef)}
-                            className={`relative flex-1/3 bg-transparent p-[12px] ${
-                                activeTab === 'intro'
-                                    ? 'text-ur-gray-scale-900'
-                                    : 'text-ur-gray-scale-600'
-                            }`}
+                            className={`relative flex-1/3 bg-transparent p-[12px] ${activeTab === 'intro'
+                                ? 'text-ur-gray-scale-900'
+                                : 'text-ur-gray-scale-600'
+                                }`}
                         >
                             <UrText text={`콘텐츠 소개`} variant="title-xs" />
                         </button>
@@ -260,11 +261,10 @@ export const LecturePage = () => {
                             onClick={() =>
                                 handleTabClick('curriculum', curriculumRef)
                             }
-                            className={`relative flex-1/3 bg-transparent p-[12px] ${
-                                activeTab === 'curriculum'
-                                    ? 'text-ur-gray-scale-900'
-                                    : 'text-ur-gray-scale-600'
-                            }`}
+                            className={`relative flex-1/3 bg-transparent p-[12px] ${activeTab === 'curriculum'
+                                ? 'text-ur-gray-scale-900'
+                                : 'text-ur-gray-scale-600'
+                                }`}
                         >
                             <UrText text={`커리큘럼`} variant="title-xs" />
                         </button>
@@ -272,11 +272,10 @@ export const LecturePage = () => {
                             onClick={() =>
                                 handleTabClick('instructor', instructorRef)
                             }
-                            className={`relative flex-1/3 bg-transparent py-[24px] ${
-                                activeTab === 'instructor'
-                                    ? 'text-ur-gray-scale-900'
-                                    : 'text-ur-gray-scale-600'
-                            }`}
+                            className={`relative flex-1/3 bg-transparent py-[24px] ${activeTab === 'instructor'
+                                ? 'text-ur-gray-scale-900'
+                                : 'text-ur-gray-scale-600'
+                                }`}
                         >
                             <UrText text={`강사소개`} variant="title-xs" />
                         </button>
@@ -287,8 +286,8 @@ export const LecturePage = () => {
                                     activeTab === 'intro'
                                         ? '0%'
                                         : activeTab === 'curriculum'
-                                          ? '33.33%'
-                                          : '66.66%',
+                                            ? '33.33%'
+                                            : '66.66%',
                                 width: '33.33%'
                             }}
                         />
@@ -296,82 +295,108 @@ export const LecturePage = () => {
                 </div>
 
                 {/* 강연 소개 섹션 */}
-                <section
-                    ref={introRef}
-                    className="mx-4 flex flex-col gap-[40px]"
-                >
-                    <div className="flex flex-col gap-[24px]">
+                {courseId === "11" && courseSSRData ? (
+                    <section
+                        ref={introRef}
+                        className="mx-4 flex flex-col gap-[40px]"
+                    >
                         <UrText
-                            text={`콘텐츠 소개`}
+                            text="콘텐츠 소개"
                             variant="title-s"
                             className="text-ur-gray-scale-900"
                         />
-                        <div className="flex flex-col gap-[8px]">
-                            <div className="flex flex-row gap-[4px]">
-                                {/* <FaCheck className="h-[24px] w-[24px]" /> */}
-                                {/* <UrText
+
+                        <div
+                            className="max-w-none"
+                            dangerouslySetInnerHTML={{
+                                __html: (() => {
+                                    // HTML에서 body 태그의 내용만 추출
+                                    const bodyMatch = courseSSRData.match(/<body[^>]*>(.*?)<\/body>/s);
+                                    if (bodyMatch) {
+                                        return bodyMatch[1];
+                                    }
+                                    return courseSSRData;
+                                })()
+                            }}
+                        />
+                    </section>
+                ) : courseId !== "11" ? (
+                    <section
+                        ref={introRef}
+                        className="mx-4 flex flex-col gap-[40px]"
+                    >
+                        <div className="flex flex-col gap-[24px]">
+                            <UrText
+                                text={`콘텐츠 소개`}
+                                variant="title-s"
+                                className="text-ur-gray-scale-900"
+                            />
+                            <div className="flex flex-col gap-[8px]">
+                                <div className="flex flex-row gap-[4px]">
+                                    {/* <FaCheck className="h-[24px] w-[24px]" /> */}
+                                    {/* <UrText
                                 text="강의를 기획하게 된 이유?"
                                 variant="title-xs"
                                 className="text-ur-gray-scale-900"
                             /> */}
+                                </div>
+                                <UrText
+                                    text={courseDetail.reason}
+                                    variant="body-l"
+                                    className="text-ur-gray-scale-900"
+                                />
                             </div>
-                            <UrText
-                                text={courseDetail.reason}
-                                variant="body-l"
-                                className="text-ur-gray-scale-900"
-                            />
                         </div>
-                    </div>
-                    <div className="flex flex-col gap-[8px]">
-                        <div className="flex flex-col gap-[24px]">
-                            <UrText
-                                text="콘텐츠 학습목표"
-                                variant="title-s"
-                                className="text-ur-gray-scale-900"
-                            />
-                            <div className="web:grid-cols-4 grid w-full grid-cols-2 gap-[12px]">
-                                {courseDetail.benefit
-                                    .split('\n')
-                                    .filter((it) => it.trim() !== '')
-                                    .map((item, index) => (
-                                        <div
-                                            key={index}
-                                            className="border-ur-primary-1 web:w-[228px] tablet:min-w-[228px] box-border flex min-h-[148px] min-w-[158px] flex-col items-center gap-[12px] rounded-[16px] border-[2px] px-[8px] py-[16px]"
-                                        >
-                                            <UrText
-                                                variant="title-xxs"
-                                                text={`Benefit ${index + 1}`}
-                                                className="text-ur-primary-1 rounded-[4px] bg-[#edeffd] px-[16px] py-[4px]"
-                                            ></UrText>
-                                            <div className="flex w-[196px] flex-col items-center text-center break-words whitespace-normal">
-                                                {item
-                                                    .split(', ')
-                                                    .map(
-                                                        (
-                                                            paragraph,
-                                                            idx,
-                                                            arr
-                                                        ) => (
-                                                            <UrText
-                                                                key={idx}
-                                                                className="w-[196px] px-[30px] text-center break-keep whitespace-normal"
-                                                                text={
-                                                                    idx ===
-                                                                    arr.length -
-                                                                        1
-                                                                        ? paragraph
-                                                                        : `${paragraph},`
-                                                                }
-                                                            />
-                                                        )
-                                                    )}
+                        <div className="flex flex-col gap-[8px]">
+                            <div className="flex flex-col gap-[24px]">
+                                <UrText
+                                    text="콘텐츠 학습목표"
+                                    variant="title-s"
+                                    className="text-ur-gray-scale-900"
+                                />
+                                <div className="web:grid-cols-4 grid w-full grid-cols-2 gap-[12px]">
+                                    {courseDetail.benefit
+                                        .split('\n')
+                                        .filter((it) => it.trim() !== '')
+                                        .map((item, index) => (
+                                            <div
+                                                key={index}
+                                                className="border-ur-primary-1 web:w-[228px] tablet:min-w-[228px] box-border flex min-h-[148px] min-w-[158px] flex-col items-center gap-[12px] rounded-[16px] border-[2px] px-[8px] py-[16px]"
+                                            >
+                                                <UrText
+                                                    variant="title-xxs"
+                                                    text={`Benefit ${index + 1}`}
+                                                    className="text-ur-primary-1 rounded-[4px] bg-[#edeffd] px-[16px] py-[4px]"
+                                                ></UrText>
+                                                <div className="flex w-[196px] flex-col items-center text-center break-words whitespace-normal">
+                                                    {item
+                                                        .split(', ')
+                                                        .map(
+                                                            (
+                                                                paragraph,
+                                                                idx,
+                                                                arr
+                                                            ) => (
+                                                                <UrText
+                                                                    key={idx}
+                                                                    className="w-[196px] px-[30px] text-center break-keep whitespace-normal"
+                                                                    text={
+                                                                        idx ===
+                                                                            arr.length -
+                                                                            1
+                                                                            ? paragraph
+                                                                            : `${paragraph},`
+                                                                    }
+                                                                />
+                                                            )
+                                                        )}
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ))}
+                                </div>
                             </div>
-                        </div>
 
-                        {/* <ul className="">
+                            {/* <ul className="">
                             {courseDetail.benefit
                                 .split('\n')
                                 .filter((it) => it.trim() !== '')
@@ -388,9 +413,9 @@ export const LecturePage = () => {
                                     </li>
                                 ))}
                         </ul> */}
-                    </div>
-                </section>
-
+                        </div>
+                    </section>
+                ) : null}
                 {/* 커리큘럼 섹션 */}
                 <section
                     ref={curriculumRef}
@@ -461,11 +486,10 @@ export const LecturePage = () => {
                                                                     className="flex flex-col gap-[8px]"
                                                                 >
                                                                     <div
-                                                                        className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${
-                                                                            isSelected
-                                                                                ? 'bg-ur-primary-2 text-white'
-                                                                                : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
-                                                                        }`}
+                                                                        className={`flex flex-row items-center justify-between rounded-[10px] px-[16px] py-[12px] ${isSelected
+                                                                            ? 'bg-ur-primary-2 text-white'
+                                                                            : 'bg-ur-gray-scale-150 text-ur-gray-scale-900'
+                                                                            }`}
                                                                         onClick={() =>
                                                                             handleUnitClick(
                                                                                 episode.episodeId,
@@ -560,7 +584,7 @@ export const LecturePage = () => {
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row items-center gap-[12px] text-center">
                             <img
-                                src={courseDetail.creator.profileUrl}
+                                src={`https://cdn.unretired.co.kr${courseDetail.creator.profileUrl.path}`}
                                 alt="강사 프로필"
                                 className="h-[60px] w-[60px] rounded-full"
                             />

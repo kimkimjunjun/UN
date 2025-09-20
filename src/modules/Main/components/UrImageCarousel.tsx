@@ -4,7 +4,7 @@ import { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 type UrImageCarouselProps = {
     className?: string
-    images: string[]
+    images: { fileId: string; fileName: string; fileType: string; path: string }[]
     itemSize: 'lg' | 'md' | 'sm'
 }
 
@@ -25,7 +25,7 @@ export const UrImageCarousel = ({
     const handleNextClick = useCallback(() => {
         emblaApi?.scrollNext()
     }, [emblaApi])
-
+    console.log(images)
     return (
         <div className={twMerge('', className)}>
             <section ref={emblaRef} className={`embla relative`}>
@@ -33,7 +33,7 @@ export const UrImageCarousel = ({
                     {images.map((image, index) => (
                         <img
                             key={index}
-                            src={image}
+                            src={`https://cdn.unretired.co.kr${image.path}`}
                             className={twMerge(
                                 `rounded-[12px]`,
                                 widthStyle,

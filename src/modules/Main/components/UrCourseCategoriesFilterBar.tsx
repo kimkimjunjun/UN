@@ -15,6 +15,7 @@ export const UrCourseCategoriesFilterBar = ({
     selectedCategoryId,
     onCategorySelected
 }: UrCourseCategoriesFilterBarProps) => {
+    console.log(categories)
     return (
         <div
             className={twMerge(
@@ -36,7 +37,7 @@ export const UrCourseCategoriesFilterBar = ({
                     <FilterBarItem
                         key={c.mainCategoryId}
                         text={c.name}
-                        imageUrl={c.imageUrl}
+                        imageUrl={`https://cdn.unretired.co.kr${c.imageUrl.path}`}
                         onClick={() => {
                             onCategorySelected?.(c.mainCategoryId)
                         }}
@@ -68,7 +69,7 @@ export const FilterBarItem = ({
             className={twMerge(
                 'border-ur-gray-scale-300 flex cursor-pointer flex-row flex-nowrap items-center justify-center rounded-full border-[1.5px] px-[16px] py-[10px]',
                 isSelected &&
-                    'bg-ur-primary-1 text-ur-gray-scale-100 cursor-default',
+                'bg-ur-primary-1 text-ur-gray-scale-100 cursor-default',
                 className
             )}
             onClick={onClick}

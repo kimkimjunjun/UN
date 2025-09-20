@@ -3,14 +3,16 @@ import api from '@/lib/api.ts'
 export type UrCategory = {
     mainCategoryId: number
     name: string
-    imageUrl: string
+    imageUrl: {
+        path: string
+    }
 }
 
 export type UrCourse = {
     courseId: number
     mainTitle: string
     subTitle: string
-    thumbnail: string
+    thumbnail: { path: string }
     thumbnailTitle: string
     mainCategory: UrCategory
     tags?: UrCourseTag[] // TODO: Temp because these don't exist yet
@@ -33,6 +35,8 @@ export type PreviewCouponUsage = {
     unitId: number
 }
 
+export type CourseSSRData = string
+
 export type UrCourseBadge = {
     badgeId: number
     name: string
@@ -52,7 +56,7 @@ type UrCreator = {
     creatorId: number
     name: string
     job: string
-    profileUrl: string
+    profileUrl: { path: string }
     descriptions: UrCreatorDescription[]
 }
 
@@ -78,7 +82,7 @@ export type UrCourseDetail = {
     subTitle: string
     description: string
     courseImageUrl: string
-    introductionImageUrls: string[]
+    introductionImageUrls: { fileId: string; fileName: string; fileType: string; path: string }[]
     benefit: string
     reason: string
     creator: UrCreator
@@ -397,10 +401,10 @@ export const getCourseUnitVideo = async (
     const data = response.data
     const cloudFrontCookies = data.signedCookie
         ? {
-              'CloudFront-Policy': data.signedCookie.policy,
-              'CloudFront-Signature': data.signedCookie.signature,
-              'CloudFront-Key-Pair-Id': data.signedCookie.keyPairId
-          }
+            'CloudFront-Policy': data.signedCookie.policy,
+            'CloudFront-Signature': data.signedCookie.signature,
+            'CloudFront-Key-Pair-Id': data.signedCookie.keyPairId
+        }
         : undefined
 
     return { data, cloudFrontCookies }
@@ -675,4 +679,9 @@ const generateRandomCourseTags = () => {
         })
     }
     return toReturn
+}
+
+export const fetchCourseSSR = async (): Promise<CourseSSRData> => {
+    const response = await api.get(`/api/course/ssr`)
+    return response.data
 }

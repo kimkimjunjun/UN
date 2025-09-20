@@ -22,7 +22,9 @@ import {
     postWatchComplete,
     WatchCompleteResponse,
     getPreviewStatus,
-    postPreviewUse
+    postPreviewUse,
+    fetchCourseSSR,
+    CourseSSRData
 } from '@/modules/Main/services/mainService.ts'
 import { useCallback } from 'react'
 
@@ -148,6 +150,18 @@ export const useLecturePage = () => {
             isSubscribe: data?.isSubscribe ?? false,
             isLike: data?.isLike ?? false
         })
+    })
+
+    const {
+        data: courseSSRData,
+        isLoading: isSSRLoading,
+        isError: isSSRError
+    } = useQuery<CourseSSRData>({
+        queryKey: ['urMain', 'courseSSR'],
+        queryFn: fetchCourseSSR,
+        gcTime: 1000 * 60 * 60, // 1시간 동안 캐시 유지
+        staleTime: 1000 * 60 * 30, // 30분 동안 데이터를 신선한 상태로 유지
+        retry: 2
     })
 
     const { mutate: subscribeCreator, isPending: isSubscribing } = useMutation<
@@ -356,6 +370,9 @@ export const useLecturePage = () => {
         courseId,
         courseDetail,
         isCourseLoading,
+        courseSSRData,
+        isSSRLoading,
+        isSSRError,
         subscribeCreator,
         unsubscribeCreator,
         likeCourse,
